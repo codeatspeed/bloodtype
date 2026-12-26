@@ -1,0 +1,74 @@
+{
+  "name": "Twain",
+  "author_words": 60608,
+  "usual": {
+    "low": 0.6,
+    "middle": 2.0,
+    "high": 4.7,
+    "passages": 80
+  },
+  "groups": {
+    "Twain, unseen": {
+      "passages": 200,
+      "red_per_100": 0.03,
+      "anchors_per_100": 2.44,
+      "no_red": 0.95,
+      "in_range": 0.895,
+      "matches": 0.855
+    },
+    "Wilde": {
+      "passages": 200,
+      "red_per_100": 0.05,
+      "anchors_per_100": 0.19,
+      "no_red": 0.93,
+      "in_range": 0.245,
+      "matches": 0.245,
+      "author_ranked_higher": 0.943
+    },
+    "Austen": {
+      "passages": 200,
+      "red_per_100": 0.05,
+      "anchors_per_100": 0.12,
+      "no_red": 0.925,
+      "in_range": 0.17,
+      "matches": 0.16,
+      "author_ranked_higher": 0.954
+    },
+    "Shakespeare": {
+      "passages": 167,
+      "red_per_100": 0.02,
+      "anchors_per_100": 0.16,
+      "no_red": 0.964,
+      "in_range": 0.198,
+      "matches": 0.186,
+      "author_ranked_higher": 0.947
+    },
+    "Poe": {
+      "passages": 200,
+      "red_per_100": 0.12,
+      "anchors_per_100": 0.13,
+      "no_red": 0.825,
+      "in_range": 0.17,
+      "matches": 0.155,
+      "author_ranked_higher": 0.955
+    },
+    "Mixtral, 2023": {
+      "passages": 200,
+      "red_per_100": 4.4,
+      "anchors_per_100": 0.02,
+      "no_red": 0.015,
+      "in_range": 0.035,
+      "matches": 0.0,
+      "author_ranked_higher": 0.999
+    },
+    "Models of 2026": {
+      "passages": 196,
+      "red_per_100": 0.12,
+      "anchors_per_100": 0.17,
+      "no_red": 0.837,
+      "in_range": 0.224,
+      "matches": 0.173,
+      "author_ranked_higher": 0.951
+    }
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Bloodtype works</title>
+<meta name="description" content="How Bloodtype compiles rules into a font: ligatures, whole words, colours, typing, and how it is checked.">
+<meta name="theme-color" content="#040202">
+<meta property="og:title" content="Bloodtype: program your font">
+<meta property="og:image" content="https://codeatspeed.github.io/bloodtype/brand/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="brand/favicon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="doc">
+<header class="hero"><div class="wrap">
+  <nav><a href="./"><img src="brand/logo.svg" alt="Bloodtype"></a><a href="playground.html">Playground</a><a href="guide.html">Guide</a><a href="how-it-works.html" aria-current="page">How it works</a><a href="https://github.com/codeatspeed/bloodtype">GitHub</a></nav>
+  <div class="title"><h1>The font does the&nbsp;work</h1><p>There is no plugin that reads your text. The rules are in the font file, and an app that supports them applies them as it draws your text.</p></div>
+</div></header>
+<main><div class="wrap">
+    <section id="ligatures"><h2>It starts with a ligature</h2><div class="text">
+<p>A font can swap letters for other shapes as you type. Coding fonts use this to draw an arrow. Bloodtype uses the same mechanism to mark what matters.</p>
+<dl class="swap">
+  <div><dt>A coding font</dt><dd class="glyphs code"><span>=&gt;</span><i>becomes</i><span class="marked">=&gt;</span></dd></div>
+  <div><dt>A Bloodtype font</dt><dd class="glyphs word"><span>delve</span><i>becomes</i><span class="marked">delve</span></dd></div>
+</dl>
+<p>Only the drawing changes. The characters in your file, and whatever you copy, stay as they were.</p>
+    </div></section>
+    <section id="compile"><h2>Rules are compiled</h2><div class="text">
+<p>A preset is a list of rules, each with a style. The compiler draws the marked letters it needs, writes the rules as OpenType substitutions, and puts both into a copy of your font. They run before the font’s own, so its ligatures keep working.</p>
+<p>This is what HarfBuzz, the text engine in Chrome and many other apps, makes of a word in Inter Slop:</p>
+<table class="trace"><tbody>
+<tr><th>delve</th><td><code>d.bt.ai e.bt.ai l.bt.ai v.bt.ai e.bt.ai bt.tag.ai</code></td></tr>
+<tr><th>delved</th><td><code>d e l v e d</code></td></tr>
+</tbody></table>
+<p>Each letter of <code>delve</code> is swapped for an underlined twin, and the label comes after the last one.</p>
+    </div></section>
+    <section id="whole-words"><h2>Only whole words</h2><div class="text">
+<p>A font has no idea where a word ends, and a guard for every phrase would make hundreds of rules slow and large. So the first rule swaps the last letter of every word for a twin that looks the same. The rule for <code>delve</code> asks for that twin at its end. In <code>delved</code> the twin is the <code>d</code>, so the rule cannot match.</p>
+    </div></section>
+    <section id="drawing"><h2>Marks that fit your font</h2><div class="text">
+<p>Labels are drawn with your font’s own letters, and the underline follows the width of each one. In a coding font, a raised label takes no room and a solid one fills whole columns, so your code stays aligned.</p>
+<p>Colours are layers inside the font, in a table called <code>COLR</code>. There is a palette for light backgrounds and one for dark ones. Many editors only ever use the first, so its colours are readable on both.</p>
+    </div></section>
+    <section id="on"><h2>On without a setting</h2><div class="text">
+<p>Editors often turn ligatures off, which disables the feature that they run from, <code>calt</code>. Bloodtype also puts its rules in <code>ccmp</code>, which is meant for composing characters and stays on. That is why it works in the VS Code editor with default settings. Terminals often draw one character at a time, so <a href="guide.html#apps">most of them show less, or nothing</a>.</p>
+    </div></section>
+    <section id="typing"><h2>It keeps up with typing</h2><div class="text">
+<p>While you type at the end of a line, a browser keeps the letters it has already drawn. That would leave the start of a new match without its mark. So the font has rules that change nothing, but tell the text engine not to reuse those letters.</p>
+    </div></section>
+    <section id="author-preset"><h2>How it learns a voice</h2><div class="text">
+<p>The <code>author</code> preset writes its own rules. A program in <a href="https://blood-lang.org">Blood</a>, a pre-alpha language, counts phrases of one to four words in three places: the author’s texts, those of other people, and AI prose. It keeps what stands out, using the weighted log-odds ratio from <a href="https://doi.org/10.1093/pan/mpn018">Fightin’ Words</a> by Monroe, Colaresi and Quinn.</p>
+<p>What AI says and the author does not becomes a red rule. The 180 phrases that are most typical of the author are tinted. How often the author really uses those, measured on text they were not picked from, becomes the range for the score.</p>
+    </div></section>
+    <section id="name"><h2>Why it is called Bloodtype</h2><div class="text">
+<p>It began with the author preset. A lab takes a few drops of blood and tells you your type. Bloodtype does the same with your writing, though it needs more than a few drops: 30,000 words.</p>
+<p>And yes, that part is written in Blood. We could not leave that one lying there.</p>
+</div></section>
+    <section id="checked"><h2>How it is checked</h2><div class="text">
+<p><strong>Do the rules fire, and nothing else?</strong> The tests read the letters back from HarfBuzz for every rule of every preset: in capitals, in quotes, next to punctuation and inside longer words. All of them match. Other tests type a text key by key in Chromium. Both run on each push.</p>
+<p><strong>Does an author font know its author?</strong> On passages of 150 words that the fonts were not made from, this share was shown as a match:</p>
+<div class="scroll"><table class="numbers"><thead><tr><th></th><th>Twain</th><th>Wilde</th><th>Austen</th><th>Shakespeare</th><th>Poe</th></tr></thead><tbody>
+<tr><th>The author</th><td>86%</td><td>87%</td><td>88%</td><td>89%</td><td>74%</td></tr>
+<tr><th>The other four</th><td>16–24%</td><td>27–50%</td><td>10–16%</td><td>6–15%</td><td>16–40%</td></tr>
+<tr><th>AI of 2026</th><td>17%</td><td>17%</td><td>3%</td><td>0%</td><td>22%</td></tr>
+</tbody></table></div>
+<p>These authors differ in century and subject, so they are easy cases. For people who write today it is much weaker. In private tests on two of them, 53% and 68% of their own passages matched, but so did 28% and 50% of those by others in their field. <a href="https://github.com/codeatspeed/bloodtype#does-it-work">All results</a></p>
+    </div></section>
+    <footer>
+      <div class="ends">
+        <a href="./"><img src="brand/logo.svg" alt="Bloodtype"></a>
+        <p><a href="playground.html">Playground</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a><a href="llms.txt">llms.txt</a><a href="https://github.com/codeatspeed/bloodtype">Source</a><a href="https://github.com/codeatspeed/bloodtype/issues">Report a bug</a></p>
+      </div>
+      <div class="notes">
+        <p>Marks show how a text sounds, and not who or what wrote it. All keys and project names on this site are invented. What you type stays in the page.</p>
+        <p>The five voices come from 12 public-domain books on Project Gutenberg: <a href="https://github.com/codeatspeed/bloodtype/blob/main/PROVENANCE.md">the list, and what we checked</a>. The rewrites are by Claude, and not by the authors.</p>
+        <p>The fonts shown are modified versions of <a href="fonts/OFL-JetBrainsMono.txt">JetBrains Mono</a>, <a href="fonts/OFL-Inter.txt">Inter</a>, <a href="fonts/OFL-HankenGrotesk.txt">Hanken Grotesk</a>, <a href="fonts/OFL-Onest.txt">Onest</a>, <a href="fonts/OFL-GeistMono.txt">Geist Mono</a> and <a href="fonts/OFL-Gabarito.txt">Gabarito</a>. The site is set in <a href="brand/OFL-BricolageGrotesque.txt">Bricolage Grotesque</a>. All are under the SIL Open Font License. JetBrains Mono and Inter are trademarks of their owners. Neither they nor the other makers have a part in Bloodtype. Code: MIT.</p>
+        <p>The author preset is built in pre-alpha <a href="https://blood-lang.org">Blood</a>, so expect rough edges. The other presets do not need it.</p>
+      </div>
+    </footer>
+</div></main>
+<script src="highlight.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/// Splits clean text into words. The rules here are the ones the font applies while it shapes, so a
+/// phrase that is counted is a phrase that can be underlined.
+namespace brain
+
+/// Ends a phrase, such as a comma. Words are numbered from `FIRST_WORD`.
+pub const BREAK: u32 = 0
+/// Ends a phrase and a sentence.
+pub const STOP: u32 = 1
+pub const FIRST_WORD: u32 = 2
+
+/// How often a word stands inside a sentence, and how often it is capitalised there.
+@derive(Copy)
+pub struct Casing { inside: u32, capital: u32 }
+
+pub struct Vocab { ids: Map<str, u32>, words: Vec<str>, casing: Vec<Casing> }
+
+pub fn Vocab.new() -> Vocab {
+    Vocab { ids: Map.new(), words: ["", ""], casing: [Casing { inside: 0, capital: 0 }, Casing { inside: 0, capital: 0 }] }
+}
+
+priv fn Vocab.intern(mut v: Vocab, word: str) -> u32 {
+    if v.ids.lookup_str(word) is .Some(id) { return id }
+    let id = v.words.len().to_u32()
+    v.ids.insert(word.clone(), id)
+    v.words.push(word.clone())
+    v.casing.push(Casing { inside: 0, capital: 0 })
+    id
+}
+
+/// True for a word written mostly with a capital inside sentences, such as `React`. Names say what a
+/// text is about and not how it is written.
+pub fn Vocab.is_name(v: Vocab, id: u32) -> bool {
+    let c = v.casing[id.to_u64()]
+    c.inside > 0 && c.capital * 2 >= c.inside && !v.words[id.to_u64()].starts_with("i'") && v.words[id.to_u64()] != "i"
+}
+
+/// Tokens of one collection of texts. `blocks` are the offsets at which a new document, or a new
+/// stretch of a long one, begins: a phrase used in several blocks is a habit and not an accident.
+/// `paragraphs` has the number of sentences in each line that has words: a line of Markdown is a paragraph.
+pub struct Corpus { tokens: Vec<u32>, blocks: Vec<u64>, words: u64, paragraphs: Vec<u64> }
+
+pub fn Corpus.new() -> Corpus { Corpus { tokens: [], blocks: [], words: 0, paragraphs: [] } }
+
+priv const BLOCK_WORDS: u64 = 400
+
+/// Joins the two halves of `don't`, `full-stack`, `next.js` and `snake_case`.
+pub fn is_joint(c: u8) -> bool { c == '\'' || c == '-' || c == '.' || c == '_' }
+
+priv fn is_letter(c: u8) -> bool { is_word_byte(c) || c == FOREIGN }
+
+/// Reads one line. `loud` lines, such as titles, are written in capitals throughout, so they say
+/// nothing about which words are names.
+priv fn Corpus.add_line(mut k: Corpus, mut v: Vocab, b: [u8]) {
+    let first = k.tokens.len()
+    let capitals: Vec<bool> = []
+    let i: u64 = 0
+    let word = std.bytes.Bytes.new()
+    while i < b.len() {
+        let c = b[i]
+        if c == ' ' { i += 1; continue }
+        if !is_letter(c) {
+            let mark = if c == '.' || c == '!' || c == '?' || c == ';' { STOP } else { BREAK }
+            k.tokens.push(mark)
+            capitals.push(false)
+            i += 1
+            continue
+        }
+        word.clear()
+        let (usable, letters) = (true, false)
+        let capital = c >= 'A' && c <= 'Z'
+        while i < b.len() && (is_letter(b[i]) || (is_joint(b[i]) && i + 1 < b.len() && is_letter(b[i + 1]))) {
+            let x = b[i]
+            if x == FOREIGN { usable = false }
+            if x > '9' && x != '_' { letters = true }
+            word.push_byte(if x >= 'A' && x <= 'Z' { x + 32 } else { x })
+            i += 1
+        }
+        k.words += 1
+        let id = if usable && letters && word.len() <= 30 {
+            try { v.intern(word.to_str()?) } catch { std.Malformed { .. } => BREAK }
+        } else { BREAK }
+        k.tokens.push(id)
+        capitals.push(capital)
+    }
+    let (words, loud) = (0u64, 0u64)
+    for n in 0..capitals.len() {
+        if k.tokens[first + n] >= FIRST_WORD { words += 1; if capitals[n] { loud += 1 } }
+    }
+    if loud * 2 < words {
+        for n in 1..capitals.len() {
+            let id = k.tokens[first + n].to_u64()
+            if id < FIRST_WORD.to_u64() || k.tokens[first + n - 1] < FIRST_WORD { continue }
+            v.casing[id].inside += 1
+            if capitals[n] { v.casing[id].capital += 1 }
+        }
+    }
+    k.tokens.push(STOP)
+    let (sentences, open) = (0u64, false)
+    for n in first..k.tokens.len() {
+        if k.tokens[n] >= FIRST_WORD { open = true } else if k.tokens[n] == STOP && open { sentences += 1; open = false }
+    }
+    if sentences > 0 { k.paragraphs.push(sentences) }
+}
+
+/// Adds a text. A line that begins with `%%` separates two documents; the rest of it is a label, such
+/// as a date, and is not read.
+pub fn Corpus.add(mut k: Corpus, mut v: Vocab, source: str) {
+    let plain = clean(source)
+    let b = plain.view_of()
+    let at: u64 = 0
+    k.blocks.push(k.tokens.len())
+    let block_words = k.words
+    while at < b.len() {
+        let end = at
+        while end < b.len() && b[end] != '\n' { end += 1 }
+        let line = b[at..end]
+        at = end + 1
+        let divider = line.len() >= 2 && line[0] == '%' && line[1] == '%'
+        if divider || k.words - block_words >= BLOCK_WORDS { k.blocks.push(k.tokens.len()); block_words = k.words }
+        if !divider { k.add_line(mut v, line) }
+    }
+}

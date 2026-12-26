@@ -1,0 +1,167 @@
+/// Chooses the phrases the font marks. Red is what AI says and the author does not: the clichés of the
+/// baseline, and what models write when they imitate the author. Green is what the author says more
+/// than their peers do, and more than their imitators. Without peers it is what AI prose lacks.
+namespace brain
+
+@derive(Copy)
+pub struct Pick { node: u32, score: f64 }
+
+pub struct Picks { red: Vec<Pick>, green: Vec<Pick> }
+
+/// 1.96 is the two-sided 5% level. Red asks for a little less, since it also needs the author to
+/// have (almost) never used the phrase.
+priv const RED_Z: f64 = 1.645
+priv const GREEN_Z: f64 = 1.96
+/// For phrases that AI prose has and people in general do not. A small author corpus cannot prove
+/// that this author avoids `testament to`; it can only fail to contain it.
+priv const CLICHE_Z: f64 = 2.33
+
+/// Red against an imitation asks for less certainty and for more kinds of evidence. The thresholds here
+/// were set by cross-validation on training text and people who are in no test; see `Does it work?` in the README.
+priv const TELL_Z: f64 = 1.0
+priv const PEER_Z: f64 = 1.645
+priv const PEER_LIFT: f64 = 2.0
+
+/// Whether there is enough of collection `c` to compare with.
+priv fn has(t: Trie, c: u64) -> bool { t.total[c][0] >= 5_000 }
+
+/// How much more a phrase belongs to the AI baseline than to the author.
+priv fn red_score(t: Trie, node: u32) -> f64 { 0.0 - std.num.min(t.lean(node, .Author), t.lean(node, .Human)) }
+
+priv fn green_score(t: Trie, node: u32) -> f64 { if has(t, PEERS) { t.against(node, PEERS) } else { t.lean(node, .Author) } }
+
+/// Whether the phrase can stand alone: it has a word that carries meaning, no name, and no loose end.
+pub fn well_formed(t: Trie, v: Vocab, node: u32) -> bool {
+    let ids = t.path(node)
+    let content = false
+    let length = ids.len() - 1
+    for id in ids {
+        let w: view str = v.words[id.to_u64()]
+        length += w.len()
+        if v.is_name(id) { return false }
+        if !is_function_word(w) { content = true }
+    }
+    // HarfBuzz matches at most 64 glyphs of context.
+    if !content || length < 3 || length > 60 { return false }
+    if ids.len() == 1 { return true }
+    !is_loose_start(v.words[ids[0].to_u64()]) && !is_loose_end(v.words[ids[ids.len() - 1].to_u64()])
+}
+
+/// Whether the phrase is spread thinly over the blocks it occurs in. One that comes several times in
+/// a few of them is what those texts are about (`healthcare`, `jewelry`), not how they are written.
+pub fn is_style(x: Node, c: u64) -> bool { x.count[c] * 10 <= x.blocks[c] * 15 }
+
+/// Whether imitators of the author say the phrase, while neither the author nor their peers do.
+priv fn is_tell(t: Trie, node: u32) -> bool {
+    let x = t.nodes[node.to_u64()]
+    let (min_blocks, lift): (u32, f64) = if x.words == 1 { (8, 8.0) } else { (4, 4.0) }
+    // Stricter than `is_style`: a model asked for ten posts on databases says `migration` in most of them.
+    let spread = x.count[IMITATION] * 100 <= x.blocks[IMITATION] * 135
+    if x.blocks[IMITATION] < min_blocks || x.count[AUTHOR] > 1 || !spread { return false }
+    let ai = t.rate(node, IMITATION)
+    let used = x.count[AUTHOR].to_f64() * 1_000_000.0 / t.total[AUTHOR][x.words.to_u64() - 1].to_f64()
+    ai >= lift * t.rate(node, if has(t, PEERS) { PEERS } else { NEUTRAL }) && ai >= 3.0 * used && t.against(node, IMITATION) <= 0.0 - TELL_Z
+}
+
+/// Whether the AI baseline is full of the phrase and people are not.
+priv fn is_cliche(t: Trie, node: u32) -> bool {
+    let x = t.nodes[node.to_u64()]
+    // A single word is flagged wherever it stands, so it needs broader evidence than a phrase does.
+    let (min_blocks, lift): (u32, f64) = if x.words == 1 { (10, 5.0) } else { (4, 3.0) }
+    if x.blocks[BASELINE] < min_blocks || x.count[AUTHOR] > 1 || !is_style(x, BASELINE) { return false }
+    let ai = t.rate(node, BASELINE)
+    let used = x.count[AUTHOR].to_f64() * 1_000_000.0 / t.total[AUTHOR][x.words.to_u64() - 1].to_f64()
+    ai >= lift * t.rate(node, NEUTRAL) && (!has(t, PEERS) || ai >= 3.0 * t.rate(node, PEERS)) && ai >= 5.0 * used && (t.lean(node, .Author) <= 0.0 - RED_Z || t.lean(node, .Human) <= 0.0 - CLICHE_Z)
+}
+
+priv fn is_green(t: Trie, node: u32) -> bool {
+    let x = t.nodes[node.to_u64()]
+    if has(t, PEERS) {
+        let his = t.rate(node, AUTHOR)
+        return x.blocks[AUTHOR] >= (if x.words == 1 { 5 } else { 3 }) && is_style(x, AUTHOR) && his >= PEER_LIFT * t.rate(node, PEERS)
+            && his >= t.rate(node, BASELINE) && (!has(t, IMITATION) || his >= t.rate(node, IMITATION)) && t.against(node, PEERS) >= PEER_Z
+    }
+    let (min_blocks, lift): (u32, f64) = if x.words == 1 { (6, 6.0) } else { (3, 4.0) }
+    if x.blocks[AUTHOR] < min_blocks || !is_style(x, AUTHOR) { return false }
+    let his = t.rate(node, AUTHOR)
+    his >= lift * t.rate(node, BASELINE) && his >= lift * t.rate(node, NEUTRAL) && t.lean(node, .Author) >= GREEN_Z
+}
+
+/// Calls `f` with every shorter phrase inside `node`.
+priv fn Trie.parts(t: Trie, node: u32) -> Vec<u32> {
+    let ids = t.path(node)
+    let n = ids.len()
+    let parts: Vec<u32> = []
+    for from in 0..n { for to in from + 1..n + 1 { if to - from < n { parts.push(t.find(ids, from, to)) } } }
+    parts
+}
+
+/// Drops phrases another rule makes needless, then keeps the `limit` strongest.
+///
+/// `to delve into the` goes when `delve into` is marked and mostly occurs elsewhere. The other way
+/// round, `testament` goes when it nearly always is part of `testament to`.
+priv fn prune(t: Trie, c: u64, move picks: Vec<Pick>, limit: u64) -> Vec<Pick> {
+    let marked: Map<u32, bool> = Map.new()
+    for p in picks { marked.insert(p.node, true) }
+    let kept: Vec<Pick> = []
+    for p in picks {
+        let count = t.nodes[p.node.to_u64()].count[c]
+        let covered = false
+        for q in t.parts(p.node) { if marked.contains(q) && count * 2 < t.nodes[q.to_u64()].count[c] { covered = true } }
+        if !covered { kept.push(p) }
+    }
+    for p in kept {
+        let count = t.nodes[p.node.to_u64()].count[c]
+        for q in t.parts(p.node) { if marked.contains(q) && count * 10 >= t.nodes[q.to_u64()].count[c] * 9 { marked.insert(q, false) } }
+    }
+    kept.retain({ (p: Pick) -> bool => marked.lookup(p.node) ?? false })
+    // Ties are broken by the order in which phrases were first read, so a build repeats exactly.
+    kept.sort_by({ (a: Pick, b: Pick) -> Ordering => if a.score == b.score { a.node.cmp(b.node) } else if a.score > b.score { .Less } else { .Greater } })
+    if kept.len() > limit { kept.truncate(limit) }
+    kept
+}
+
+pub fn choose(t: Trie, v: Vocab, max_red: u64, max_green: u64) -> Picks {
+    let (tells, cliches, green): (Vec<Pick>, Vec<Pick>, Vec<Pick>) = ([], [], [])
+    for i in 1..t.nodes.len() {
+        let node = i.to_u32()
+        let x = t.nodes[i]
+        if x.count[AUTHOR] + x.count[BASELINE] + x.count[IMITATION] < 3 { continue }
+        if is_tell(t, node) && well_formed(t, v, node) { tells.push(Pick { node, score: 0.0 - t.against(node, IMITATION) }) }
+        else if is_cliche(t, node) && well_formed(t, v, node) { cliches.push(Pick { node, score: red_score(t, node) }) }
+        else if is_green(t, node) && well_formed(t, v, node) { green.push(Pick { node, score: green_score(t, node) }) }
+    }
+    // Tells first: a current model needs to hear of them more than of `delve`.
+    let red = prune(t, IMITATION, move tells, max_red)
+    let room = max_red - red.len()
+    for p in prune(t, BASELINE, move cliches, room) { red.push(p) }
+    Picks { red, green: prune(t, AUTHOR, move green, max_green) }
+}
+
+/// Marked phrases per 100 words of a collection, found as the font finds them: from left to right,
+/// the longest phrase first, and no two overlapping.
+@derive(Copy)
+pub struct Density { red: f64, green: f64 }
+
+pub fn density(t: Trie, p: Picks, k: Corpus) -> Density {
+    let colour: Map<u32, bool> = Map.new()
+    for x in p.red { colour.insert(x.node, true) }
+    for x in p.green { colour.insert(x.node, false) }
+    let (red, green) = (0u64, 0u64)
+    let i: u64 = 0
+    while i < k.tokens.len() {
+        let at: u32 = 0
+        let (length, is_red) = (0u64, false)
+        for n in 0..MAX_WORDS {
+            if i + n >= k.tokens.len() || k.tokens[i + n] < FIRST_WORD { break }
+            at = t.step(at, k.tokens[i + n])
+            if at == 0 { break }
+            if colour.lookup(at) is .Some(c) { length = n + 1; is_red = c }
+        }
+        if length == 0 { i += 1; continue }
+        if is_red { red += 1 } else { green += 1 }
+        i += length
+    }
+    let words = std.num.max(k.words, 1).to_f64()
+    Density { red: red.to_f64() * 100.0 / words, green: green.to_f64() * 100.0 / words }
+}

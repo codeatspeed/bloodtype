@@ -1,0 +1,95 @@
+{
+  "font": "JetBrainsMonoLogs.ttf",
+  "rules": 19,
+  "dropped_rules": 0,
+  "match_rate": 1.0,
+  "cases": 268,
+  "passed": true,
+  "checks": {
+    "examples": {
+      "cases": 9,
+      "passed": 9,
+      "failed": []
+    },
+    "every phrase alone": {
+      "cases": 17,
+      "passed": 17,
+      "failed": []
+    },
+    "Capitalised": {
+      "cases": 1,
+      "passed": 1,
+      "failed": []
+    },
+    "UPPER CASE": {
+      "cases": 1,
+      "passed": 1,
+      "failed": []
+    },
+    "in quotes": {
+      "cases": 17,
+      "passed": 17,
+      "failed": []
+    },
+    "in curly quotes": {
+      "cases": 17,
+      "passed": 17,
+      "failed": []
+    },
+    "in single quotes": {
+      "cases": 17,
+      "passed": 17,
+      "failed": []
+    },
+    "before a period": {
+      "cases": 17,
+      "passed": 17,
+      "failed": []
+    },
+    "before a comma": {
+      "cases": 17,
+      "passed": 17,
+      "failed": []
+    },
+    "in brackets": {
+      "cases": 17,
+      "passed": 17,
+      "failed": []
+    },
+    "between words": {
+      "cases": 17,
+      "passed": 17,
+      "failed": []
+    },
+    "between double spaces": {
+      "cases": 17,
+      "passed": 17,
+      "failed": []
+    },
+    "not inside a longer word": {
+      "cases": 34,
+      "passed": 34,
+      "failed": []
+    },
+    "not beside an apostrophe or hyphen": {
+      "cases": 51,
+      "passed": 51,
+      "failed": []
+    },
+    "not across a comma": {
+      "cases": 1,
+      "passed": 1,
+      "failed": []
+    },
+    "not across a double space": {
+      "cases": 1,
+      "passed": 1,
+      "failed": []
+    },
+    "control: no marks with the features off": {
+      "cases": 17,
+      "passed": 17,
+      "failed": []
+    }
+  }
+}

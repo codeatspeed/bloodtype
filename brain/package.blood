@@ -1,0 +1,7 @@
+/// `brain`: mines the phrases that separate an author from AI prose, and compiles them to OpenType.
+Package {
+    name: "brain"
+    version: "0.1.0"
+    src: "src"
+    entry: "brain.main"
+}

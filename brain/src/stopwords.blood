@@ -1,0 +1,14 @@
+namespace brain
+
+/// Function words. A phrase needs at least one word that is not here.
+priv const FUNCTION_WORDS: str = " a an the this that these those here there it its itself i me my mine myself we us our ours ourselves you your yours yourself he him his she her hers they them their theirs themselves who whom whose which what when where why how and or but nor so yet if then than as at by for from in into of off on onto out over to under up upon with without within about above after again against all also am any are be because been before being below between both can cannot could did do does doing down during each few had has have having is just may might more most must no not now only other own same shall should some such too until very was were while will would one two i'm i've i'd i'll you're you've you'd you'll we're we've we'd we'll he's she's it's they're they've they'd they'll that's there's here's what's who's isn't aren't wasn't weren't don't doesn't didn't won't wouldn't can't couldn't shouldn't hasn't haven't hadn't let's s t re ve ll d m etc via per "
+
+/// Words that leave a phrase hanging when it begins or ends with them.
+priv const LOOSE_START: str = " a an the and or but nor is are was were be been of that which who by its their your our his her them "
+priv const LOOSE_END: str = " a an the and or but nor is are was were be been that which who by its their your our his her my i we you they he she it this these those as if while when can will for from on at "
+
+priv fn listed(list: str, word: str) -> bool { list.contains(" $word ") }
+
+pub fn is_function_word(word: str) -> bool { listed(FUNCTION_WORDS, word) }
+pub fn is_loose_start(word: str) -> bool { listed(LOOSE_START, word) }
+pub fn is_loose_end(word: str) -> bool { listed(LOOSE_END, word) }

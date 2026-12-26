@@ -1,0 +1,95 @@
+{
+  "font": "JetBrainsMonoSecretsCustom.ttf",
+  "rules": 9,
+  "dropped_rules": 0,
+  "match_rate": 1.0,
+  "cases": 96,
+  "passed": true,
+  "checks": {
+    "examples": {
+      "cases": 9,
+      "passed": 9,
+      "failed": []
+    },
+    "every phrase alone": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "Capitalised": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "UPPER CASE": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "in quotes": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "in curly quotes": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "in single quotes": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "before a period": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "before a comma": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "in brackets": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "between words": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "between double spaces": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "not inside a longer word": {
+      "cases": 10,
+      "passed": 10,
+      "failed": []
+    },
+    "not beside an apostrophe or hyphen": {
+      "cases": 15,
+      "passed": 15,
+      "failed": []
+    },
+    "not across a comma": {
+      "cases": 1,
+      "passed": 1,
+      "failed": []
+    },
+    "not across a double space": {
+      "cases": 1,
+      "passed": 1,
+      "failed": []
+    },
+    "control: no marks with the features off": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    }
+  }
+}

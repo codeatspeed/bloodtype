@@ -1,0 +1,74 @@
+---
+name: write-like-$slug
+description: Write or rewrite prose in $name's voice, checked by a font. Use when the user asks for text that sounds like $name, wants AI phrasing removed from a draft in $name's name, or mentions $family.
+---
+
+# Write like $name
+
+`$font` marks two kinds of phrase while it shapes text. AI drift gets a red underline and a small `AI`
+label: AI writes it and $name does not. $name's anchors are tinted teal: $name uses them far more
+than $others. Most words should have no mark at all.
+`hb_lint.py` reads the marks back and scores the passage. It decides whether a draft is done, and you do not.
+
+## The loop
+
+This is mandatory for every text you hand over. Paths are relative to this file.
+
+1. Draft the text in $name's voice, using the profile below.
+2. Check it: `python3 hb_lint.py --font $font --brief draft.md`, or pipe the draft in. Exit
+   status 0 is a pass (no red, and sentences as uneven as $name's), 1 a fail, and 2 means the check itself did not run, which is not a pass.
+   It needs `hb-shape` (Debian, Ubuntu: `libharfbuzz-bin`; macOS: `brew install harfbuzz`), on PATH or named by the variable HB_SHAPE.
+3. If `red_count` is above 0, rewrite only the sentences that hold the `red_matches`. Say it the way
+   $name would, from scratch. Swapping in a synonym usually trades one red phrase for another.
+   If `rhythm.ok` is false, the sentences are too even: `rhythm.lengths` lists them. Join two that
+   belong together into one of more than 20 words, and cut one that repeats itself to under 6.
+4. Look at `voice.zone`, for a text of 50 words or more:
+   - `too generic`: fewer anchors than $name uses. Rework a sentence or two the way $name would put them.
+   - `in the pocket`: $name's own range, $low to $high anchors per 100 words. Leave it alone.
+   - `overdoing it`: more than $name uses, which reads as parody. Take some out.
+5. Check again. Stop at `"passed": true` and `in the pocket`, or after 5 rounds, and then say what is left.
+
+Rules for the rewrite:
+
+- Keep every fact, number and name. Do not invent opinions or experiences for $name.
+- If the subject needs a red word (a product name, a quoted title), keep it and say so.
+- Never add an anchor just to be counted. A plain sentence that fits is better.
+- No red is the floor. Read the draft once more for shape: AI prose also shows in its triads and its
+  tidy closing summaries, and the check cannot see those.
+- The result is in $name's style and not by $name. Do not present it as something $name wrote or said.
+
+## The voice
+
+Measured on $author_words words by $name.
+
+### Rhythm
+
+$rhythm
+
+### Words
+
+$style
+
+Often starts sentences with: $openers
+
+Says these often, as other people do too: $habits
+
+Uses these words a lot: $vocabulary
+
+### Anchors (tinted)
+
+$name's passages have $low to $high of these per 100 words, and $middle is typical.
+
+$anchors
+
+Also more $name's than other people's, but not tinted or counted:
+
+$more
+
+## Banned (red)
+
+The strongest $red_shown of $red_total. The font knows the rest.
+
+$red
+
+`voice_profile.json` has every phrase with its score and counts.

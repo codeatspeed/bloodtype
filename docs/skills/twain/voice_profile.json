@@ -1,0 +1,8260 @@
+{
+ "name": "Twain",
+ "author_words": 60608,
+ "baseline_words": 486299,
+ "neutral_words": 113444,
+ "peer_words": 355555,
+ "imitation_words": 0,
+ "style": {
+  "words_per_sentence": 14.94,
+  "median_sentence": 10.0,
+  "sentence_deviation": 14.31,
+  "deviation_floor": 6.97,
+  "short_sentences": 26.18,
+  "long_sentences": 24.01,
+  "paragraph_low": 1.0,
+  "paragraph_median": 2.0,
+  "paragraph_high": 4.0,
+  "one_sentence_paragraphs": 35.55,
+  "contractions": 2.24,
+  "first_person": 3.51
+ },
+ "author_marks": {
+  "red": 0.07,
+  "green": 10.61
+ },
+ "baseline_marks": {
+  "red": 13.12,
+  "green": 0.91
+ },
+ "imitation_marks": {
+  "red": 0.0,
+  "green": 0.0
+ },
+ "openers": [
+  {
+   "text": "it was",
+   "count": 55
+  },
+  {
+   "text": "there was",
+   "count": 40
+  },
+  {
+   "text": "he said",
+   "count": 35
+  },
+  {
+   "text": "i was",
+   "count": 27
+  },
+  {
+   "text": "then he",
+   "count": 25
+  },
+  {
+   "text": "so i",
+   "count": 20
+  },
+  {
+   "text": "but i",
+   "count": 19
+  },
+  {
+   "text": "he had",
+   "count": 19
+  },
+  {
+   "text": "he was",
+   "count": 19
+  },
+  {
+   "text": "so he",
+   "count": 19
+  },
+  {
+   "text": "then i",
+   "count": 17
+  },
+  {
+   "text": "i didn't",
+   "count": 14
+  },
+  {
+   "text": "i got",
+   "count": 14
+  },
+  {
+   "text": "i don't",
+   "count": 13
+  },
+  {
+   "text": "i says",
+   "count": 13
+  },
+  {
+   "text": "at last",
+   "count": 12
+  },
+  {
+   "text": "he says",
+   "count": 12
+  },
+  {
+   "text": "i had",
+   "count": 12
+  },
+  {
+   "text": "i took",
+   "count": 12
+  },
+  {
+   "text": "i went",
+   "count": 12
+  },
+  {
+   "text": "she was",
+   "count": 12
+  },
+  {
+   "text": "the boys",
+   "count": 12
+  },
+  {
+   "text": "this was",
+   "count": 11
+  },
+  {
+   "text": "i couldn't",
+   "count": 10
+  },
+  {
+   "text": "pretty soon",
+   "count": 10
+  }
+ ],
+ "vocabulary": [
+  {
+   "text": "tom",
+   "count": 351
+  },
+  {
+   "text": "said",
+   "count": 311
+  },
+  {
+   "text": "got",
+   "count": 245
+  },
+  {
+   "text": "time",
+   "count": 180
+  },
+  {
+   "text": "well",
+   "count": 171
+  },
+  {
+   "text": "see",
+   "count": 167
+  },
+  {
+   "text": "went",
+   "count": 154
+  },
+  {
+   "text": "come",
+   "count": 142
+  },
+  {
+   "text": "get",
+   "count": 140
+  },
+  {
+   "text": "good",
+   "count": 134
+  },
+  {
+   "text": "away",
+   "count": 126
+  },
+  {
+   "text": "know",
+   "count": 125
+  },
+  {
+   "text": "little",
+   "count": 125
+  },
+  {
+   "text": "like",
+   "count": 122
+  },
+  {
+   "text": "says",
+   "count": 121
+  },
+  {
+   "text": "jim",
+   "count": 120
+  },
+  {
+   "text": "ain't",
+   "count": 116
+  },
+  {
+   "text": "old",
+   "count": 116
+  },
+  {
+   "text": "around",
+   "count": 112
+  },
+  {
+   "text": "back",
+   "count": 111
+  },
+  {
+   "text": "man",
+   "count": 110
+  },
+  {
+   "text": "never",
+   "count": 105
+  },
+  {
+   "text": "long",
+   "count": 103
+  },
+  {
+   "text": "way",
+   "count": 101
+  },
+  {
+   "text": "say",
+   "count": 98
+  },
+  {
+   "text": "took",
+   "count": 96
+  },
+  {
+   "text": "boy",
+   "count": 94
+  },
+  {
+   "text": "take",
+   "count": 91
+  },
+  {
+   "text": "right",
+   "count": 90
+  },
+  {
+   "text": "warn't",
+   "count": 87
+  },
+  {
+   "text": "tell",
+   "count": 86
+  },
+  {
+   "text": "ever",
+   "count": 81
+  },
+  {
+   "text": "made",
+   "count": 81
+  },
+  {
+   "text": "along",
+   "count": 80
+  },
+  {
+   "text": "put",
+   "count": 75
+  },
+  {
+   "text": "make",
+   "count": 74
+  },
+  {
+   "text": "through",
+   "count": 74
+  },
+  {
+   "text": "going",
+   "count": 72
+  },
+  {
+   "text": "head",
+   "count": 71
+  },
+  {
+   "text": "want",
+   "count": 71
+  },
+  {
+   "text": "began",
+   "count": 66
+  },
+  {
+   "text": "let",
+   "count": 65
+  },
+  {
+   "text": "river",
+   "count": 65
+  },
+  {
+   "text": "every",
+   "count": 63
+  },
+  {
+   "text": "himself",
+   "count": 63
+  },
+  {
+   "text": "much",
+   "count": 63
+  },
+  {
+   "text": "boys",
+   "count": 62
+  },
+  {
+   "text": "looked",
+   "count": 62
+  },
+  {
+   "text": "done",
+   "count": 61
+  },
+  {
+   "text": "nothing",
+   "count": 61
+  },
+  {
+   "text": "place",
+   "count": 61
+  },
+  {
+   "text": "still",
+   "count": 58
+  },
+  {
+   "text": "till",
+   "count": 58
+  },
+  {
+   "text": "look",
+   "count": 57
+  },
+  {
+   "text": "things",
+   "count": 57
+  },
+  {
+   "text": "came",
+   "count": 56
+  },
+  {
+   "text": "dead",
+   "count": 56
+  },
+  {
+   "text": "next",
+   "count": 56
+  },
+  {
+   "text": "pretty",
+   "count": 56
+  },
+  {
+   "text": "always",
+   "count": 55
+  }
+ ],
+ "habits": [
+  {
+   "text": "got to",
+   "count": 55
+  },
+  {
+   "text": "going to",
+   "count": 47
+  },
+  {
+   "text": "to get",
+   "count": 47
+  },
+  {
+   "text": "i got",
+   "count": 45
+  },
+  {
+   "text": "i reckon",
+   "count": 42
+  },
+  {
+   "text": "want to",
+   "count": 42
+  },
+  {
+   "text": "i says",
+   "count": 34
+  },
+  {
+   "text": "this time",
+   "count": 34
+  },
+  {
+   "text": "to go",
+   "count": 33
+  },
+  {
+   "text": "to make",
+   "count": 33
+  },
+  {
+   "text": "to see",
+   "count": 33
+  },
+  {
+   "text": "at last",
+   "count": 29
+  },
+  {
+   "text": "i never",
+   "count": 29
+  },
+  {
+   "text": "kind of",
+   "count": 28
+  },
+  {
+   "text": "went to",
+   "count": 28
+  },
+  {
+   "text": "all right",
+   "count": 27
+  },
+  {
+   "text": "don't know",
+   "count": 26
+  },
+  {
+   "text": "he got",
+   "count": 26
+  },
+  {
+   "text": "i see",
+   "count": 25
+  },
+  {
+   "text": "he says",
+   "count": 24
+  },
+  {
+   "text": "wanted to",
+   "count": 24
+  },
+  {
+   "text": "i know",
+   "count": 23
+  },
+  {
+   "text": "it ain't",
+   "count": 23
+  },
+  {
+   "text": "to keep",
+   "count": 23
+  },
+  {
+   "text": "i went",
+   "count": 22
+  },
+  {
+   "text": "pretty soon",
+   "count": 22
+  },
+  {
+   "text": "to come",
+   "count": 22
+  },
+  {
+   "text": "you know",
+   "count": 22
+  },
+  {
+   "text": "he went",
+   "count": 21
+  },
+  {
+   "text": "i warn't",
+   "count": 21
+  },
+  {
+   "text": "there warn't",
+   "count": 21
+  },
+  {
+   "text": "come to",
+   "count": 20
+  },
+  {
+   "text": "i knowed",
+   "count": 20
+  },
+  {
+   "text": "end of",
+   "count": 19
+  },
+  {
+   "text": "got out",
+   "count": 19
+  },
+  {
+   "text": "i don't know",
+   "count": 19
+  },
+  {
+   "text": "i wanted",
+   "count": 19
+  },
+  {
+   "text": "it warn't",
+   "count": 19
+  },
+  {
+   "text": "there ain't",
+   "count": 19
+  },
+  {
+   "text": "tried to",
+   "count": 19
+  },
+  {
+   "text": "ain't no",
+   "count": 18
+  },
+  {
+   "text": "could see",
+   "count": 18
+  },
+  {
+   "text": "i judged",
+   "count": 18
+  },
+  {
+   "text": "seemed to",
+   "count": 18
+  },
+  {
+   "text": "told me",
+   "count": 18
+  },
+  {
+   "text": "go to",
+   "count": 17
+  },
+  {
+   "text": "used to",
+   "count": 17
+  },
+  {
+   "text": "all the time",
+   "count": 16
+  },
+  {
+   "text": "i reckoned",
+   "count": 16
+  },
+  {
+   "text": "i thought",
+   "count": 16
+  },
+  {
+   "text": "it seemed",
+   "count": 16
+  },
+  {
+   "text": "to know",
+   "count": 16
+  },
+  {
+   "text": "trying to",
+   "count": 16
+  },
+  {
+   "text": "we got",
+   "count": 16
+  },
+  {
+   "text": "didn't know",
+   "count": 15
+  },
+  {
+   "text": "didn't want",
+   "count": 15
+  },
+  {
+   "text": "full of",
+   "count": 15
+  },
+  {
+   "text": "i heard",
+   "count": 15
+  },
+  {
+   "text": "she said",
+   "count": 15
+  },
+  {
+   "text": "warn't no",
+   "count": 15
+  }
+ ],
+ "red": [
+  {
+   "phrase": "essential",
+   "score": 9.82,
+   "author_count": 0,
+   "baseline_count": 457,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "crucial",
+   "score": 9.85,
+   "author_count": 0,
+   "baseline_count": 446,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "strategies",
+   "score": 9.82,
+   "author_count": 0,
+   "baseline_count": 440,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "moreover",
+   "score": 9.76,
+   "author_count": 0,
+   "baseline_count": 438,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ensuring",
+   "score": 9.14,
+   "author_count": 0,
+   "baseline_count": 379,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "explore",
+   "score": 8.98,
+   "author_count": 0,
+   "baseline_count": 372,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "challenges",
+   "score": 8.9,
+   "author_count": 0,
+   "baseline_count": 369,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "insights",
+   "score": 8.54,
+   "author_count": 0,
+   "baseline_count": 338,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "additionally",
+   "score": 7.88,
+   "author_count": 0,
+   "baseline_count": 317,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "in conclusion",
+   "score": 8.24,
+   "author_count": 0,
+   "baseline_count": 310,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "furthermore",
+   "score": 7.72,
+   "author_count": 0,
+   "baseline_count": 278,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "fostering",
+   "score": 7.79,
+   "author_count": 0,
+   "baseline_count": 273,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "significantly",
+   "score": 7.58,
+   "author_count": 0,
+   "baseline_count": 268,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "aspects",
+   "score": 7.22,
+   "author_count": 0,
+   "baseline_count": 260,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ultimately",
+   "score": 7.22,
+   "author_count": 0,
+   "baseline_count": 260,
+   "peer_count": 13,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dive",
+   "score": 7.12,
+   "author_count": 0,
+   "baseline_count": 228,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "journey",
+   "score": 6.67,
+   "author_count": 1,
+   "baseline_count": 218,
+   "peer_count": 13,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "aspect",
+   "score": 6.89,
+   "author_count": 0,
+   "baseline_count": 214,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "collaboration",
+   "score": 6.88,
+   "author_count": 0,
+   "baseline_count": 213,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "extract",
+   "score": 6.73,
+   "author_count": 0,
+   "baseline_count": 204,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "incorporating",
+   "score": 6.46,
+   "author_count": 0,
+   "baseline_count": 191,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "enhancing",
+   "score": 6.39,
+   "author_count": 0,
+   "baseline_count": 184,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "trends",
+   "score": 6.27,
+   "author_count": 0,
+   "baseline_count": 180,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "firstly",
+   "score": 6.3,
+   "author_count": 0,
+   "baseline_count": 179,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "tailored",
+   "score": 6.3,
+   "author_count": 0,
+   "baseline_count": 179,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "enhance",
+   "score": 6.22,
+   "author_count": 0,
+   "baseline_count": 177,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "aspects of",
+   "score": 5.8,
+   "author_count": 0,
+   "baseline_count": 175,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "promoting",
+   "score": 6.13,
+   "author_count": 0,
+   "baseline_count": 169,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "guidelines",
+   "score": 6.02,
+   "author_count": 0,
+   "baseline_count": 166,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "embracing",
+   "score": 5.9,
+   "author_count": 1,
+   "baseline_count": 160,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ensures",
+   "score": 5.96,
+   "author_count": 0,
+   "baseline_count": 160,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "aspect of",
+   "score": 5.88,
+   "author_count": 0,
+   "baseline_count": 158,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "foster",
+   "score": 5.73,
+   "author_count": 0,
+   "baseline_count": 158,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "let's dive",
+   "score": 5.86,
+   "author_count": 0,
+   "baseline_count": 157,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "when it comes to",
+   "score": 5.58,
+   "author_count": 0,
+   "baseline_count": 156,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "resilience",
+   "score": 5.73,
+   "author_count": 0,
+   "baseline_count": 148,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "robust",
+   "score": 5.65,
+   "author_count": 0,
+   "baseline_count": 147,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "expertise",
+   "score": 5.69,
+   "author_count": 0,
+   "baseline_count": 146,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "navigating",
+   "score": 5.69,
+   "author_count": 0,
+   "baseline_count": 146,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "delve",
+   "score": 5.58,
+   "author_count": 0,
+   "baseline_count": 140,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "today's",
+   "score": 5.49,
+   "author_count": 0,
+   "baseline_count": 139,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "commitment to",
+   "score": 5.38,
+   "author_count": 0,
+   "baseline_count": 132,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "creativity",
+   "score": 5.31,
+   "author_count": 0,
+   "baseline_count": 127,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "implications",
+   "score": 5.16,
+   "author_count": 0,
+   "baseline_count": 120,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "significance",
+   "score": 5.09,
+   "author_count": 0,
+   "baseline_count": 120,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "optimal",
+   "score": 5.14,
+   "author_count": 0,
+   "baseline_count": 119,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "closer look",
+   "score": 5.08,
+   "author_count": 0,
+   "baseline_count": 118,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "highlights",
+   "score": 5.07,
+   "author_count": 0,
+   "baseline_count": 116,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "initiatives",
+   "score": 5.03,
+   "author_count": 0,
+   "baseline_count": 114,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "shaping",
+   "score": 4.92,
+   "author_count": 0,
+   "baseline_count": 112,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "exploration",
+   "score": 4.87,
+   "author_count": 0,
+   "baseline_count": 107,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "in today's",
+   "score": 4.77,
+   "author_count": 0,
+   "baseline_count": 104,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "take a closer look",
+   "score": 4.63,
+   "author_count": 0,
+   "baseline_count": 104,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "fosters",
+   "score": 4.59,
+   "author_count": 0,
+   "baseline_count": 102,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stakeholders",
+   "score": 4.76,
+   "author_count": 0,
+   "baseline_count": 102,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "deeper into",
+   "score": 4.68,
+   "author_count": 0,
+   "baseline_count": 100,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "enhanced",
+   "score": 4.69,
+   "author_count": 0,
+   "baseline_count": 99,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "intricate",
+   "score": 4.69,
+   "author_count": 0,
+   "baseline_count": 99,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "consequently",
+   "score": 4.64,
+   "author_count": 0,
+   "baseline_count": 97,
+   "peer_count": 15,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "delve into",
+   "score": 4.59,
+   "author_count": 0,
+   "baseline_count": 96,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "functionality",
+   "score": 4.62,
+   "author_count": 0,
+   "baseline_count": 96,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "tailored to",
+   "score": 4.59,
+   "author_count": 0,
+   "baseline_count": 96,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "best practices",
+   "author_count": 0,
+   "baseline_count": 93
+  },
+  {
+   "phrase": "embrace",
+   "score": 4.54,
+   "author_count": 0,
+   "baseline_count": 93,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "wellbeing",
+   "score": 4.54,
+   "author_count": 0,
+   "baseline_count": 93,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "empathy",
+   "score": 4.52,
+   "author_count": 0,
+   "baseline_count": 92,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "boundaries",
+   "score": 4.49,
+   "author_count": 0,
+   "baseline_count": 91,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "whether you're",
+   "score": 4.46,
+   "author_count": 0,
+   "baseline_count": 91,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "encourages",
+   "score": 4.44,
+   "author_count": 0,
+   "baseline_count": 89,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "utilizing",
+   "score": 4.44,
+   "author_count": 0,
+   "baseline_count": 89,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "adaptability",
+   "score": 4.42,
+   "author_count": 0,
+   "baseline_count": 88,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "leveraging",
+   "score": 4.42,
+   "author_count": 0,
+   "baseline_count": 88,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "serves as a",
+   "author_count": 0,
+   "baseline_count": 88
+  },
+  {
+   "phrase": "transparency",
+   "score": 4.42,
+   "author_count": 0,
+   "baseline_count": 88,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "collective",
+   "score": 4.39,
+   "author_count": 0,
+   "baseline_count": 87,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "insights into",
+   "author_count": 0,
+   "baseline_count": 87
+  },
+  {
+   "phrase": "vibrant",
+   "score": 4.29,
+   "author_count": 0,
+   "baseline_count": 86,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dynamics",
+   "score": 4.34,
+   "author_count": 0,
+   "baseline_count": 85,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "monitoring",
+   "score": 4.32,
+   "author_count": 0,
+   "baseline_count": 84,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "regulatory",
+   "score": 4.32,
+   "author_count": 0,
+   "baseline_count": 84,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "let's take a closer",
+   "score": 4.14,
+   "author_count": 0,
+   "baseline_count": 83,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "realm of",
+   "score": 4.16,
+   "author_count": 1,
+   "baseline_count": 83,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "selecting",
+   "score": 4.29,
+   "author_count": 0,
+   "baseline_count": 83,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "this section",
+   "score": 4.26,
+   "author_count": 0,
+   "baseline_count": 83,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "crafting",
+   "score": 4.27,
+   "author_count": 0,
+   "baseline_count": 82,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "delivering",
+   "score": 4.18,
+   "author_count": 1,
+   "baseline_count": 82,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "highlighting",
+   "score": 4.27,
+   "author_count": 0,
+   "baseline_count": 82,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "aims to",
+   "score": 4.11,
+   "author_count": 0,
+   "baseline_count": 81,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "facilitate",
+   "score": 4.02,
+   "author_count": 0,
+   "baseline_count": 80,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "minimizing",
+   "score": 4.21,
+   "author_count": 0,
+   "baseline_count": 80,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "seamless",
+   "score": 4.21,
+   "author_count": 0,
+   "baseline_count": 80,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "barriers",
+   "score": 4.19,
+   "author_count": 0,
+   "baseline_count": 79,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "procedures",
+   "score": 4.19,
+   "author_count": 0,
+   "baseline_count": 79,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "transformation",
+   "score": 4.16,
+   "author_count": 0,
+   "baseline_count": 78,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "compatibility",
+   "score": 4.13,
+   "author_count": 0,
+   "baseline_count": 77,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "flavors",
+   "score": 4.13,
+   "author_count": 0,
+   "baseline_count": 77,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "real-world",
+   "score": 4.02,
+   "author_count": 0,
+   "baseline_count": 76,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "utilize",
+   "author_count": 0,
+   "baseline_count": 76
+  },
+  {
+   "phrase": "this chapter",
+   "score": 4.05,
+   "author_count": 0,
+   "baseline_count": 75,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "will delve",
+   "score": 4.05,
+   "author_count": 0,
+   "baseline_count": 75,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "deep into",
+   "score": 4.03,
+   "author_count": 0,
+   "baseline_count": 74,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "countless",
+   "score": 4.0,
+   "author_count": 0,
+   "baseline_count": 72,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "perspectives",
+   "score": 4.0,
+   "author_count": 0,
+   "baseline_count": 72,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "case study",
+   "score": 3.94,
+   "author_count": 0,
+   "baseline_count": 71,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "compelling",
+   "score": 3.97,
+   "author_count": 0,
+   "baseline_count": 71,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "cultivating",
+   "score": 3.97,
+   "author_count": 0,
+   "baseline_count": 71,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "objectives",
+   "score": 3.97,
+   "author_count": 0,
+   "baseline_count": 71,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "cutting-edge",
+   "score": 3.91,
+   "author_count": 0,
+   "baseline_count": 69,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "nurturing",
+   "score": 3.91,
+   "author_count": 0,
+   "baseline_count": 69,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "sustainability",
+   "score": 3.79,
+   "author_count": 0,
+   "baseline_count": 68,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "valuable insights",
+   "author_count": 0,
+   "baseline_count": 68
+  },
+  {
+   "phrase": "across various",
+   "score": 3.83,
+   "author_count": 0,
+   "baseline_count": 67,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "efficiently",
+   "score": 3.86,
+   "author_count": 0,
+   "baseline_count": 67,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "balance between",
+   "score": 3.68,
+   "author_count": 0,
+   "baseline_count": 66,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "rigorous",
+   "score": 3.83,
+   "author_count": 0,
+   "baseline_count": 66,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "discussions",
+   "score": 3.8,
+   "author_count": 0,
+   "baseline_count": 65,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "storytelling",
+   "score": 3.8,
+   "author_count": 0,
+   "baseline_count": 65,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "boasts",
+   "score": 3.64,
+   "author_count": 0,
+   "baseline_count": 63,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "essential for",
+   "author_count": 0,
+   "baseline_count": 63
+  },
+  {
+   "phrase": "seamlessly",
+   "score": 3.74,
+   "author_count": 0,
+   "baseline_count": 63,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "limitations",
+   "score": 3.71,
+   "author_count": 0,
+   "baseline_count": 62,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "holistic",
+   "score": 3.68,
+   "author_count": 0,
+   "baseline_count": 61,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "align",
+   "score": 3.65,
+   "author_count": 0,
+   "baseline_count": 60,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "accountability",
+   "score": 3.62,
+   "author_count": 0,
+   "baseline_count": 59,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "cultivate",
+   "score": 3.62,
+   "author_count": 0,
+   "baseline_count": 59,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "enhances",
+   "score": 3.62,
+   "author_count": 0,
+   "baseline_count": 59,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ensuring that",
+   "author_count": 0,
+   "baseline_count": 59
+  },
+  {
+   "phrase": "thrive",
+   "score": 3.51,
+   "author_count": 0,
+   "baseline_count": 59,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "treatments",
+   "score": 3.62,
+   "author_count": 0,
+   "baseline_count": 59,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "versatile",
+   "score": 3.62,
+   "author_count": 0,
+   "baseline_count": 59,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "leverage",
+   "score": 3.59,
+   "author_count": 0,
+   "baseline_count": 58,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "more than just",
+   "author_count": 0,
+   "baseline_count": 58
+  },
+  {
+   "phrase": "alternatives",
+   "score": 3.53,
+   "author_count": 0,
+   "baseline_count": 56,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "aspiring",
+   "score": 3.53,
+   "author_count": 0,
+   "baseline_count": 56,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "embark",
+   "score": 3.53,
+   "author_count": 0,
+   "baseline_count": 56,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "cater",
+   "score": 3.49,
+   "author_count": 0,
+   "baseline_count": 55,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "let's explore",
+   "author_count": 0,
+   "baseline_count": 55
+  },
+  {
+   "phrase": "let's talk about",
+   "score": 3.43,
+   "author_count": 0,
+   "baseline_count": 55,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "captivating",
+   "score": 3.46,
+   "author_count": 0,
+   "baseline_count": 54,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "illustrate",
+   "score": 3.46,
+   "author_count": 0,
+   "baseline_count": 54,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "intricacies",
+   "score": 3.46,
+   "author_count": 0,
+   "baseline_count": 54,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "nuances",
+   "score": 3.35,
+   "author_count": 0,
+   "baseline_count": 54,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "participation",
+   "score": 3.46,
+   "author_count": 0,
+   "baseline_count": 54,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "various aspects",
+   "author_count": 0,
+   "baseline_count": 54
+  },
+  {
+   "phrase": "authenticity",
+   "score": 3.43,
+   "author_count": 0,
+   "baseline_count": 53,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "agencies",
+   "score": 3.4,
+   "author_count": 0,
+   "baseline_count": 52,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "as mentioned",
+   "score": 3.37,
+   "author_count": 0,
+   "baseline_count": 52,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "factors such as",
+   "author_count": 0,
+   "baseline_count": 52
+  },
+  {
+   "phrase": "navigating the",
+   "author_count": 0,
+   "baseline_count": 52
+  },
+  {
+   "phrase": "paramount",
+   "score": 3.4,
+   "author_count": 0,
+   "baseline_count": 52,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "pivotal",
+   "score": 3.28,
+   "author_count": 0,
+   "baseline_count": 52,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "reliability",
+   "score": 3.36,
+   "author_count": 0,
+   "baseline_count": 51,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "visibility",
+   "score": 3.36,
+   "author_count": 0,
+   "baseline_count": 51,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "acknowledging",
+   "score": 3.33,
+   "author_count": 0,
+   "baseline_count": 50,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "customized",
+   "score": 3.33,
+   "author_count": 0,
+   "baseline_count": 50,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "at its core",
+   "score": 3.24,
+   "author_count": 0,
+   "baseline_count": 49,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "by incorporating",
+   "author_count": 0,
+   "baseline_count": 49
+  },
+  {
+   "phrase": "incorporate",
+   "score": 3.3,
+   "author_count": 0,
+   "baseline_count": 49,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "it's essential to",
+   "author_count": 0,
+   "baseline_count": 49
+  },
+  {
+   "phrase": "practitioners",
+   "score": 3.3,
+   "author_count": 0,
+   "baseline_count": 49,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "protocols",
+   "score": 3.3,
+   "author_count": 0,
+   "baseline_count": 49,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "streamline",
+   "score": 3.3,
+   "author_count": 0,
+   "baseline_count": 49,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "testament",
+   "score": 3.3,
+   "author_count": 0,
+   "baseline_count": 49,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "facilitating",
+   "score": 3.26,
+   "author_count": 0,
+   "baseline_count": 48,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "in the world of",
+   "author_count": 0,
+   "baseline_count": 48
+  },
+  {
+   "phrase": "manual",
+   "score": 3.26,
+   "author_count": 0,
+   "baseline_count": 48,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "reputable",
+   "score": 3.26,
+   "author_count": 0,
+   "baseline_count": 48,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "mastering",
+   "score": 3.23,
+   "author_count": 0,
+   "baseline_count": 47,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "plays a crucial role",
+   "author_count": 0,
+   "baseline_count": 47
+  },
+  {
+   "phrase": "resonate",
+   "score": 3.23,
+   "author_count": 0,
+   "baseline_count": 47,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "strive",
+   "score": 3.23,
+   "author_count": 0,
+   "baseline_count": 47,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to individual",
+   "score": 3.21,
+   "author_count": 0,
+   "baseline_count": 47,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "underscores",
+   "score": 3.23,
+   "author_count": 0,
+   "baseline_count": 47,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "adversity",
+   "score": 3.2,
+   "author_count": 0,
+   "baseline_count": 46,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "credibility",
+   "score": 3.2,
+   "author_count": 0,
+   "baseline_count": 46,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "embark on",
+   "author_count": 0,
+   "baseline_count": 46
+  },
+  {
+   "phrase": "therapeutic",
+   "score": 3.2,
+   "author_count": 0,
+   "baseline_count": 46,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "transforming",
+   "score": 3.2,
+   "author_count": 0,
+   "baseline_count": 46,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "elevate",
+   "score": 3.16,
+   "author_count": 0,
+   "baseline_count": 45,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "obstacles",
+   "score": 3.16,
+   "author_count": 0,
+   "baseline_count": 45,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "organizational",
+   "score": 3.16,
+   "author_count": 0,
+   "baseline_count": 45,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "proactive",
+   "score": 3.16,
+   "author_count": 0,
+   "baseline_count": 45,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "some key",
+   "score": 3.14,
+   "author_count": 0,
+   "baseline_count": 45,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "unparalleled",
+   "score": 3.16,
+   "author_count": 0,
+   "baseline_count": 45,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "what exactly",
+   "score": 3.14,
+   "author_count": 0,
+   "baseline_count": 45,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "cater to",
+   "score": 3.1,
+   "author_count": 0,
+   "baseline_count": 44,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "harnessing",
+   "score": 3.0,
+   "author_count": 0,
+   "baseline_count": 44,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "intersection",
+   "score": 3.13,
+   "author_count": 0,
+   "baseline_count": 44,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "it is essential to",
+   "author_count": 0,
+   "baseline_count": 44
+  },
+  {
+   "phrase": "seasoned",
+   "score": 3.13,
+   "author_count": 0,
+   "baseline_count": 44,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "showcases",
+   "score": 3.0,
+   "author_count": 0,
+   "baseline_count": 44,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "affordability",
+   "score": 3.09,
+   "author_count": 0,
+   "baseline_count": 43,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "criteria",
+   "score": 3.09,
+   "author_count": 0,
+   "baseline_count": 43,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "intricacies of",
+   "score": 3.07,
+   "author_count": 0,
+   "baseline_count": 43,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "relevance",
+   "score": 3.09,
+   "author_count": 0,
+   "baseline_count": 43,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "testament to",
+   "score": 3.07,
+   "author_count": 0,
+   "baseline_count": 43,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "this article",
+   "score": 3.07,
+   "author_count": 0,
+   "baseline_count": 43,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "catering",
+   "score": 3.05,
+   "author_count": 0,
+   "baseline_count": 42,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "guarantees",
+   "score": 3.05,
+   "author_count": 0,
+   "baseline_count": 42,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "workshops",
+   "score": 3.05,
+   "author_count": 0,
+   "baseline_count": 42,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "allows us to",
+   "score": 2.96,
+   "author_count": 0,
+   "baseline_count": 41,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "continuous improvement",
+   "author_count": 0,
+   "baseline_count": 41
+  },
+  {
+   "phrase": "craftsmanship",
+   "score": 3.02,
+   "author_count": 0,
+   "baseline_count": 41,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "empower",
+   "score": 3.02,
+   "author_count": 0,
+   "baseline_count": 41,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "entails",
+   "score": 3.02,
+   "author_count": 0,
+   "baseline_count": 41,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "highlight",
+   "score": 3.02,
+   "author_count": 0,
+   "baseline_count": 41,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "mitigate",
+   "score": 2.88,
+   "author_count": 0,
+   "baseline_count": 41,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "motivation",
+   "score": 3.02,
+   "author_count": 0,
+   "baseline_count": 41,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "tutorial",
+   "score": 3.02,
+   "author_count": 0,
+   "baseline_count": 41,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "collaborate",
+   "score": 2.98,
+   "author_count": 0,
+   "baseline_count": 40,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "empowers",
+   "score": 2.98,
+   "author_count": 0,
+   "baseline_count": 40,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "inclusivity",
+   "score": 2.98,
+   "author_count": 0,
+   "baseline_count": 40,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "relying",
+   "score": 2.98,
+   "author_count": 0,
+   "baseline_count": 40,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "showcasing",
+   "score": 2.98,
+   "author_count": 0,
+   "baseline_count": 40,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "through the lens of",
+   "score": 2.87,
+   "author_count": 0,
+   "baseline_count": 40,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "align with",
+   "score": 2.92,
+   "author_count": 0,
+   "baseline_count": 39,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "empowering",
+   "score": 2.94,
+   "author_count": 0,
+   "baseline_count": 39,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ensures that",
+   "author_count": 0,
+   "baseline_count": 39
+  },
+  {
+   "phrase": "governing",
+   "score": 2.94,
+   "author_count": 0,
+   "baseline_count": 39,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to sum up",
+   "score": 2.89,
+   "author_count": 0,
+   "baseline_count": 39,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to traditional",
+   "score": 2.92,
+   "author_count": 0,
+   "baseline_count": 39,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "enduring",
+   "score": 2.9,
+   "author_count": 0,
+   "baseline_count": 38,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "messaging",
+   "score": 2.9,
+   "author_count": 0,
+   "baseline_count": 38,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "personal growth",
+   "author_count": 0,
+   "baseline_count": 38
+  },
+  {
+   "phrase": "prowess",
+   "score": 2.9,
+   "author_count": 0,
+   "baseline_count": 38,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "supportive",
+   "score": 2.9,
+   "author_count": 0,
+   "baseline_count": 38,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to increased",
+   "score": 2.88,
+   "author_count": 0,
+   "baseline_count": 38,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "transformative",
+   "score": 2.9,
+   "author_count": 0,
+   "baseline_count": 38,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "algorithms",
+   "score": 2.87,
+   "author_count": 0,
+   "baseline_count": 37,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "automated",
+   "score": 2.87,
+   "author_count": 0,
+   "baseline_count": 37,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "conversely",
+   "score": 2.87,
+   "author_count": 0,
+   "baseline_count": 37,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "by embracing",
+   "author_count": 0,
+   "baseline_count": 36
+  },
+  {
+   "phrase": "mindset",
+   "score": 2.83,
+   "author_count": 0,
+   "baseline_count": 36,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "in the realm of",
+   "author_count": 0,
+   "baseline_count": 35
+  },
+  {
+   "phrase": "timeless",
+   "score": 2.79,
+   "author_count": 0,
+   "baseline_count": 35,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "strive to",
+   "score": 2.73,
+   "author_count": 0,
+   "baseline_count": 34,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "thriving",
+   "score": 2.59,
+   "author_count": 0,
+   "baseline_count": 34,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "deep dive",
+   "author_count": 0,
+   "baseline_count": 33
+  },
+  {
+   "phrase": "encompass",
+   "score": 2.55,
+   "author_count": 0,
+   "baseline_count": 33,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "intersection of",
+   "score": 2.69,
+   "author_count": 0,
+   "baseline_count": 33,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "at the heart of",
+   "author_count": 0,
+   "baseline_count": 32
+  },
+  {
+   "phrase": "digital age",
+   "score": 2.65,
+   "author_count": 0,
+   "baseline_count": 32,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "effective communication",
+   "author_count": 0,
+   "baseline_count": 32
+  },
+  {
+   "phrase": "encompasses",
+   "author_count": 0,
+   "baseline_count": 32
+  },
+  {
+   "phrase": "interestingly",
+   "score": 2.67,
+   "author_count": 0,
+   "baseline_count": 32,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "mindfulness",
+   "author_count": 0,
+   "baseline_count": 32
+  },
+  {
+   "phrase": "multifaceted",
+   "score": 2.67,
+   "author_count": 0,
+   "baseline_count": 32,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "numerous benefits",
+   "author_count": 0,
+   "baseline_count": 32
+  },
+  {
+   "phrase": "play a crucial role",
+   "author_count": 0,
+   "baseline_count": 32
+  },
+  {
+   "phrase": "resonate with",
+   "score": 2.65,
+   "author_count": 0,
+   "baseline_count": 32,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "showcase",
+   "score": 2.67,
+   "author_count": 0,
+   "baseline_count": 32,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "meticulous",
+   "score": 2.62,
+   "author_count": 0,
+   "baseline_count": 31,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to make informed decisions",
+   "author_count": 0,
+   "baseline_count": 31
+  },
+  {
+   "phrase": "by understanding",
+   "author_count": 0,
+   "baseline_count": 30
+  },
+  {
+   "phrase": "exemplifies",
+   "score": 2.58,
+   "author_count": 0,
+   "baseline_count": 30,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "fast-paced",
+   "score": 2.58,
+   "author_count": 0,
+   "baseline_count": 30,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "groundbreaking",
+   "score": 2.58,
+   "author_count": 0,
+   "baseline_count": 30,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "top-notch",
+   "score": 2.58,
+   "author_count": 0,
+   "baseline_count": 30,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "embodies",
+   "score": 2.54,
+   "author_count": 0,
+   "baseline_count": 29,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "technological advancements",
+   "author_count": 0,
+   "baseline_count": 29
+  },
+  {
+   "phrase": "alleviate",
+   "score": 2.49,
+   "author_count": 0,
+   "baseline_count": 28,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "delve deeper",
+   "author_count": 0,
+   "baseline_count": 28
+  },
+  {
+   "phrase": "ever-evolving",
+   "score": 2.49,
+   "author_count": 0,
+   "baseline_count": 28,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "goes beyond",
+   "score": 2.48,
+   "author_count": 0,
+   "baseline_count": 28,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "key aspects",
+   "author_count": 0,
+   "baseline_count": 28
+  },
+  {
+   "phrase": "landscape of",
+   "author_count": 0,
+   "baseline_count": 28
+  },
+  {
+   "phrase": "unlock",
+   "author_count": 1,
+   "baseline_count": 28
+  },
+  {
+   "phrase": "crafted",
+   "score": 2.45,
+   "author_count": 0,
+   "baseline_count": 27,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "delving",
+   "score": 2.45,
+   "author_count": 0,
+   "baseline_count": 27,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "highlights the importance",
+   "author_count": 0,
+   "baseline_count": 27
+  },
+  {
+   "phrase": "nuanced",
+   "score": 2.45,
+   "author_count": 0,
+   "baseline_count": 27,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "tapestry",
+   "score": 2.45,
+   "author_count": 0,
+   "baseline_count": 27,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "underscore",
+   "score": 2.45,
+   "author_count": 0,
+   "baseline_count": 27,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "unlocking",
+   "score": 2.45,
+   "author_count": 0,
+   "baseline_count": 27,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "whether you're a",
+   "author_count": 0,
+   "baseline_count": 27
+  },
+  {
+   "phrase": "innovative solutions",
+   "author_count": 0,
+   "baseline_count": 26
+  },
+  {
+   "phrase": "isn't just",
+   "author_count": 0,
+   "baseline_count": 26
+  },
+  {
+   "phrase": "navigate the",
+   "author_count": 0,
+   "baseline_count": 26
+  },
+  {
+   "phrase": "plays a significant role",
+   "author_count": 0,
+   "baseline_count": 26
+  },
+  {
+   "phrase": "strategies for",
+   "author_count": 0,
+   "baseline_count": 26
+  },
+  {
+   "phrase": "continuous learning",
+   "author_count": 0,
+   "baseline_count": 25
+  },
+  {
+   "phrase": "delves",
+   "score": 2.36,
+   "author_count": 0,
+   "baseline_count": 25,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "embarking",
+   "score": 2.36,
+   "author_count": 0,
+   "baseline_count": 25,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "embarking on",
+   "author_count": 0,
+   "baseline_count": 25
+  },
+  {
+   "phrase": "shed light on",
+   "author_count": 0,
+   "baseline_count": 25
+  },
+  {
+   "phrase": "unique challenges",
+   "author_count": 0,
+   "baseline_count": 25
+  },
+  {
+   "phrase": "unwavering",
+   "score": 2.36,
+   "author_count": 0,
+   "baseline_count": 25,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "aiming to",
+   "author_count": 0,
+   "baseline_count": 24
+  },
+  {
+   "phrase": "full potential",
+   "author_count": 0,
+   "baseline_count": 24
+  },
+  {
+   "phrase": "indispensable",
+   "author_count": 0,
+   "baseline_count": 24
+  },
+  {
+   "phrase": "reminiscent of",
+   "author_count": 0,
+   "baseline_count": 24
+  },
+  {
+   "phrase": "tap into",
+   "author_count": 0,
+   "baseline_count": 24
+  },
+  {
+   "phrase": "transcends",
+   "author_count": 0,
+   "baseline_count": 24
+  },
+  {
+   "phrase": "user-friendly",
+   "author_count": 0,
+   "baseline_count": 24
+  },
+  {
+   "phrase": "bolster",
+   "author_count": 0,
+   "baseline_count": 23
+  },
+  {
+   "phrase": "crucial to",
+   "author_count": 0,
+   "baseline_count": 23
+  },
+  {
+   "phrase": "first and foremost",
+   "author_count": 0,
+   "baseline_count": 23
+  },
+  {
+   "phrase": "in summary",
+   "author_count": 0,
+   "baseline_count": 23
+  },
+  {
+   "phrase": "delves into",
+   "author_count": 0,
+   "baseline_count": 22
+  },
+  {
+   "phrase": "diving into",
+   "author_count": 0,
+   "baseline_count": 22
+  },
+  {
+   "phrase": "gain insights",
+   "author_count": 0,
+   "baseline_count": 22
+  },
+  {
+   "phrase": "have you ever wondered",
+   "author_count": 0,
+   "baseline_count": 22
+  },
+  {
+   "phrase": "it is crucial to",
+   "author_count": 0,
+   "baseline_count": 22
+  },
+  {
+   "phrase": "long-term success",
+   "author_count": 0,
+   "baseline_count": 22
+  },
+  {
+   "phrase": "look no further than",
+   "author_count": 0,
+   "baseline_count": 22
+  },
+  {
+   "phrase": "tapping into",
+   "author_count": 0,
+   "baseline_count": 22
+  },
+  {
+   "phrase": "wide range of",
+   "author_count": 0,
+   "baseline_count": 22
+  },
+  {
+   "phrase": "aligns with",
+   "author_count": 0,
+   "baseline_count": 21
+  },
+  {
+   "phrase": "by fostering",
+   "author_count": 0,
+   "baseline_count": 21
+  },
+  {
+   "phrase": "importantly",
+   "author_count": 0,
+   "baseline_count": 21
+  },
+  {
+   "phrase": "meaningful connections",
+   "author_count": 0,
+   "baseline_count": 21
+  },
+  {
+   "phrase": "mitigating",
+   "author_count": 0,
+   "baseline_count": 21
+  },
+  {
+   "phrase": "self-discovery",
+   "author_count": 0,
+   "baseline_count": 21
+  },
+  {
+   "phrase": "a testament to",
+   "author_count": 0,
+   "baseline_count": 20
+  },
+  {
+   "phrase": "in today's fast-paced",
+   "author_count": 0,
+   "baseline_count": 20
+  },
+  {
+   "phrase": "invaluable",
+   "author_count": 0,
+   "baseline_count": 20
+  },
+  {
+   "phrase": "make informed decisions",
+   "author_count": 0,
+   "baseline_count": 20
+  },
+  {
+   "phrase": "meticulously",
+   "author_count": 0,
+   "baseline_count": 20
+  },
+  {
+   "phrase": "revolutionizing",
+   "author_count": 0,
+   "baseline_count": 20
+  },
+  {
+   "phrase": "scalability",
+   "author_count": 0,
+   "baseline_count": 20
+  },
+  {
+   "phrase": "seamless integration",
+   "author_count": 0,
+   "baseline_count": 20
+  },
+  {
+   "phrase": "streamlining",
+   "author_count": 0,
+   "baseline_count": 20
+  },
+  {
+   "phrase": "unprecedented",
+   "author_count": 0,
+   "baseline_count": 20
+  },
+  {
+   "phrase": "bolstering",
+   "author_count": 0,
+   "baseline_count": 19
+  },
+  {
+   "phrase": "by leveraging",
+   "author_count": 0,
+   "baseline_count": 19
+  },
+  {
+   "phrase": "interplay between",
+   "author_count": 0,
+   "baseline_count": 19
+  },
+  {
+   "phrase": "moving forward",
+   "author_count": 0,
+   "baseline_count": 19
+  },
+  {
+   "phrase": "plays a pivotal role",
+   "author_count": 0,
+   "baseline_count": 19
+  },
+  {
+   "phrase": "plays a vital role",
+   "author_count": 0,
+   "baseline_count": 19
+  },
+  {
+   "phrase": "self-care",
+   "author_count": 0,
+   "baseline_count": 19
+  },
+  {
+   "phrase": "shedding light on",
+   "author_count": 0,
+   "baseline_count": 19
+  },
+  {
+   "phrase": "significantly enhance",
+   "author_count": 0,
+   "baseline_count": 19
+  },
+  {
+   "phrase": "bustling",
+   "author_count": 0,
+   "baseline_count": 18
+  },
+  {
+   "phrase": "it's important to note",
+   "author_count": 0,
+   "baseline_count": 18
+  },
+  {
+   "phrase": "pave the way",
+   "author_count": 0,
+   "baseline_count": 18
+  },
+  {
+   "phrase": "comprehensive guide",
+   "author_count": 0,
+   "baseline_count": 17
+  },
+  {
+   "phrase": "culture of",
+   "author_count": 0,
+   "baseline_count": 17
+  },
+  {
+   "phrase": "delicate balance",
+   "author_count": 0,
+   "baseline_count": 17
+  },
+  {
+   "phrase": "delving into",
+   "author_count": 0,
+   "baseline_count": 17
+  },
+  {
+   "phrase": "let's dive in",
+   "author_count": 0,
+   "baseline_count": 17
+  },
+  {
+   "phrase": "sheds light on",
+   "author_count": 0,
+   "baseline_count": 17
+  },
+  {
+   "phrase": "thought-provoking",
+   "author_count": 0,
+   "baseline_count": 17
+  },
+  {
+   "phrase": "cornerstone of",
+   "author_count": 0,
+   "baseline_count": 16
+  },
+  {
+   "phrase": "encompassing",
+   "author_count": 0,
+   "baseline_count": 16
+  },
+  {
+   "phrase": "it's crucial to",
+   "author_count": 0,
+   "baseline_count": 16
+  },
+  {
+   "phrase": "nestled",
+   "author_count": 0,
+   "baseline_count": 16
+  },
+  {
+   "phrase": "serves as a reminder",
+   "author_count": 0,
+   "baseline_count": 16
+  },
+  {
+   "phrase": "state-of-the-art",
+   "author_count": 0,
+   "baseline_count": 16
+  },
+  {
+   "phrase": "stay ahead",
+   "author_count": 0,
+   "baseline_count": 16
+  },
+  {
+   "phrase": "strike a balance",
+   "author_count": 0,
+   "baseline_count": 16
+  },
+  {
+   "phrase": "elevate your",
+   "author_count": 0,
+   "baseline_count": 15
+  },
+  {
+   "phrase": "essential to",
+   "author_count": 0,
+   "baseline_count": 15
+  },
+  {
+   "phrase": "it's worth noting",
+   "author_count": 0,
+   "baseline_count": 15
+  },
+  {
+   "phrase": "let's delve",
+   "author_count": 0,
+   "baseline_count": 15
+  },
+  {
+   "phrase": "rich tapestry",
+   "author_count": 0,
+   "baseline_count": 15
+  },
+  {
+   "phrase": "closer look at",
+   "author_count": 0,
+   "baseline_count": 14
+  },
+  {
+   "phrase": "endless possibilities",
+   "author_count": 0,
+   "baseline_count": 14
+  },
+  {
+   "phrase": "notably",
+   "author_count": 1,
+   "baseline_count": 14
+  },
+  {
+   "phrase": "resonates",
+   "author_count": 0,
+   "baseline_count": 14
+  },
+  {
+   "phrase": "revolutionize",
+   "author_count": 0,
+   "baseline_count": 14
+  },
+  {
+   "phrase": "significant role in",
+   "author_count": 0,
+   "baseline_count": 14
+  },
+  {
+   "phrase": "growth mindset",
+   "author_count": 0,
+   "baseline_count": 13
+  },
+  {
+   "phrase": "holistic approach",
+   "author_count": 0,
+   "baseline_count": 13
+  },
+  {
+   "phrase": "informed decisions",
+   "author_count": 0,
+   "baseline_count": 13
+  },
+  {
+   "phrase": "it is worth noting",
+   "author_count": 0,
+   "baseline_count": 13
+  },
+  {
+   "phrase": "key considerations",
+   "author_count": 0,
+   "baseline_count": 13
+  },
+  {
+   "phrase": "speaks volumes",
+   "author_count": 0,
+   "baseline_count": 13
+  },
+  {
+   "phrase": "symphony of",
+   "author_count": 0,
+   "baseline_count": 13
+  },
+  {
+   "phrase": "unique opportunity",
+   "author_count": 0,
+   "baseline_count": 13
+  },
+  {
+   "phrase": "actionable",
+   "author_count": 0,
+   "baseline_count": 12
+  },
+  {
+   "phrase": "elevating",
+   "author_count": 0,
+   "baseline_count": 12
+  },
+  {
+   "phrase": "it's not just",
+   "author_count": 0,
+   "baseline_count": 12
+  },
+  {
+   "phrase": "new heights",
+   "author_count": 0,
+   "baseline_count": 12
+  },
+  {
+   "phrase": "unleashing",
+   "author_count": 0,
+   "baseline_count": 12
+  },
+  {
+   "phrase": "well-being",
+   "author_count": 0,
+   "baseline_count": 12
+  },
+  {
+   "phrase": "constantly evolving",
+   "author_count": 0,
+   "baseline_count": 11
+  },
+  {
+   "phrase": "digital landscape",
+   "author_count": 0,
+   "baseline_count": 11
+  },
+  {
+   "phrase": "dive into",
+   "author_count": 0,
+   "baseline_count": 11
+  },
+  {
+   "phrase": "foster a",
+   "author_count": 0,
+   "baseline_count": 11
+  },
+  {
+   "phrase": "key factors",
+   "author_count": 0,
+   "baseline_count": 11
+  },
+  {
+   "phrase": "lifelong learning",
+   "author_count": 0,
+   "baseline_count": 11
+  },
+  {
+   "phrase": "transcend",
+   "author_count": 0,
+   "baseline_count": 11
+  },
+  {
+   "phrase": "underscoring",
+   "author_count": 0,
+   "baseline_count": 11
+  },
+  {
+   "phrase": "diverse perspectives",
+   "author_count": 0,
+   "baseline_count": 10
+  },
+  {
+   "phrase": "don't hesitate to",
+   "author_count": 0,
+   "baseline_count": 10
+  },
+  {
+   "phrase": "game changer",
+   "author_count": 0,
+   "baseline_count": 10
+  },
+  {
+   "phrase": "new possibilities",
+   "author_count": 0,
+   "baseline_count": 10
+  },
+  {
+   "phrase": "play a pivotal role",
+   "author_count": 0,
+   "baseline_count": 10
+  },
+  {
+   "phrase": "powerful reminder",
+   "author_count": 0,
+   "baseline_count": 10
+  },
+  {
+   "phrase": "supportive environment",
+   "author_count": 0,
+   "baseline_count": 10
+  },
+  {
+   "phrase": "actionable insights",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "bridging the gap",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "crucial role",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "in essence",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "is not just",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "meaningful change",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "not merely",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "paving the way",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "positive impact",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "real-world applications",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "resonates with",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "rest assured that",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "transformative power",
+   "author_count": 0,
+   "baseline_count": 9
+  },
+  {
+   "phrase": "catalyst for",
+   "author_count": 0,
+   "baseline_count": 8
+  },
+  {
+   "phrase": "indelible",
+   "author_count": 0,
+   "baseline_count": 8
+  },
+  {
+   "phrase": "play a vital role",
+   "author_count": 0,
+   "baseline_count": 8
+  },
+  {
+   "phrase": "poignant",
+   "author_count": 0,
+   "baseline_count": 8
+  },
+  {
+   "phrase": "as we navigate",
+   "author_count": 0,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "buckle up",
+   "author_count": 0,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "competitive landscape",
+   "author_count": 0,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "ever-changing",
+   "author_count": 0,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "important to note that",
+   "author_count": 0,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "innovative approach",
+   "author_count": 0,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "key takeaways",
+   "author_count": 0,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "noteworthy",
+   "author_count": 1,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "overall well-being",
+   "author_count": 0,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "paves the way",
+   "author_count": 0,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "pushing the boundaries",
+   "author_count": 0,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "redefine",
+   "author_count": 0,
+   "baseline_count": 7
+  },
+  {
+   "phrase": "bridge the gap",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "carefully crafted",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "game-changer",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "game-changing",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "optimize your",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "rapidly evolving",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "reshape",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "serving as a",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "stark reminder",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "striking a balance",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "synergy",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "tapestry of",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "unique strengths",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "unlock the",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "vital role",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "world-class",
+   "author_count": 0,
+   "baseline_count": 6
+  },
+  {
+   "phrase": "a new era",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "as we move forward",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "bedrock of",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "dive deeper",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "effective strategies",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "ethereal",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "in today's world",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "interplay",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "key takeaway",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "last but not least",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "lasting impact",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "leverages",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "paradigm shift",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "pivotal role",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "profoundly",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "push the boundaries",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "redefining",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "rest assured",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "stands as a testament",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "tailored solutions",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "treasure trove",
+   "author_count": 0,
+   "baseline_count": 5
+  },
+  {
+   "phrase": "beacon of",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "commendable",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "complex landscape",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "embark on a journey",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "insightful",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "let's unpack",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "meticulously crafted",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "multitude of",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "navigate challenges",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "not only enhances",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "paradigm",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "remarkably",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "sense of belonging",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "unlock your",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "whether you are",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "worth noting that",
+   "author_count": 0,
+   "baseline_count": 4
+  },
+  {
+   "phrase": "a plethora of",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "comprehensive approach",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "cornerstone",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "fast-paced world",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "harness the power",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "labyrinth",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "meaningful impact",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "picture this",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "practical strategies",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "reimagining",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "reshaping",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "seasoned professional",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "streamlines",
+   "author_count": 0,
+   "baseline_count": 3
+  },
+  {
+   "phrase": "a myriad of",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "ahead of the curve",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "but also provides",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "double-edged sword",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "ever wondered",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "evolving landscape",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "go beyond",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "i'd be happy to",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "i'm thrilled to",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "if you're looking to",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "imagine a world",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "inclusive environment",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "meaningful results",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "rapid evolution",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "the key takeaway",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "trust and collaboration",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "unleash",
+   "author_count": 0,
+   "baseline_count": 2
+  },
+  {
+   "phrase": "a gentle reminder",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "best-in-class",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "deeply grateful",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "delved into",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "driving force",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "emotional well-being",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "feel free to reach",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "great question",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "here's the thing",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "i hope this helps",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "in the comments below",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "key insights",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "let that sink in",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "let's break it down",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "let's break this down",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "myriad of",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "new era of",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "plethora of",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "reimagine",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "stand the test",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "the bottom line",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "the truth is",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "ushered in",
+   "author_count": 0,
+   "baseline_count": 1
+  },
+  {
+   "phrase": "as a language model",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "as an ai",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "culture of innovation",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "dance of",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "enigma",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "epitomizes",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "excited to announce",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "excited to share",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "grateful for the opportunity",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "happy to help",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "here's the kicker",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "here's why",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "hope this helps",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "it is important to note",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "kaleidoscope",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "look no further",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "next-level",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "not just about",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "skyrocket",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "spearhead",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "supercharge",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "the best part",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "thrilled to announce",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "turbocharge",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "unleash the",
+   "author_count": 0,
+   "baseline_count": 0
+  },
+  {
+   "phrase": "usher in",
+   "author_count": 0,
+   "baseline_count": 0
+  }
+ ],
+ "green": [
+  {
+   "phrase": "got to",
+   "score": 9.36,
+   "author_count": 55,
+   "baseline_count": 0,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "reckon",
+   "score": 8.61,
+   "author_count": 52,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i got",
+   "score": 8.46,
+   "author_count": 45,
+   "baseline_count": 0,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "presently",
+   "score": 7.78,
+   "author_count": 41,
+   "baseline_count": 0,
+   "peer_count": 20,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i reckon",
+   "score": 7.65,
+   "author_count": 42,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "right",
+   "score": 7.53,
+   "author_count": 90,
+   "baseline_count": 161,
+   "peer_count": 148,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "by-and-by",
+   "score": 7.5,
+   "author_count": 37,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "mile",
+   "score": 7.46,
+   "author_count": 38,
+   "baseline_count": 2,
+   "peer_count": 19,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "maybe",
+   "score": 7.45,
+   "author_count": 34,
+   "baseline_count": 13,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "laid",
+   "score": 7.45,
+   "author_count": 37,
+   "baseline_count": 5,
+   "peer_count": 17,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "pretty",
+   "score": 7.17,
+   "author_count": 56,
+   "baseline_count": 3,
+   "peer_count": 65,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "reckoned",
+   "score": 6.92,
+   "author_count": 30,
+   "baseline_count": 1,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i says",
+   "score": 6.89,
+   "author_count": 34,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "foot",
+   "score": 6.72,
+   "author_count": 39,
+   "baseline_count": 28,
+   "peer_count": 33,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "knowed",
+   "score": 6.68,
+   "author_count": 33,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "long",
+   "score": 6.3,
+   "author_count": 103,
+   "baseline_count": 120,
+   "peer_count": 232,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "judged",
+   "score": 6.27,
+   "author_count": 24,
+   "baseline_count": 0,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "he got",
+   "score": 6.27,
+   "author_count": 26,
+   "baseline_count": 0,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stood",
+   "score": 6.14,
+   "author_count": 40,
+   "baseline_count": 7,
+   "peer_count": 45,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "clothes",
+   "score": 6.13,
+   "author_count": 24,
+   "baseline_count": 4,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "minute",
+   "score": 6.08,
+   "author_count": 35,
+   "baseline_count": 6,
+   "peer_count": 34,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "going",
+   "score": 6.04,
+   "author_count": 72,
+   "baseline_count": 32,
+   "peer_count": 138,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "awful",
+   "score": 6.01,
+   "author_count": 22,
+   "baseline_count": 0,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dead",
+   "score": 5.99,
+   "author_count": 56,
+   "baseline_count": 15,
+   "peer_count": 91,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "head",
+   "score": 5.97,
+   "author_count": 71,
+   "baseline_count": 50,
+   "peer_count": 137,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "tried",
+   "score": 5.97,
+   "author_count": 28,
+   "baseline_count": 3,
+   "peer_count": 20,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "village",
+   "score": 5.91,
+   "author_count": 29,
+   "baseline_count": 7,
+   "peer_count": 23,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "he says",
+   "score": 5.84,
+   "author_count": 24,
+   "baseline_count": 0,
+   "peer_count": 11,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "mighty",
+   "score": 5.82,
+   "author_count": 22,
+   "baseline_count": 3,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "put",
+   "score": 5.74,
+   "author_count": 75,
+   "baseline_count": 35,
+   "peer_count": 157,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "it ain't",
+   "score": 5.66,
+   "author_count": 23,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "showed",
+   "score": 5.61,
+   "author_count": 23,
+   "baseline_count": 1,
+   "peer_count": 14,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to get",
+   "score": 5.6,
+   "author_count": 47,
+   "baseline_count": 22,
+   "peer_count": 69,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "this time",
+   "score": 5.53,
+   "author_count": 34,
+   "baseline_count": 8,
+   "peer_count": 37,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "town",
+   "score": 5.46,
+   "author_count": 46,
+   "baseline_count": 20,
+   "peer_count": 74,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "going to",
+   "score": 5.42,
+   "author_count": 47,
+   "baseline_count": 10,
+   "peer_count": 73,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dropped",
+   "score": 5.41,
+   "author_count": 20,
+   "baseline_count": 5,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i warn't",
+   "score": 5.41,
+   "author_count": 21,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "there warn't",
+   "score": 5.41,
+   "author_count": 21,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "got out",
+   "score": 5.37,
+   "author_count": 19,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "wanted to",
+   "score": 5.28,
+   "author_count": 24,
+   "baseline_count": 10,
+   "peer_count": 18,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i knowed",
+   "score": 5.28,
+   "author_count": 20,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i went",
+   "score": 5.27,
+   "author_count": 22,
+   "baseline_count": 0,
+   "peer_count": 14,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "went to",
+   "score": 5.27,
+   "author_count": 28,
+   "baseline_count": 1,
+   "peer_count": 27,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stopped",
+   "score": 5.25,
+   "author_count": 20,
+   "baseline_count": 6,
+   "peer_count": 12,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "log",
+   "score": 5.24,
+   "author_count": 17,
+   "baseline_count": 12,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "yards",
+   "score": 5.23,
+   "author_count": 19,
+   "baseline_count": 4,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "could see",
+   "score": 5.23,
+   "author_count": 18,
+   "baseline_count": 2,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i judged",
+   "score": 5.23,
+   "author_count": 18,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "till",
+   "score": 5.21,
+   "author_count": 58,
+   "baseline_count": 2,
+   "peer_count": 117,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "anyway",
+   "score": 5.2,
+   "author_count": 20,
+   "baseline_count": 1,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "wanted",
+   "score": 5.19,
+   "author_count": 34,
+   "baseline_count": 10,
+   "peer_count": 46,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "there ain't",
+   "score": 5.15,
+   "author_count": 19,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "it warn't",
+   "score": 5.15,
+   "author_count": 19,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "drunk",
+   "score": 5.13,
+   "author_count": 18,
+   "baseline_count": 0,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "lantern",
+   "score": 5.09,
+   "author_count": 16,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i wanted",
+   "score": 5.08,
+   "author_count": 19,
+   "baseline_count": 3,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "tried to",
+   "score": 5.08,
+   "author_count": 19,
+   "baseline_count": 0,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "lay",
+   "score": 5.07,
+   "author_count": 38,
+   "baseline_count": 12,
+   "peer_count": 59,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "blame",
+   "score": 5.05,
+   "author_count": 18,
+   "baseline_count": 2,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "we got",
+   "score": 5.03,
+   "author_count": 16,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ain't no",
+   "score": 5.01,
+   "author_count": 18,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "window",
+   "score": 4.98,
+   "author_count": 24,
+   "baseline_count": 20,
+   "peer_count": 24,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "considerable",
+   "score": 4.96,
+   "author_count": 18,
+   "baseline_count": 21,
+   "peer_count": 11,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dollars",
+   "score": 4.95,
+   "author_count": 17,
+   "baseline_count": 10,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "bet",
+   "score": 4.94,
+   "author_count": 15,
+   "baseline_count": 7,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "fetched",
+   "score": 4.94,
+   "author_count": 15,
+   "baseline_count": 1,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "he went",
+   "score": 4.92,
+   "author_count": 21,
+   "baseline_count": 0,
+   "peer_count": 16,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "daylight",
+   "score": 4.89,
+   "author_count": 15,
+   "baseline_count": 1,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "didn't know",
+   "score": 4.88,
+   "author_count": 15,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "all the time",
+   "score": 4.86,
+   "author_count": 16,
+   "baseline_count": 5,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "lit",
+   "score": 4.85,
+   "author_count": 17,
+   "baseline_count": 1,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "tin",
+   "score": 4.8,
+   "author_count": 14,
+   "baseline_count": 7,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "next",
+   "score": 4.79,
+   "author_count": 56,
+   "baseline_count": 145,
+   "peer_count": 122,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "fetch",
+   "score": 4.79,
+   "author_count": 19,
+   "baseline_count": 3,
+   "peer_count": 15,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "floor",
+   "score": 4.79,
+   "author_count": 19,
+   "baseline_count": 17,
+   "peer_count": 15,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "slipped",
+   "score": 4.76,
+   "author_count": 14,
+   "baseline_count": 0,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "told",
+   "score": 4.76,
+   "author_count": 54,
+   "baseline_count": 7,
+   "peer_count": 116,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i reckoned",
+   "score": 4.72,
+   "author_count": 16,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "want to",
+   "score": 4.71,
+   "author_count": 42,
+   "baseline_count": 67,
+   "peer_count": 74,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "laying",
+   "score": 4.7,
+   "author_count": 14,
+   "baseline_count": 4,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "skiff",
+   "score": 4.66,
+   "author_count": 14,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "broke",
+   "score": 4.64,
+   "author_count": 23,
+   "baseline_count": 1,
+   "peer_count": 26,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "at last",
+   "score": 4.62,
+   "author_count": 29,
+   "baseline_count": 0,
+   "peer_count": 39,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ahead",
+   "score": 4.62,
+   "author_count": 13,
+   "baseline_count": 75,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "t'other",
+   "score": 4.61,
+   "author_count": 13,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "everybody",
+   "score": 4.61,
+   "author_count": 22,
+   "baseline_count": 1,
+   "peer_count": 24,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ground",
+   "score": 4.59,
+   "author_count": 27,
+   "baseline_count": 41,
+   "peer_count": 37,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "didn't want",
+   "score": 4.57,
+   "author_count": 15,
+   "baseline_count": 2,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "warn't no",
+   "score": 4.57,
+   "author_count": 15,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "somebody",
+   "score": 4.57,
+   "author_count": 17,
+   "baseline_count": 0,
+   "peer_count": 13,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "had got",
+   "score": 4.55,
+   "author_count": 13,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "amongst",
+   "score": 4.54,
+   "author_count": 15,
+   "baseline_count": 31,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "kind of",
+   "score": 4.52,
+   "author_count": 28,
+   "baseline_count": 16,
+   "peer_count": 38,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dark",
+   "score": 4.52,
+   "author_count": 34,
+   "baseline_count": 31,
+   "peer_count": 58,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "drownded",
+   "score": 4.5,
+   "author_count": 15,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "getting",
+   "score": 4.46,
+   "author_count": 27,
+   "baseline_count": 35,
+   "peer_count": 39,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "breakfast",
+   "score": 4.43,
+   "author_count": 19,
+   "baseline_count": 5,
+   "peer_count": 19,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "set",
+   "score": 4.43,
+   "author_count": 55,
+   "baseline_count": 168,
+   "peer_count": 129,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "sign",
+   "score": 4.41,
+   "author_count": 18,
+   "baseline_count": 16,
+   "peer_count": 17,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "watched",
+   "score": 4.41,
+   "author_count": 18,
+   "baseline_count": 4,
+   "peer_count": 17,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "anything",
+   "score": 4.39,
+   "author_count": 46,
+   "baseline_count": 10,
+   "peer_count": 99,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "don't know",
+   "score": 4.37,
+   "author_count": 26,
+   "baseline_count": 9,
+   "peer_count": 35,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "grass",
+   "score": 4.33,
+   "author_count": 14,
+   "baseline_count": 1,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "every time",
+   "score": 4.32,
+   "author_count": 12,
+   "baseline_count": 9,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "trying to",
+   "score": 4.31,
+   "author_count": 16,
+   "baseline_count": 27,
+   "peer_count": 12,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "scared",
+   "score": 4.25,
+   "author_count": 11,
+   "baseline_count": 1,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "lick",
+   "score": 4.23,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "nobody",
+   "score": 4.22,
+   "author_count": 20,
+   "baseline_count": 4,
+   "peer_count": 24,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "struck",
+   "score": 4.2,
+   "author_count": 23,
+   "baseline_count": 3,
+   "peer_count": 32,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ever so",
+   "score": 4.18,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "keep",
+   "score": 4.18,
+   "author_count": 51,
+   "baseline_count": 161,
+   "peer_count": 122,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "jacket",
+   "score": 4.17,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "she'd",
+   "score": 4.17,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to school",
+   "score": 4.14,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "knife",
+   "score": 4.14,
+   "author_count": 15,
+   "baseline_count": 1,
+   "peer_count": 13,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "knees",
+   "score": 4.14,
+   "author_count": 15,
+   "baseline_count": 1,
+   "peer_count": 13,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "in the woods",
+   "score": 4.13,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "shot",
+   "score": 4.1,
+   "author_count": 17,
+   "baseline_count": 9,
+   "peer_count": 18,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "started",
+   "score": 4.09,
+   "author_count": 28,
+   "baseline_count": 26,
+   "peer_count": 48,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dressed",
+   "score": 4.08,
+   "author_count": 12,
+   "baseline_count": 5,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "couple of",
+   "score": 4.08,
+   "author_count": 13,
+   "baseline_count": 0,
+   "peer_count": 8,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "enough",
+   "score": 4.08,
+   "author_count": 51,
+   "baseline_count": 79,
+   "peer_count": 125,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "fix",
+   "score": 4.07,
+   "author_count": 11,
+   "baseline_count": 4,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "floating",
+   "score": 4.07,
+   "author_count": 11,
+   "baseline_count": 6,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "cents",
+   "score": 4.03,
+   "author_count": 12,
+   "baseline_count": 1,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "gang",
+   "score": 4.03,
+   "author_count": 12,
+   "baseline_count": 2,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "clumb",
+   "score": 4.03,
+   "author_count": 12,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "clean",
+   "score": 3.99,
+   "author_count": 13,
+   "baseline_count": 46,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "he'll",
+   "score": 3.97,
+   "author_count": 12,
+   "baseline_count": 0,
+   "peer_count": 8,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hundred yards",
+   "score": 3.96,
+   "author_count": 10,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "whisper",
+   "score": 3.96,
+   "author_count": 11,
+   "baseline_count": 1,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "turned",
+   "score": 3.93,
+   "author_count": 35,
+   "baseline_count": 17,
+   "peer_count": 73,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ashore",
+   "score": 3.93,
+   "author_count": 10,
+   "baseline_count": 0,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to go",
+   "score": 3.93,
+   "author_count": 33,
+   "baseline_count": 11,
+   "peer_count": 63,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i'll give",
+   "score": 3.93,
+   "author_count": 10,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "down the river",
+   "score": 3.92,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "come along",
+   "score": 3.92,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "couldn't see",
+   "score": 3.92,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i heard",
+   "score": 3.9,
+   "author_count": 15,
+   "baseline_count": 0,
+   "peer_count": 14,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "agin",
+   "score": 3.86,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "catched",
+   "score": 3.86,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "truck",
+   "score": 3.84,
+   "author_count": 9,
+   "baseline_count": 15,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "you got",
+   "score": 3.84,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "nose",
+   "score": 3.84,
+   "author_count": 15,
+   "baseline_count": 5,
+   "peer_count": 16,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hunt",
+   "score": 3.83,
+   "author_count": 10,
+   "baseline_count": 6,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "she said",
+   "score": 3.8,
+   "author_count": 15,
+   "baseline_count": 0,
+   "peer_count": 15,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "bent",
+   "score": 3.79,
+   "author_count": 9,
+   "baseline_count": 1,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "bacon",
+   "score": 3.79,
+   "author_count": 9,
+   "baseline_count": 3,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "he took",
+   "score": 3.77,
+   "author_count": 14,
+   "baseline_count": 0,
+   "peer_count": 13,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "all day",
+   "score": 3.77,
+   "author_count": 9,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i see",
+   "score": 3.76,
+   "author_count": 25,
+   "baseline_count": 0,
+   "peer_count": 42,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i don't know",
+   "score": 3.75,
+   "author_count": 19,
+   "baseline_count": 3,
+   "peer_count": 25,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "you ain't",
+   "score": 3.73,
+   "author_count": 10,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "camp fire",
+   "score": 3.73,
+   "author_count": 10,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "done",
+   "score": 3.73,
+   "author_count": 61,
+   "baseline_count": 18,
+   "peer_count": 174,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "sat",
+   "score": 3.73,
+   "author_count": 23,
+   "baseline_count": 2,
+   "peer_count": 39,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "they said",
+   "score": 3.7,
+   "author_count": 9,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "candle",
+   "score": 3.69,
+   "author_count": 9,
+   "baseline_count": 2,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hat",
+   "score": 3.65,
+   "author_count": 15,
+   "baseline_count": 3,
+   "peer_count": 18,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "door",
+   "score": 3.64,
+   "author_count": 28,
+   "baseline_count": 11,
+   "peer_count": 56,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hid",
+   "score": 3.63,
+   "author_count": 12,
+   "baseline_count": 0,
+   "peer_count": 11,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "you get",
+   "score": 3.62,
+   "author_count": 12,
+   "baseline_count": 14,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "boy's",
+   "score": 3.62,
+   "author_count": 8,
+   "baseline_count": 1,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "mos",
+   "score": 3.62,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "listened",
+   "score": 3.61,
+   "author_count": 14,
+   "baseline_count": 2,
+   "peer_count": 16,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "fooling",
+   "score": 3.6,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "brush",
+   "score": 3.6,
+   "author_count": 8,
+   "baseline_count": 13,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "slid",
+   "score": 3.6,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "whisky",
+   "score": 3.6,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "shoulder",
+   "score": 3.59,
+   "author_count": 10,
+   "baseline_count": 4,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dismal",
+   "score": 3.57,
+   "author_count": 9,
+   "baseline_count": 0,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "mustn't",
+   "score": 3.57,
+   "author_count": 9,
+   "baseline_count": 1,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hurt",
+   "score": 3.56,
+   "author_count": 13,
+   "baseline_count": 14,
+   "peer_count": 14,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "along down",
+   "score": 3.54,
+   "author_count": 9,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "pirate",
+   "score": 3.54,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "kept",
+   "score": 3.54,
+   "author_count": 21,
+   "baseline_count": 1,
+   "peer_count": 36,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "let him",
+   "score": 3.51,
+   "author_count": 12,
+   "baseline_count": 0,
+   "peer_count": 11,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i's",
+   "score": 3.49,
+   "author_count": 9,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ferry-boat",
+   "score": 3.49,
+   "author_count": 9,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "looky",
+   "score": 3.49,
+   "author_count": 9,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hung",
+   "score": 3.47,
+   "author_count": 15,
+   "baseline_count": 0,
+   "peer_count": 20,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to come",
+   "score": 3.46,
+   "author_count": 22,
+   "baseline_count": 31,
+   "peer_count": 38,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "try",
+   "score": 3.46,
+   "author_count": 29,
+   "baseline_count": 65,
+   "peer_count": 63,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "took him",
+   "score": 3.45,
+   "author_count": 8,
+   "baseline_count": 1,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "got into",
+   "score": 3.45,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "face",
+   "score": 3.45,
+   "author_count": 46,
+   "baseline_count": 116,
+   "peer_count": 125,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "fool",
+   "score": 3.44,
+   "author_count": 16,
+   "baseline_count": 1,
+   "peer_count": 23,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stern",
+   "score": 3.44,
+   "author_count": 9,
+   "baseline_count": 1,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to work",
+   "score": 3.44,
+   "author_count": 13,
+   "baseline_count": 24,
+   "peer_count": 14,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "two or three",
+   "score": 3.41,
+   "author_count": 13,
+   "baseline_count": 0,
+   "peer_count": 14,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "bank",
+   "score": 3.4,
+   "author_count": 26,
+   "baseline_count": 34,
+   "peer_count": 54,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "slate",
+   "score": 3.38,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "timber",
+   "score": 3.38,
+   "author_count": 7,
+   "baseline_count": 1,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "midnight",
+   "score": 3.37,
+   "author_count": 11,
+   "baseline_count": 1,
+   "peer_count": 11,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "elbow",
+   "score": 3.37,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "supper",
+   "score": 3.36,
+   "author_count": 13,
+   "baseline_count": 0,
+   "peer_count": 16,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "thick",
+   "score": 3.36,
+   "author_count": 13,
+   "baseline_count": 6,
+   "peer_count": 16,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "asleep",
+   "score": 3.35,
+   "author_count": 17,
+   "baseline_count": 0,
+   "peer_count": 27,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i didn't want",
+   "score": 3.34,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "in the canoe",
+   "score": 3.34,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i bet",
+   "score": 3.34,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "couldn't make",
+   "score": 3.34,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "looky here",
+   "score": 3.34,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i reck'n",
+   "score": 3.34,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hanging",
+   "score": 3.34,
+   "author_count": 10,
+   "baseline_count": 5,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "boy in",
+   "score": 3.33,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "he come",
+   "score": 3.33,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "good place",
+   "score": 3.33,
+   "author_count": 7,
+   "baseline_count": 1,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "go back",
+   "score": 3.33,
+   "author_count": 8,
+   "baseline_count": 1,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "they get",
+   "score": 3.33,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "flew",
+   "score": 3.31,
+   "author_count": 9,
+   "baseline_count": 0,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "matter with",
+   "score": 3.3,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "rolled",
+   "score": 3.29,
+   "author_count": 8,
+   "baseline_count": 4,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "cave",
+   "score": 3.29,
+   "author_count": 8,
+   "baseline_count": 1,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "roun",
+   "score": 3.29,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "steamboat",
+   "score": 3.29,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "handy",
+   "score": 3.29,
+   "author_count": 8,
+   "baseline_count": 15,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "whack",
+   "score": 3.29,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "a-going",
+   "score": 3.29,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "shoved",
+   "score": 3.29,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "bushes",
+   "score": 3.29,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "lonesome",
+   "score": 3.29,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "paddle",
+   "score": 3.29,
+   "author_count": 8,
+   "baseline_count": 5,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "every now and then",
+   "score": 3.28,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "fast",
+   "score": 3.27,
+   "author_count": 17,
+   "baseline_count": 48,
+   "peer_count": 28,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stretched",
+   "score": 3.27,
+   "author_count": 7,
+   "baseline_count": 1,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "jumped",
+   "score": 3.27,
+   "author_count": 7,
+   "baseline_count": 1,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "drifting",
+   "score": 3.27,
+   "author_count": 7,
+   "baseline_count": 1,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hunted",
+   "score": 3.27,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "waited",
+   "score": 3.26,
+   "author_count": 11,
+   "baseline_count": 0,
+   "peer_count": 12,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "nights",
+   "score": 3.26,
+   "author_count": 11,
+   "baseline_count": 5,
+   "peer_count": 12,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to eat",
+   "score": 3.22,
+   "author_count": 10,
+   "baseline_count": 7,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "tired",
+   "score": 3.22,
+   "author_count": 10,
+   "baseline_count": 3,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i never",
+   "score": 3.21,
+   "author_count": 29,
+   "baseline_count": 0,
+   "peer_count": 65,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "old lady",
+   "score": 3.19,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "same way",
+   "score": 3.18,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "everything",
+   "score": 3.18,
+   "author_count": 31,
+   "baseline_count": 65,
+   "peer_count": 76,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "run",
+   "score": 3.16,
+   "author_count": 32,
+   "baseline_count": 40,
+   "peer_count": 80,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "vague",
+   "score": 3.15,
+   "author_count": 8,
+   "baseline_count": 1,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "crossed",
+   "score": 3.15,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "troubles",
+   "score": 3.15,
+   "author_count": 8,
+   "baseline_count": 1,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "tied",
+   "score": 3.15,
+   "author_count": 11,
+   "baseline_count": 13,
+   "peer_count": 13,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "middle of",
+   "score": 3.14,
+   "author_count": 13,
+   "baseline_count": 1,
+   "peer_count": 17,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "vines",
+   "score": 3.14,
+   "author_count": 6,
+   "baseline_count": 6,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "lump",
+   "score": 3.14,
+   "author_count": 6,
+   "baseline_count": 2,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "climbed",
+   "score": 3.14,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "cautiously",
+   "score": 3.14,
+   "author_count": 6,
+   "baseline_count": 5,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "murmur",
+   "score": 3.14,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "sprang",
+   "score": 3.14,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "rags",
+   "score": 3.14,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "chin",
+   "score": 3.13,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "ashes",
+   "score": 3.13,
+   "author_count": 7,
+   "baseline_count": 2,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "logs",
+   "score": 3.13,
+   "author_count": 7,
+   "baseline_count": 9,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i couldn't see",
+   "score": 3.13,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "says to myself",
+   "score": 3.13,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "en de",
+   "score": 3.12,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "no mo",
+   "score": 3.12,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "gone",
+   "score": 3.11,
+   "author_count": 33,
+   "baseline_count": 16,
+   "peer_count": 85,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "watching",
+   "score": 3.1,
+   "author_count": 12,
+   "baseline_count": 18,
+   "peer_count": 16,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "rain",
+   "score": 3.1,
+   "author_count": 12,
+   "baseline_count": 4,
+   "peer_count": 16,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "noticed",
+   "score": 3.1,
+   "author_count": 10,
+   "baseline_count": 8,
+   "peer_count": 11,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "sermon",
+   "score": 3.09,
+   "author_count": 6,
+   "baseline_count": 3,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "lazy",
+   "score": 3.09,
+   "author_count": 6,
+   "baseline_count": 2,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "fell",
+   "score": 3.09,
+   "author_count": 26,
+   "baseline_count": 4,
+   "peer_count": 60,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "she went",
+   "score": 3.09,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "they came",
+   "score": 3.09,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "away off",
+   "score": 3.09,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "away down",
+   "score": 3.09,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "let him alone",
+   "score": 3.08,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i didn't see",
+   "score": 3.08,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stabboard",
+   "score": 3.08,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "abreast",
+   "score": 3.08,
+   "author_count": 7,
+   "baseline_count": 26,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "traps",
+   "score": 3.08,
+   "author_count": 7,
+   "baseline_count": 1,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dah",
+   "score": 3.08,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dey's",
+   "score": 3.08,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "paddled",
+   "score": 3.08,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "it seemed",
+   "score": 3.07,
+   "author_count": 16,
+   "baseline_count": 0,
+   "peer_count": 26,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "trees",
+   "score": 3.06,
+   "author_count": 14,
+   "baseline_count": 23,
+   "peer_count": 22,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "see no",
+   "score": 3.05,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "could get",
+   "score": 3.04,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "it made",
+   "score": 3.04,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "no use",
+   "score": 3.04,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hands",
+   "score": 3.03,
+   "author_count": 38,
+   "baseline_count": 32,
+   "peer_count": 106,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "he called",
+   "score": 3.02,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "own self",
+   "score": 3.02,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "went back",
+   "score": 3.02,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "as big",
+   "score": 3.02,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "all around",
+   "score": 3.02,
+   "author_count": 6,
+   "baseline_count": 3,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "you see",
+   "score": 3.02,
+   "author_count": 14,
+   "baseline_count": 3,
+   "peer_count": 21,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "afeard",
+   "score": 3.01,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "thousand",
+   "score": 2.99,
+   "author_count": 24,
+   "baseline_count": 3,
+   "peer_count": 55,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "crack",
+   "score": 2.99,
+   "author_count": 7,
+   "baseline_count": 2,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "bless",
+   "score": 2.99,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "yonder",
+   "score": 2.99,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "bit",
+   "score": 2.97,
+   "author_count": 16,
+   "baseline_count": 22,
+   "peer_count": 29,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "slow",
+   "score": 2.97,
+   "author_count": 15,
+   "baseline_count": 33,
+   "peer_count": 26,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "leaned",
+   "score": 2.96,
+   "author_count": 6,
+   "baseline_count": 1,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "aunt's",
+   "score": 2.96,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "kitchen",
+   "score": 2.96,
+   "author_count": 6,
+   "baseline_count": 29,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "spreading",
+   "score": 2.96,
+   "author_count": 6,
+   "baseline_count": 11,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "tearing",
+   "score": 2.96,
+   "author_count": 6,
+   "baseline_count": 2,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stole",
+   "score": 2.96,
+   "author_count": 6,
+   "baseline_count": 1,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "sound",
+   "score": 2.96,
+   "author_count": 28,
+   "baseline_count": 91,
+   "peer_count": 70,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "saying",
+   "score": 2.96,
+   "author_count": 20,
+   "baseline_count": 13,
+   "peer_count": 42,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "took up",
+   "score": 2.94,
+   "author_count": 9,
+   "baseline_count": 0,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hungry",
+   "score": 2.93,
+   "author_count": 9,
+   "baseline_count": 1,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "turn",
+   "score": 2.91,
+   "author_count": 23,
+   "baseline_count": 57,
+   "peer_count": 53,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "all night",
+   "score": 2.91,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "comfortable",
+   "score": 2.91,
+   "author_count": 12,
+   "baseline_count": 50,
+   "peer_count": 18,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "eat",
+   "score": 2.91,
+   "author_count": 17,
+   "baseline_count": 10,
+   "peer_count": 33,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "piece",
+   "score": 2.9,
+   "author_count": 16,
+   "baseline_count": 110,
+   "peer_count": 30,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "low",
+   "score": 2.9,
+   "author_count": 20,
+   "baseline_count": 56,
+   "peer_count": 43,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "then he said",
+   "score": 2.89,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "said he would",
+   "score": 2.89,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i couldn't make",
+   "score": 2.89,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "think you're",
+   "score": 2.89,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "get away",
+   "score": 2.89,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "a-going to",
+   "score": 2.89,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i hears",
+   "score": 2.89,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "got down",
+   "score": 2.89,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "said he'd",
+   "score": 2.89,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "looked out",
+   "score": 2.89,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "get out",
+   "score": 2.89,
+   "author_count": 7,
+   "baseline_count": 1,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "never see",
+   "score": 2.89,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "toward",
+   "score": 2.89,
+   "author_count": 14,
+   "baseline_count": 83,
+   "peer_count": 24,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "she took",
+   "score": 2.88,
+   "author_count": 6,
+   "baseline_count": 2,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to cry",
+   "score": 2.88,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "somehow",
+   "score": 2.88,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 8,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "missed",
+   "score": 2.88,
+   "author_count": 8,
+   "baseline_count": 9,
+   "peer_count": 8,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "finger",
+   "score": 2.88,
+   "author_count": 8,
+   "baseline_count": 17,
+   "peer_count": 8,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "steal",
+   "score": 2.88,
+   "author_count": 8,
+   "baseline_count": 1,
+   "peer_count": 8,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "pocket",
+   "score": 2.87,
+   "author_count": 10,
+   "baseline_count": 15,
+   "peer_count": 13,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "snatched",
+   "score": 2.87,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "gay",
+   "score": 2.87,
+   "author_count": 5,
+   "baseline_count": 5,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "what's the matter",
+   "score": 2.86,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "trouble",
+   "score": 2.86,
+   "author_count": 21,
+   "baseline_count": 3,
+   "peer_count": 47,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "behind",
+   "score": 2.86,
+   "author_count": 23,
+   "baseline_count": 178,
+   "peer_count": 54,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "current",
+   "score": 2.86,
+   "author_count": 23,
+   "baseline_count": 148,
+   "peer_count": 54,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hookey",
+   "score": 2.85,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "pap's",
+   "score": 2.85,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hogs",
+   "score": 2.85,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "robbers",
+   "score": 2.85,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "blankets",
+   "score": 2.85,
+   "author_count": 6,
+   "baseline_count": 4,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "didn",
+   "score": 2.85,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "widow's",
+   "score": 2.85,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "nuther",
+   "score": 2.85,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "yit",
+   "score": 2.85,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "breath",
+   "score": 2.84,
+   "author_count": 17,
+   "baseline_count": 19,
+   "peer_count": 34,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "coming",
+   "score": 2.84,
+   "author_count": 24,
+   "baseline_count": 24,
+   "peer_count": 58,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "lifted",
+   "score": 2.84,
+   "author_count": 7,
+   "baseline_count": 1,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "disappeared",
+   "score": 2.84,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "shade",
+   "score": 2.84,
+   "author_count": 7,
+   "baseline_count": 7,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stuck",
+   "score": 2.84,
+   "author_count": 7,
+   "baseline_count": 4,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "drift",
+   "score": 2.84,
+   "author_count": 7,
+   "baseline_count": 2,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hears",
+   "score": 2.84,
+   "author_count": 7,
+   "baseline_count": 1,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "branches",
+   "score": 2.84,
+   "author_count": 7,
+   "baseline_count": 12,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "smoke",
+   "score": 2.82,
+   "author_count": 16,
+   "baseline_count": 1,
+   "peer_count": 31,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "murmur of",
+   "score": 2.82,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "if anybody",
+   "score": 2.82,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "would get",
+   "score": 2.82,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "never said",
+   "score": 2.82,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "showing",
+   "score": 2.81,
+   "author_count": 6,
+   "baseline_count": 18,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dollar",
+   "score": 2.81,
+   "author_count": 6,
+   "baseline_count": 8,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "no use to",
+   "score": 2.81,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dim",
+   "score": 2.8,
+   "author_count": 9,
+   "baseline_count": 1,
+   "peer_count": 11,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "three or four",
+   "score": 2.8,
+   "author_count": 9,
+   "baseline_count": 0,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "tumbling",
+   "score": 2.78,
+   "author_count": 5,
+   "baseline_count": 1,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "disturbed",
+   "score": 2.78,
+   "author_count": 5,
+   "baseline_count": 3,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "kin",
+   "score": 2.78,
+   "author_count": 5,
+   "baseline_count": 1,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "you take",
+   "score": 2.78,
+   "author_count": 8,
+   "baseline_count": 5,
+   "peer_count": 8,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "come to",
+   "score": 2.77,
+   "author_count": 20,
+   "baseline_count": 9,
+   "peer_count": 43,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "raised",
+   "score": 2.76,
+   "author_count": 10,
+   "baseline_count": 17,
+   "peer_count": 14,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "pulled",
+   "score": 2.74,
+   "author_count": 8,
+   "baseline_count": 3,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stepped",
+   "score": 2.74,
+   "author_count": 8,
+   "baseline_count": 2,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "lights",
+   "score": 2.74,
+   "author_count": 8,
+   "baseline_count": 16,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dull",
+   "score": 2.74,
+   "author_count": 8,
+   "baseline_count": 2,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stuff",
+   "score": 2.74,
+   "author_count": 8,
+   "baseline_count": 2,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "went out",
+   "score": 2.74,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "would come",
+   "score": 2.74,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "begin to",
+   "score": 2.74,
+   "author_count": 7,
+   "baseline_count": 16,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stick",
+   "score": 2.74,
+   "author_count": 11,
+   "baseline_count": 7,
+   "peer_count": 17,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "nice",
+   "score": 2.72,
+   "author_count": 13,
+   "baseline_count": 2,
+   "peer_count": 23,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "went off",
+   "score": 2.71,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "went up",
+   "score": 2.71,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "could go",
+   "score": 2.71,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "sense in",
+   "score": 2.71,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "they got",
+   "score": 2.71,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "come back",
+   "score": 2.7,
+   "author_count": 9,
+   "baseline_count": 0,
+   "peer_count": 11,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "in the shade",
+   "score": 2.7,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "in the water",
+   "score": 2.7,
+   "author_count": 5,
+   "baseline_count": 2,
+   "peer_count": 2,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "dirt",
+   "score": 2.69,
+   "author_count": 7,
+   "baseline_count": 2,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "crept",
+   "score": 2.69,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "pipe",
+   "score": 2.69,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "quick",
+   "score": 2.67,
+   "author_count": 15,
+   "baseline_count": 54,
+   "peer_count": 30,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "shook",
+   "score": 2.65,
+   "author_count": 14,
+   "baseline_count": 0,
+   "peer_count": 27,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "stared",
+   "score": 2.65,
+   "author_count": 6,
+   "baseline_count": 1,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hated",
+   "score": 2.65,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "sheet",
+   "score": 2.65,
+   "author_count": 6,
+   "baseline_count": 11,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "shed",
+   "score": 2.65,
+   "author_count": 6,
+   "baseline_count": 27,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "sweat",
+   "score": 2.65,
+   "author_count": 6,
+   "baseline_count": 5,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "aboard",
+   "score": 2.65,
+   "author_count": 6,
+   "baseline_count": 3,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "that's the way",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "said to himself",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "six or seven",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "that's a good",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "how you talk",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "away from him",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "said it would",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "over the water",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "on the water",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 3,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "so i took",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "won't ever",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "every little",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 1,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "showing off",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 1,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "one little",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "down through",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 7,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "never meant",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i dono",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to camp",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "got so",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "warn't nothing",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "what's the matter with",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "it was a good",
+   "score": 2.64,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hill",
+   "score": 2.64,
+   "author_count": 11,
+   "baseline_count": 11,
+   "peer_count": 18,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "start",
+   "score": 2.63,
+   "author_count": 19,
+   "baseline_count": 98,
+   "peer_count": 44,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "bother",
+   "score": 2.62,
+   "author_count": 5,
+   "baseline_count": 4,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "crawled",
+   "score": 2.62,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "moaned",
+   "score": 2.6,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "busted",
+   "score": 2.6,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "waked",
+   "score": 2.6,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "down-stream",
+   "score": 2.6,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 0,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "would take",
+   "score": 2.6,
+   "author_count": 7,
+   "baseline_count": 0,
+   "peer_count": 7,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "in time",
+   "score": 2.59,
+   "author_count": 9,
+   "baseline_count": 4,
+   "peer_count": 12,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "easy",
+   "score": 2.58,
+   "author_count": 17,
+   "baseline_count": 86,
+   "peer_count": 38,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "she never",
+   "score": 2.56,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "no harm",
+   "score": 2.56,
+   "author_count": 6,
+   "baseline_count": 1,
+   "peer_count": 5,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "full of",
+   "score": 2.55,
+   "author_count": 15,
+   "baseline_count": 11,
+   "peer_count": 30,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "smart",
+   "score": 2.55,
+   "author_count": 7,
+   "baseline_count": 38,
+   "peer_count": 8,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "float",
+   "score": 2.55,
+   "author_count": 7,
+   "baseline_count": 5,
+   "peer_count": 8,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "middle",
+   "score": 2.55,
+   "author_count": 18,
+   "baseline_count": 19,
+   "peer_count": 42,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "look out",
+   "score": 2.54,
+   "author_count": 5,
+   "baseline_count": 2,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "good boy",
+   "score": 2.54,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "first thing",
+   "score": 2.54,
+   "author_count": 5,
+   "baseline_count": 7,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i wished",
+   "score": 2.54,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "got in",
+   "score": 2.54,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 3,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "worth",
+   "score": 2.53,
+   "author_count": 15,
+   "baseline_count": 111,
+   "peer_count": 32,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "my old",
+   "score": 2.52,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 10,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "old heart",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i've seen",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i'll take",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "you better",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 4,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "gave up",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 1,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "would help",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 4,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "kill me",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "get him",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "looked around",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "up like",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hole in",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "no way",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 1,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "slid out",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "all safe",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "wid de",
+   "score": 2.51,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "cut",
+   "score": 2.5,
+   "author_count": 14,
+   "baseline_count": 40,
+   "peer_count": 29,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "in his heart",
+   "score": 2.5,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i was glad",
+   "score": 2.5,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "i could hear",
+   "score": 2.5,
+   "author_count": 4,
+   "baseline_count": 0,
+   "peer_count": 1,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "slept",
+   "score": 2.49,
+   "author_count": 8,
+   "baseline_count": 0,
+   "peer_count": 11,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "uncomfortable",
+   "score": 2.49,
+   "author_count": 6,
+   "baseline_count": 7,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "sore",
+   "score": 2.49,
+   "author_count": 6,
+   "baseline_count": 2,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "wet",
+   "score": 2.49,
+   "author_count": 6,
+   "baseline_count": 14,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "reached",
+   "score": 2.49,
+   "author_count": 16,
+   "baseline_count": 8,
+   "peer_count": 36,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "catch",
+   "score": 2.48,
+   "author_count": 13,
+   "baseline_count": 13,
+   "peer_count": 26,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "corner",
+   "score": 2.46,
+   "author_count": 11,
+   "baseline_count": 14,
+   "peer_count": 20,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "leaves",
+   "score": 2.46,
+   "author_count": 11,
+   "baseline_count": 22,
+   "peer_count": 20,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "wondered",
+   "score": 2.45,
+   "author_count": 10,
+   "baseline_count": 26,
+   "peer_count": 17,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "don't want",
+   "score": 2.45,
+   "author_count": 10,
+   "baseline_count": 0,
+   "peer_count": 16,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "marbles",
+   "score": 2.45,
+   "author_count": 5,
+   "baseline_count": 3,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "cannon",
+   "score": 2.45,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "pull",
+   "score": 2.45,
+   "author_count": 5,
+   "baseline_count": 5,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "gathered",
+   "score": 2.45,
+   "author_count": 5,
+   "baseline_count": 11,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "noon",
+   "score": 2.45,
+   "author_count": 5,
+   "baseline_count": 0,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "cooked",
+   "score": 2.45,
+   "author_count": 5,
+   "baseline_count": 13,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "to sleep",
+   "score": 2.45,
+   "author_count": 12,
+   "baseline_count": 1,
+   "peer_count": 22,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "bad",
+   "score": 2.44,
+   "author_count": 27,
+   "baseline_count": 14,
+   "peer_count": 78,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "wash",
+   "score": 2.41,
+   "author_count": 7,
+   "baseline_count": 10,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "mostly",
+   "score": 2.41,
+   "author_count": 7,
+   "baseline_count": 1,
+   "peer_count": 9,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hundred",
+   "score": 2.41,
+   "author_count": 19,
+   "baseline_count": 3,
+   "peer_count": 48,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "feet of",
+   "score": 2.4,
+   "author_count": 6,
+   "baseline_count": 1,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "hard",
+   "score": 2.39,
+   "author_count": 20,
+   "baseline_count": 35,
+   "peer_count": 52,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "he began to",
+   "score": 2.39,
+   "author_count": 6,
+   "baseline_count": 0,
+   "peer_count": 6,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "notice",
+   "score": 2.38,
+   "author_count": 12,
+   "baseline_count": 28,
+   "peer_count": 24,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "sick",
+   "score": 2.38,
+   "author_count": 12,
+   "baseline_count": 1,
+   "peer_count": 24,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "how many",
+   "score": 2.37,
+   "author_count": 5,
+   "baseline_count": 3,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "far away",
+   "score": 2.37,
+   "author_count": 5,
+   "baseline_count": 1,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "take to",
+   "score": 2.37,
+   "author_count": 5,
+   "baseline_count": 2,
+   "peer_count": 4,
+   "imitation_count": 0
+  },
+  {
+   "phrase": "one side",
+   "score": 2.37,
+   "author_count": 5,
+   "baseline_count": 4,
+   "peer_count": 4,
+   "imitation_count": 0
+  }
+ ],
+ "anchors": [
+  "reckon",
+  "i reckon",
+  "by-and-by",
+  "i got",
+  "i says",
+  "knowed",
+  "got to",
+  "reckoned",
+  "maybe",
+  "it ain't",
+  "i warn't",
+  "there warn't",
+  "anyway",
+  "i knowed",
+  "got out",
+  "it warn't",
+  "there ain't",
+  "ain't no",
+  "i judged",
+  "i reckoned",
+  "didn't want",
+  "drownded",
+  "warn't no",
+  "judged",
+  "lantern",
+  "we got",
+  "skiff",
+  "cents",
+  "clumb",
+  "every time",
+  "gang",
+  "bet",
+  "fetched",
+  "awful",
+  "agin",
+  "catched",
+  "come along",
+  "couldn't see",
+  "down the river",
+  "in the woods",
+  "jacket",
+  "she'd",
+  "to school",
+  "camp fire",
+  "you ain't",
+  "hundred yards",
+  "along down",
+  "ferry-boat",
+  "i's",
+  "looky",
+  "a-going",
+  "bushes",
+  "couldn't make",
+  "handy",
+  "i bet",
+  "i didn't want",
+  "i reck'n",
+  "in the canoe",
+  "lonesome",
+  "looky here",
+  "paddle",
+  "roun",
+  "shoved",
+  "steamboat",
+  "whack",
+  "had got",
+  "t'other",
+  "abreast",
+  "dah",
+  "dey's",
+  "en de",
+  "i couldn't see",
+  "no mo",
+  "paddled",
+  "says to myself",
+  "stabboard",
+  "traps",
+  "all day",
+  "a-going to",
+  "blankets",
+  "didn",
+  "get away",
+  "got down",
+  "hogs",
+  "hookey",
+  "i couldn't make",
+  "i hears",
+  "nuther",
+  "pap's",
+  "robbers",
+  "said he would",
+  "said he'd",
+  "then he said",
+  "think you're",
+  "widow's",
+  "yit",
+  "didn't know",
+  "away from him",
+  "busted",
+  "down through",
+  "down-stream",
+  "every little",
+  "got so",
+  "how you talk",
+  "i dono",
+  "it was a good",
+  "moaned",
+  "never meant",
+  "on the water",
+  "one little",
+  "over the water",
+  "said it would",
+  "said to himself",
+  "showing off",
+  "six or seven",
+  "so i took",
+  "that's a good",
+  "that's the way",
+  "to camp",
+  "waked",
+  "warn't nothing",
+  "what's the matter with",
+  "won't ever",
+  "brush",
+  "fooling",
+  "slid",
+  "whisky",
+  "tin",
+  "ever so",
+  "scared",
+  "he got",
+  "ahead",
+  "laid",
+  "presently",
+  "log",
+  "clothes",
+  "boy in",
+  "good place",
+  "he come",
+  "slate",
+  "timber",
+  "mile",
+  "could see",
+  "slipped",
+  "mighty",
+  "truck",
+  "daylight",
+  "lick",
+  "he says",
+  "all the time",
+  "away down",
+  "away off",
+  "cautiously",
+  "climbed",
+  "i didn't see",
+  "let him alone",
+  "lump",
+  "murmur",
+  "rags",
+  "she went",
+  "sprang",
+  "they came",
+  "vines",
+  "laying",
+  "boy's",
+  "mos",
+  "i'll give",
+  "dropped",
+  "drunk",
+  "i wanted",
+  "tried to",
+  "yards",
+  "bacon",
+  "bent",
+  "they said",
+  "showed",
+  "gay",
+  "if anybody",
+  "murmur of",
+  "never said"
+ ],
+ "usual": {
+  "low": 0.6,
+  "middle": 2.0,
+  "high": 4.7,
+  "passages": 80
+ }
+}

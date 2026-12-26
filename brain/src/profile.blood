@@ -1,0 +1,177 @@
+/// The author's style in numbers, for the agent skill and the playground.
+namespace brain
+
+@derive(std.Json)
+pub struct Phrase { phrase: str, score: f64, author_count: u32, baseline_count: u32, peer_count: u32, imitation_count: u32 }
+
+@derive(std.Json)
+pub struct Counted { text: str, count: u32 }
+
+/// How the author's sentences and paragraphs are built. Lengths are in words, shares in percent.
+@derive(std.Json)
+pub struct Style {
+    words_per_sentence: f64
+    median_sentence: f64
+    /// The standard deviation of the length: how far the rhythm swings.
+    sentence_deviation: f64
+    /// Four in five stretches of about 150 words by the author swing at least this far.
+    deviation_floor: f64
+    /// Sentences of fewer than 6 words, and of more than 20.
+    short_sentences: f64
+    long_sentences: f64
+    /// Sentences in a paragraph: the first quarter, the middle, and the third quarter.
+    paragraph_low: f64
+    paragraph_median: f64
+    paragraph_high: f64
+    one_sentence_paragraphs: f64
+    /// Per 100 words.
+    contractions: f64
+    first_person: f64
+}
+
+@derive(Copy, std.Json)
+pub struct Marks { red: f64, green: f64 }
+
+@derive(std.Json)
+pub struct Profile {
+    name: str
+    author_words: u64
+    baseline_words: u64
+    neutral_words: u64
+    peer_words: u64
+    imitation_words: u64
+    style: Style
+    /// Marked phrases per 100 words in the texts the font was built from.
+    author_marks: Marks
+    baseline_marks: Marks
+    imitation_marks: Marks
+    openers: Vec<Counted>
+    vocabulary: Vec<Counted>
+    habits: Vec<Counted>
+    red: Vec<Phrase>
+    green: Vec<Phrase>
+}
+
+pub fn hundredths(x: f64) -> f64 { std.f64.round(x * 100.0) / 100.0 }
+
+priv fn percent(part: u64, whole: u64) -> f64 { hundredths(part.to_f64() * 100.0 / std.num.max(whole, 1).to_f64()) }
+
+/// The length of every sentence, in words.
+priv fn sentence_lengths(k: Corpus) -> Vec<u64> {
+    let out: Vec<u64> = []
+    let length: u64 = 0
+    for id in k.tokens {
+        if id >= FIRST_WORD { length += 1 } else if id == STOP && length > 0 { out.push(length); length = 0 }
+    }
+    out
+}
+
+priv fn mean(xs: [u64]) -> f64 {
+    let total: u64 = 0
+    for x in xs { total += x }
+    total.to_f64() / std.num.max(xs.len(), 1).to_f64()
+}
+
+pub fn deviation(xs: [u64]) -> f64 {
+    let middle = mean(xs)
+    let sum: f64 = 0.0
+    for x in xs { let d = x.to_f64() - middle; sum += d * d }
+    std.f64.sqrt(sum / std.num.max(xs.len(), 1).to_f64())
+}
+
+/// The value below which `part` out of `whole` of `xs` lie. `xs` is sorted.
+priv fn quantile<T: Copy>(xs: [T], part: u64, whole: u64, none: T) -> T {
+    if xs.len() == 0 { none } else { xs[std.num.min(xs.len() * part / whole, xs.len() - 1)] }
+}
+
+/// The swing that four in five stretches of about 150 words reach.
+priv fn deviation_floor(lengths: [u64]) -> f64 {
+    let swings: Vec<f64> = []
+    let (from, words) = (0u64, 0u64)
+    for i in 0..lengths.len() {
+        words += lengths[i]
+        if words >= 150 { swings.push(deviation(lengths[from..i + 1])); from = i + 1; words = 0 }
+    }
+    swings.sort_by({ (a: f64, b: f64) -> Ordering => if a < b { .Less } else if a > b { .Greater } else { .Equal } })
+    quantile(swings, 1, 5, 0.0)
+}
+
+pub fn style_of(k: Corpus, v: Vocab) -> Style {
+    let (contractions, first) = (0u64, 0u64)
+    for id in k.tokens {
+        if id < FIRST_WORD { continue }
+        let w: view str = v.words[id.to_u64()]
+        if w.contains("'") && !w.ends_with("'s") { contractions += 1 }
+        if w == "i" || w.starts_with("i'") || w == "my" || w == "me" { first += 1 }
+    }
+    let lengths = sentence_lengths(k)
+    let floor = deviation_floor(lengths)
+    let (short, long, single) = (0u64, 0u64, 0u64)
+    for n in lengths { if n < 6 { short += 1 }; if n > 20 { long += 1 } }
+    for n in k.paragraphs { if n == 1 { single += 1 } }
+    let sorted = lengths.clone()
+    sorted.sort()
+    let paragraphs = k.paragraphs.clone()
+    paragraphs.sort()
+    Style {
+        words_per_sentence: hundredths(mean(lengths)), median_sentence: quantile(sorted, 1, 2, 0).to_f64()
+        sentence_deviation: hundredths(deviation(lengths)), deviation_floor: hundredths(floor)
+        short_sentences: percent(short, lengths.len()), long_sentences: percent(long, lengths.len())
+        paragraph_low: quantile(paragraphs, 1, 4, 0).to_f64(), paragraph_median: quantile(paragraphs, 1, 2, 0).to_f64()
+        paragraph_high: quantile(paragraphs, 3, 4, 0).to_f64(), one_sentence_paragraphs: percent(single, paragraphs.len())
+        contractions: percent(contractions, k.words), first_person: percent(first, k.words)
+    }
+}
+
+priv fn top(move counts: Map<str, u32>, limit: u64) -> Vec<Counted> {
+    let all: Vec<Counted> = []
+    counts.for_each({ (text: str, count: u32) -> () => all.push(Counted { text: text.clone(), count }) })
+    all.sort_by({ (a: Counted, b: Counted) -> Ordering => if a.count == b.count { a.text.cmp(b.text) } else { b.count.cmp(a.count) } })
+    if all.len() > limit { all.truncate(limit) }
+    all
+}
+
+/// How the author begins sentences: the first two words of each.
+pub fn openers(k: Corpus, v: Vocab, limit: u64) -> Vec<Counted> {
+    let counts: Map<str, u32> = Map.new()
+    for i in 0..k.tokens.len() {
+        if i + 1 >= k.tokens.len() || (i > 0 && k.tokens[i - 1] != STOP) { continue }
+        let (a, b) = (k.tokens[i], k.tokens[i + 1])
+        if a < FIRST_WORD || b < FIRST_WORD || v.is_name(a) { continue }
+        let text = "${v.words[a.to_u64()]} ${v.words[b.to_u64()]}"
+        let n = counts.lookup_str(text) ?? 0
+        counts.insert(move text, n + 1)
+    }
+    top(move counts, limit)
+}
+
+/// The author's most used words, function words left out.
+pub fn vocabulary(t: Trie, v: Vocab, limit: u64) -> Vec<Counted> {
+    let counts: Map<str, u32> = Map.new()
+    for x in t.nodes {
+        if x.words != 1 || x.count[AUTHOR] < 5 { continue }
+        let w: view str = v.words[x.word.to_u64()]
+        if w.len() > 2 && !is_function_word(w) { counts.insert(w.to_owned(), x.count[AUTHOR]) }
+    }
+    top(move counts, limit)
+}
+
+/// The author's most used phrases, whether or not other people use them too.
+pub fn habits(t: Trie, v: Vocab, limit: u64) -> Vec<Counted> {
+    let counts: Map<str, u32> = Map.new()
+    for i in 1..t.nodes.len() {
+        let x = t.nodes[i]
+        if x.words < 2 || x.blocks[AUTHOR] < 5 || !is_style(x, AUTHOR) || !well_formed(t, v, i.to_u32()) { continue }
+        counts.insert(t.text(v, i.to_u32()), x.count[AUTHOR])
+    }
+    top(move counts, limit)
+}
+
+pub fn phrases(t: Trie, v: Vocab, picks: [Pick]) -> Vec<Phrase> {
+    let out: Vec<Phrase> = []
+    for p in picks {
+        let x = t.nodes[p.node.to_u64()]
+        out.push(Phrase { phrase: t.text(v, p.node), score: hundredths(p.score), author_count: x.count[AUTHOR], baseline_count: x.count[BASELINE], peer_count: x.count[PEERS], imitation_count: x.count[IMITATION] })
+    }
+    out
+}

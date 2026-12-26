@@ -1,0 +1,100 @@
+/// Counts every phrase of one to four words in a prefix trie: the node for `delve into` is the child
+/// `into` of the node for `delve`.
+namespace brain
+
+pub const MAX_WORDS: u64 = 4
+
+/// Which texts a count belongs to.
+pub const AUTHOR: u64 = 0
+pub const BASELINE: u64 = 1
+pub const NEUTRAL: u64 = 2
+/// Other people of the author's kind, such as other developers.
+pub const PEERS: u64 = 3
+/// What current models write, best of all when told to write like the author.
+pub const IMITATION: u64 = 4
+
+@derive(Copy)
+pub struct Node {
+    parent: u32
+    word: u32
+    words: u32
+    count: [u32; 5]
+    /// In how many blocks of each collection the phrase occurs.
+    blocks: [u32; 5]
+    /// The last block it was seen in. Blocks are numbered through all collections.
+    last: u32
+}
+
+/// `total[c][n]` is the number of phrases of `n + 1` words in collection `c`.
+pub struct Trie { nodes: Vec<Node>, child: Map<u64, u32>, total: [[u64; 4]; 5], block_count: [u64; 5] }
+
+pub fn Trie.new() -> Trie {
+    let root = Node { parent: 0, word: 0, words: 0, count: [0; 5], blocks: [0; 5], last: 0 }
+    Trie { nodes: [root], child: Map.with_capacity(1 << 20), total: [[0; 4]; 5], block_count: [0; 5] }
+}
+
+priv fn key(parent: u32, word: u32) -> u64 { (parent.to_u64() << 32) | word.to_u64() }
+
+/// The node one word below `parent`, or 0.
+pub fn Trie.step(t: Trie, parent: u32, word: u32) -> u32 { t.child.lookup(key(parent, word)) ?? 0 }
+
+pub fn Trie.count_corpus(mut t: Trie, k: Corpus, c: u64) {
+    let earlier: u64 = 0
+    for n in t.block_count { earlier += n }
+    t.block_count[c] = k.blocks.len()
+    let block: u64 = 0
+    for i in 0..k.tokens.len() {
+        while block < k.blocks.len() && k.blocks[block] <= i { block += 1 }
+        let at: u32 = 0
+        for n in 0..MAX_WORDS {
+            if i + n >= k.tokens.len() { break }
+            let word = k.tokens[i + n]
+            if word < FIRST_WORD { break }
+            let next = t.step(at, word)
+            if next == 0 {
+                next = t.nodes.len().to_u32()
+                t.child.insert(key(at, word), next)
+                t.nodes.push(Node { parent: at, word, words: n.to_u32() + 1, count: [0; 5], blocks: [0; 5], last: 0 })
+            }
+            at = next
+            t.total[c][n] += 1
+            let j = at.to_u64()
+            t.nodes[j].count[c] += 1
+            let id = (earlier + block).to_u32()
+            if t.nodes[j].last != id { t.nodes[j].last = id; t.nodes[j].blocks[c] += 1 }
+        }
+    }
+}
+
+/// The word ids of a phrase, first word first.
+pub fn Trie.path(t: Trie, node: u32) -> Vec<u32> {
+    let ids: Vec<u32> = []
+    let at = node.to_u64()
+    while at != 0 { ids.push(t.nodes[at].word); at = t.nodes[at].parent.to_u64() }
+    ids.reverse()
+    ids
+}
+
+pub fn Trie.text(t: Trie, v: Vocab, node: u32) -> str {
+    let s = ""
+    for id in t.path(node) {
+        if s.len() > 0 { s.push(" ") }
+        s.push(v.words[id.to_u64()])
+    }
+    s
+}
+
+/// The node of the phrase `ids[from..to]`, or 0.
+pub fn Trie.find(t: Trie, ids: [u32], from: u64, to: u64) -> u32 {
+    let at: u32 = 0
+    for i in from..to { at = t.step(at, ids[i]); if at == 0 { return 0 } }
+    at
+}
+
+/// Occurrences per million phrases of the same length, with half an occurrence added.
+pub fn Trie.rate(t: Trie, node: u32, c: u64) -> f64 {
+    let x = t.nodes[node.to_u64()]
+    let total = t.total[c][x.words.to_u64() - 1]
+    if total == 0 { return 0.0 }
+    (x.count[c].to_f64() + 0.5) * 1_000_000.0 / total.to_f64()
+}

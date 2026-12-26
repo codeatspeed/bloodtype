@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Bloodtype: compiles rules into a font.
+set -euo pipefail
+root=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+export PATH="$root/.tools/bin:$PATH"
+py=$root/.venv/bin/python
+
+usage() {
+  cat <<'EOF'
+bloodtype: compiles rules into a font you already use.
+
+  bloodtype setup                                 install what is missing, without root
+  bloodtype patch FONT.ttf --preset PRESET [...]  a copy of the font with rules in it
+
+    Example presets, to show what is possible; none is complete
+      secrets   blocks out API keys on screen
+      logs      colours levels, status codes and timestamps
+      trojan    shows invisible characters and risky calls
+      slop      labels the phrases chatbots lean on
+      author    marks AI phrasing, tints the author's own, and writes an agent skill:
+                --name NAME --corpus DIR [--peers DIR] [--imitation FILE]
+    Your own rules
+      custom    marks your own list: --words FILE [--style underline|block|label] [--label TEXT] [--name NAME]
+
+  bloodtype lint NAME [FILE]                      check FILE or standard input against an author; exit 1 if it fails
+  bloodtype eval NAME --corpus DIR [--peers DIR]  measure the author preset on text it has not seen
+
+Patch only fonts whose licence allows changes. Open fonts do; many commercial ones do not.
+Bloodtype is only a tool: you are responsible for having the right to change a font.
+EOF
+}
+die() { echo "bloodtype: $1" >&2; exit 2; }
+ready() { [ -x "$py" ] || die "run ./bloodtype setup first"; }
+# "Ada Lovelace" becomes adalovelace.
+folder() { printf %s "$1" | tr -cd '[:alnum:]' | tr '[:upper:]' '[:lower:]'; }
+
+compile_brain() {
+  local bin=$root/brain/brain
+  if [ ! -x "$bin" ] || [ -n "$(find "$root/brain/src" "$root/brain/package.blood" -newer "$bin" -print -quit)" ]; then
+    echo "brain: compiling"
+    (cd "$root/brain" && blood build brain.main --release -o ./brain >/dev/null)
+  fi
+}
+
+patch() {
+  ready
+  case " $* " in *" author "* | *"=author "*)
+    command -v blood >/dev/null || die "the author preset needs Blood, https://blood-lang.org"
+    compile_brain ;;
+  esac
+  "$py" "$root/assembler/patch.py" "$@"
+}
+
+lint() {
+  [ $# -ge 1 ] || die "lint needs a name"
+  local folder=$root/output/$(folder "$1"); shift
+  [ -f "$folder/voice_profile.json" ] || die "no author font in $folder; run bloodtype patch --preset author first"
+  local fonts=("$folder"/*.ttf)
+  python3 "$root/scripts/hb_lint.py" --font "${fonts[0]}" "$@"
+}
+
+evaluate() {
+  ready
+  command -v blood >/dev/null || die "the author preset needs Blood, https://blood-lang.org"
+  compile_brain
+  "$py" "$root/eval/test_voice.py" "$@"
+}
+
+command=${1:-help}; [ $# -eq 0 ] || shift
+case $command in
+  setup) "$root/scripts/setup.sh" ;;
+  patch) patch "$@" ;;
+  lint) lint "$@" ;;
+  eval) evaluate "$@" ;;
+  help | -h | --help) usage ;;
+  *) usage >&2; exit 2 ;;
+esac

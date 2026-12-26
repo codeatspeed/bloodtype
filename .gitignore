@@ -1,0 +1,11 @@
+.venv/
+.tools/
+.cache/
+/fonts/
+.blood/
+.parts/
+__pycache__/
+*.pyc
+/corpora/
+/output/
+/brain/brain

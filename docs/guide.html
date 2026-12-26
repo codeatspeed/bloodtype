@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide: patch a font with Bloodtype</title>
+<meta name="description" content="How to install Bloodtype, patch a font, use it in your editor, and write rules of your own.">
+<meta name="theme-color" content="#040202">
+<meta property="og:title" content="Bloodtype: program your font">
+<meta property="og:image" content="https://codeatspeed.github.io/bloodtype/brand/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="brand/favicon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="doc">
+<header class="hero"><div class="wrap">
+  <nav><a href="./"><img src="brand/logo.svg" alt="Bloodtype"></a><a href="playground.html">Playground</a><a href="guide.html" aria-current="page">Guide</a><a href="how-it-works.html">How it works</a><a href="https://github.com/codeatspeed/bloodtype">GitHub</a></nav>
+  <div class="title"><h1>Patch your first&nbsp;font</h1><p>From the install to a preset of your own. Start with a preset, then bring your own words.</p></div>
+</div></header>
+<main><div class="wrap">
+    <section id="install"><h2>Install it</h2><div class="text">
+<p>You need Python 3 and git, on Linux or macOS. Setup installs everything into the folder itself, without root, and fetches two open fonts to start with.</p>
+<pre data-lang="sh">git clone https://github.com/codeatspeed/bloodtype
+cd bloodtype
+./bloodtype setup</pre>
+<p>Only the <code>author</code> preset needs more: <a href="https://blood-lang.org">Blood</a>, a pre-alpha language that its text mining is built in, so expect rough edges there, and <code>hb-shape</code> for its check. Setup fetches <code>hb-shape</code> on Debian and Ubuntu. On macOS, run <code>brew install harfbuzz</code>.</p>
+    </div></section>
+    <section id="first"><h2>Patch a font</h2><div class="text">
+<p>Give Bloodtype a <code>.ttf</code> file and a preset. It writes a patched copy to <code>output/</code>, and the original stays as it is.</p>
+<pre data-lang="sh">./bloodtype patch fonts/JetBrainsMono-Regular.ttf --preset secrets
+
+# output/JetBrainsMonoSecrets.ttf
+# In your editor, set the font to: JetBrains Mono Secrets</pre>
+<p>You also get a <code>.woff2</code> for web pages. Use <code>--out</code> to write to another folder.</p>
+    </div></section>
+    <section id="licences"><h2>Check the licence</h2><div class="text">
+<p><strong>Patching changes a font, so its licence has to allow that.</strong> Having a font on your computer, or having paid for it, is not enough.</p>
+<ul>
+<li><strong>Open fonts are fine.</strong> Those under the SIL Open Font License or the Apache License may be changed and shared. That covers nearly everything on Google Fonts.</li>
+<li><strong>Many commercial fonts forbid it.</strong> So may the fonts that came with your computer. Read the licence, or ask the maker.</li>
+<li><strong>If you share a patched font,</strong> its licence comes along. Under the Open Font License you include the licence text, keep the font under it, and pick a new name if the original’s is reserved.</li>
+</ul>
+<p>Bloodtype reads what a font says about itself. It refuses one that is marked as restricted, unless you confirm with <code>--have-permission</code> that its owner agreed. It prints a note if a font names no open licence, or reserves its name. Many fonts carry incomplete information, so no note does not mean yes.</p>
+<p>Every font on this site is a modified version of an open one, and comes with its licence. This is general information, and not legal advice.</p>
+<div class="legal">
+<p><strong>Your fonts, your responsibility.</strong> Bloodtype is only a tool. You choose which font to patch, and you are responsible for having the right to change, use and share it. A check that Bloodtype passes, or a note that it prints, gives you no such right.</p>
+<p>Bloodtype is provided as it is, without warranty of any kind. To the extent the law allows, its authors and contributors are not liable for any claim, damage or cost that comes from patching, using or sharing a font against its licence. Bloodtype is not meant for that, and we do not encourage it.</p>
+</div>
+    </div></section>
+    <section id="presets"><h2>Try an example preset</h2><div class="text">
+<p>The first five are examples of what a font can do. Their rules are short lists, and not complete: a key, an error or a phrase that is not on the list gets no mark. To cover what you need, <a href="#custom">bring your own list</a> or <a href="#own-preset">write a preset</a>.</p>
+<table><tbody>
+<tr><th><a href="playground.html#secrets">secrets</a></th><td>Turns common keys from GitHub, AWS, OpenAI, Anthropic and Slack into solid blocks. The prefix stays, so you can tell which key it is.</td></tr>
+<tr><th><a href="playground.html#logs">logs</a></th><td>Makes errors red, warnings amber and successes green, and dims timestamps.</td></tr>
+<tr><th><a href="playground.html#trojan">trojan</a></th><td>Labels invisible characters and Cyrillic letters that pose as Latin ones. Underlines calls such as <code>eval(</code> and <code>chmod 777</code>.</td></tr>
+<tr><th><a href="playground.html#slop">slop</a></th><td>Underlines 434 phrases that chatbots lean on, and adds a small AI label.</td></tr>
+<tr><th><a href="#author">author</a></th><td>Learns its phrases from one person’s writing.</td></tr>
+<tr><th><a href="#custom">custom</a></th><td>Takes your own list.</td></tr>
+</tbody></table>
+    </div></section>
+    <section id="editor"><h2>Use it in your editor</h2><div class="text">
+<p>Install the new <code>.ttf</code> on the computer you look at, as you would any font. Quit the editor completely, start it again, and set its font to the new name. In the settings of VS Code:</p>
+<pre data-lang="json">"editor.fontFamily": "JetBrains Mono Secrets"</pre>
+<p><strong>Ligatures can be on or off.</strong> The marks appear either way, so that setting does not hide them. To stop the marks, change back to your usual font.</p>
+<p>What else there is to do depends on the font. The next sections go through the five examples.</p>
+    </div></section>
+    <section id="use-secrets"><h2>Set up secrets</h2><div class="text">
+<dl class="where"><div><dt>Works in</dt><dd>The VS Code editor, and its terminal with GPU drawing off. kitty and WezTerm.</dd></div><div><dt>Not in</dt><dd>VS Code’s terminal as it comes, Alacritty and xterm: <strong>keys stay readable there.</strong> Websites, which use their own font.</dd></div></dl>
+<p>The simplest way is to keep the font on all the time. Copying a covered key still gives you the real one.</p>
+<p><strong>To switch it with a shortcut,</strong> for example before you share your screen, use a VS Code profile:</p>
+<ol>
+<li>Run <code>Profiles: New Profile</code> from the Command Palette. Name it <code>Screen share</code>, choose Default under Copy from, and create it.</li>
+<li>Switch to it with <code>Profiles: Switch Profile</code>, and set <code>editor.fontFamily</code> to <code>JetBrains Mono Secrets</code> there. Your usual profile keeps its font.</li>
+<li>Open Keyboard Shortcuts, find <code>Profiles: Switch Profile</code> and give it a key. Do this in both profiles.</li>
+</ol>
+<p>The key opens a short list, and the window title shows the name of the profile you are in. Look at a file with a key in it before you start to share.</p>
+<p><strong>VS Code’s terminal shows your keys unless you change two settings.</strong> It draws with the graphics card by default, and then the font covers nothing:</p>
+<pre data-lang="json">"terminal.integrated.fontFamily": "JetBrains Mono Secrets",
+"terminal.integrated.gpuAcceleration": "off"</pre>
+<p>Only text in this font is covered. A browser tab, a chat window or another terminal still shows the key.</p>
+    </div></section>
+    <section id="use-logs"><h2>Set up logs</h2><div class="text">
+<dl class="where"><div><dt>Works in</dt><dd>The VS Code editor, and its terminal with GPU drawing off. Raw log pages in Chrome and Firefox.</dd></div><div><dt>Not in</dt><dd>kitty, WezTerm, Alacritty and xterm. CloudWatch, GitHub Actions and other web viewers, unless you override their font.</dd></div></dl>
+<p><strong>In VS Code,</strong> open a log file in the editor and set the font. For the terminal, turn GPU drawing off as well:</p>
+<pre data-lang="json">"terminal.integrated.fontFamily": "JetBrains Mono Logs",
+"terminal.integrated.gpuAcceleration": "off"</pre>
+<p><strong>Over SSH, nothing goes on the server.</strong> It only sends text, and the terminal on your own computer draws it. Install the font there. The text console of a machine with a screen attached cannot use the font at all.</p>
+<p><strong>For raw log pages,</strong> choose the font in your browser. In Chrome it is under Appearance, Customize fonts, Fixed-width font. In Firefox it is under Fonts, Advanced, Monospace. Plain text pages, such as the raw view of a CI log, then have colours.</p>
+<p><strong>CloudWatch, GitHub Actions and other web viewers</strong> choose their own font. You can override it with an extension for user styles, such as Stylus. We tried this rule on a page built like such a viewer, and not on these sites:</p>
+<pre data-lang="css">* { font-family: "JetBrains Mono Logs" !important; }</pre>
+<p class="aside"><strong>Why not Alacritty, kitty or WezTerm?</strong> Alacritty and xterm draw one character at a time, so no rule can match. kitty and WezTerm do apply the rules, but draw the result in a single text colour: kitty keeps <code>COLR</code> colours for emoji. VS Code’s GPU terminal also draws character by character.</p>
+    </div></section>
+    <section id="use-trojan"><h2>Set up trojan</h2><div class="text">
+<dl class="where"><div><dt>Works in</dt><dd>The VS Code editor, and Chrome.</dd></div><div><dt>Not in</dt><dd>github.com, which uses its own font. Terminals. Firefox, which hides zero-width characters from the font.</dd></div></dl>
+<p>Use it in the editor where you review code. Websites choose their own font, so a pull request on github.com shows no marks. Check out the branch and read it in your editor.</p>
+<p>VS Code’s terminal needs the same two settings as above, with this font’s name.</p>
+    </div></section>
+    <section id="use-slop"><h2>Set up slop and author</h2><div class="text">
+<dl class="where"><div><dt>Works in</dt><dd>The VS Code editor. Pages set in the font, in Chrome and Firefox.</dd></div><div><dt>Not in</dt><dd>Google Docs, and websites, which use their own font. Terminals: Inter is not a coding font.</dd></div></dl>
+<p>These two are made from Inter, which is for prose. In VS Code you can use them for Markdown only, and keep your coding font for the rest:</p>
+<pre data-lang="json">"[markdown]": { "editor.fontFamily": "Inter Slop" }</pre>
+<p>Pasting into a website shows no marks, because the site uses its own font. For a quick look, paste your text into the <a href="playground.html#slop">playground</a>. The score of an author font is not in the font: it is in the playground, and in <a href="#agents"><code>bloodtype lint</code></a>.</p>
+    </div></section>
+    <section id="custom"><h2>Bring your own list</h2><div class="text">
+<p>Write a text file with one word or phrase on each line. Lines that start with <code>#</code> are comments.</p>
+<pre data-lang="list"># words.txt
+utilize
+circle back
+new Buffer(</pre>
+<pre data-lang="sh">./bloodtype patch fonts/Inter-Regular.ttf --preset custom \
+    --words words.txt --style label --label NO --name Mine</pre>
+<table><tbody>
+<tr><th>--style</th><td><code>underline</code>, <code>label</code> or <code>block</code>. Without it you get an underline.</td></tr>
+<tr><th>--label</th><td>The text of the label, up to six letters or digits.</td></tr>
+<tr><th>--name</th><td>What to add to the font’s name. Here, <code>Inter Mine</code>.</td></tr>
+</tbody></table>
+<p>Entries match whole words, in any mix of capitals. Each form needs its own line, so list both <code>utilize</code> and <code>utilizes</code>. For a function, add its bracket: <code>substr(</code> also matches in <code>name.substr(0)</code>.</p>
+<p>A solid block needs no colour, so <code>--style block</code> also works in kitty and WezTerm. Underlines and labels lose their colour in kitty, and we did not see them in WezTerm.</p>
+<p>The four lists on the home page are in <a href="https://github.com/codeatspeed/bloodtype/tree/main/examples">examples/</a>.</p>
+    </div></section>
+    <section id="author"><h2>Learn a voice</h2><div class="text">
+<p>Put 30,000 words or more in a folder, as <code>.txt</code> or <code>.md</code>. Use only text that the person wrote without AI, and that you may use.</p>
+<pre data-lang="sh">./bloodtype patch fonts/Inter-Regular.ttf --preset author \
+    --name Ada --corpus path/to/adas/writing</pre>
+<p>In <code>output/ada/</code> you get the font, and a skill for an AI agent. The font marks AI phrases in red and tints the 180 phrases that are most typical of Ada. Most words have no mark, and that is right.</p>
+<p>Two options make it sharper:</p>
+<table><tbody>
+<tr><th>--peers</th><td>A folder of texts by others in the same field. Without it, the font only learns what sets Ada apart from AI, and not from other people.</td></tr>
+<tr><th>--imitation</th><td>What models write when asked to imitate Ada, made with <code>scripts/imitate.py</code>. It matters most for people who write today.</td></tr>
+</tbody></table>
+<p><strong>It is no humanizer.</strong> A match compares a text with one author’s phrases, and nothing more. Pangram and other AI detectors can still call it AI-generated.</p>
+<p>Do not pass off what the font or the skill helps you write as the work of the person it was built from.</p>
+    </div></section>
+    <section id="agents"><h2>Give it to an agent</h2><div class="text">
+<p>Copy the skill to where your agent looks for them. For Claude Code:</p>
+<pre data-lang="sh">cp -r output/ada/skill ~/.claude/skills/write-like-ada</pre>
+<p>The skill describes Ada’s vocabulary and rhythm. It also tells the agent to check each draft and to rewrite what the font marks. You can run the same check yourself:</p>
+<pre data-lang="sh">./bloodtype lint Ada draft.md</pre>
+<p>It prints what is marked, and whether the draft is too generic, in the pocket or overdoing it. The exit status is 1 if the draft fails, so it works in a script too.</p>
+    </div></section>
+    <section id="own-preset"><h2>Write your own preset</h2><div class="text">
+<p>A list covers words. For patterns, single characters and other colours, add a preset to <a href="https://github.com/codeatspeed/bloodtype/blob/main/assembler/presets.py">assembler/presets.py</a>. This one tints ticket numbers. Put it at the end of the file:</p>
+<pre id="own" data-lang="python">TICKET = Style("ticket", ink="teal")
+
+def tickets(_):
+    return [Pattern((DIGITS,), TICKET, lead=tuple("BUG-"),
+                    then=DIGITS, not_before=ALNUM)]
+
+PRESETS["tickets"] = Preset(
+    "tickets", STANDALONE, "Tickets", "Tints ticket numbers.", tickets,
+    examples=(("see BUG-1042", [("ticket", "1042")]), ("BUG-", [])))</pre>
+<pre data-lang="sh">./bloodtype patch fonts/Inter-Regular.ttf --preset tickets</pre>
+<table><tbody>
+<tr><th>Word</th><td>A word or phrase, matched as whole words.</td></tr>
+<tr><th>Pattern</th><td>A run of characters: what may stand at each place, and what has to come before or after it.</td></tr>
+<tr><th>Symbol</th><td>A single character, also one that you cannot see.</td></tr>
+<tr><th>Style</th><td>How to draw it: <code>ink</code> for a colour, <code>wave</code> for an underline, <code>block</code>, <code>tag</code> for a small label, <code>box</code> for a solid one.</td></tr>
+</tbody></table>
+<p>The <code>examples</code> write down what the font has to mark, and what it must leave alone.</p>
+    </div></section>
+    <section id="apps"><h2>Where the fonts work</h2><div class="text">
+<p>An app has to apply OpenType substitutions and draw <code>COLR</code> colours.</p>
+<table><tbody>
+<tr><th>VS Code, editor</th><td>Works with default settings. Tested in 1.151 on Linux.</td></tr>
+<tr><th>VS Code, terminal</th><td>Works only with <code>gpuAcceleration</code> set to <code>off</code>. With it on, there are no marks, and <code>secrets</code> covers nothing.</td></tr>
+<tr><th>kitty, WezTerm</th><td><code>secrets</code> covers keys. The colours of <code>logs</code> do not appear, and <code>trojan</code> is not reliable.</td></tr>
+<tr><th>Alacritty, xterm</th><td>Do not work. There are no marks, and <code>secrets</code> covers nothing.</td></tr>
+<tr><th>Chrome, Edge</th><td>Works, also while you type. Tested in Chromium.</td></tr>
+<tr><th>Firefox</th><td>Works in 162, but <code>trojan</code> misses zero-width characters: Firefox hides them from the font.</td></tr>
+<tr><th>Web log viewers, github.com</th><td>They use their own font, so there are no marks unless you override it with a CSS rule.</td></tr>
+<tr><th>TextEdit</th><td>An earlier version of an author font worked.</td></tr>
+<tr><th>Obsidian</th><td>Should work, as it uses the same engine as Chrome. Not tested.</td></tr>
+<tr><th>Google Docs</th><td>Does not work, because it takes no font files of your own.</td></tr>
+<tr><th>Other terminals, Word, Safari, JetBrains IDEs</th><td>Not tested. Try a line that should be marked before you rely on it.</td></tr>
+</tbody></table>
+    </div></section>
+    <section id="limits"><h2>What it cannot do</h2><div class="text">
+<ul>
+<li><strong>It hides nothing for real.</strong> Copying, searching and the file itself still show a covered key. If a long key wraps, its end can be readable.</li>
+<li><strong>The presets are examples.</strong> They mark what is on their lists, and no mark does not mean that a text is safe or clean.</li>
+<li><strong>It matches exact characters.</strong> It does not understand the text, and a phrase that wraps onto the next line loses its mark.</li>
+<li><strong>It proves nothing about who wrote a text.</strong> Careful models avoid stock phrases, and people use them.</li>
+<li><strong>It is no humanizer.</strong> A match compares a text with one author’s phrases, and nothing more. Pangram and other AI detectors can still call it AI-generated.</li>
+<li><strong>It takes TrueType fonts only,</strong> and one preset for each copy. Variable fonts are fixed at their default weight.</li>
+</ul>
+<p>Something else went wrong? <a href="https://github.com/codeatspeed/bloodtype/issues">Report it</a>.</p>
+    </div></section>
+    <footer>
+      <div class="ends">
+        <a href="./"><img src="brand/logo.svg" alt="Bloodtype"></a>
+        <p><a href="playground.html">Playground</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a><a href="llms.txt">llms.txt</a><a href="https://github.com/codeatspeed/bloodtype">Source</a><a href="https://github.com/codeatspeed/bloodtype/issues">Report a bug</a></p>
+      </div>
+      <div class="notes">
+        <p>Marks show how a text sounds, and not who or what wrote it. All keys and project names on this site are invented. What you type stays in the page.</p>
+        <p>The five voices come from 12 public-domain books on Project Gutenberg: <a href="https://github.com/codeatspeed/bloodtype/blob/main/PROVENANCE.md">the list, and what we checked</a>. The rewrites are by Claude, and not by the authors.</p>
+        <p>The fonts shown are modified versions of <a href="fonts/OFL-JetBrainsMono.txt">JetBrains Mono</a>, <a href="fonts/OFL-Inter.txt">Inter</a>, <a href="fonts/OFL-HankenGrotesk.txt">Hanken Grotesk</a>, <a href="fonts/OFL-Onest.txt">Onest</a>, <a href="fonts/OFL-GeistMono.txt">Geist Mono</a> and <a href="fonts/OFL-Gabarito.txt">Gabarito</a>. The site is set in <a href="brand/OFL-BricolageGrotesque.txt">Bricolage Grotesque</a>. All are under the SIL Open Font License. JetBrains Mono and Inter are trademarks of their owners. Neither they nor the other makers have a part in Bloodtype. Code: MIT.</p>
+        <p>The author preset is built in pre-alpha <a href="https://blood-lang.org">Blood</a>, so expect rough edges. The other presets do not need it.</p>
+      </div>
+    </footer>
+</div></main>
+<script src="highlight.js"></script>
+</body>
+</html>

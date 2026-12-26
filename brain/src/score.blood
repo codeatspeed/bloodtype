@@ -1,0 +1,48 @@
+/// The weighted log-odds ratio with an informative Dirichlet prior, from Monroe, Colaresi and Quinn,
+/// "Fightin' Words" (2008).
+namespace brain
+
+/// The weight of the prior, in phrases: as much text as the author has, and no more than this. A
+/// phrase as common in all the texts together as it is in one of them gets a score near 0, and a
+/// small author corpus needs real evidence to move away from it. A much lighter prior would make
+/// every phrase the author never used look uncertain, clichés included.
+priv const MAX_PRIOR: u64 = 50_000
+
+/// The z-score of the difference between `a` occurrences in `a_total` and `b` in `b_total`, given
+/// `prior` expected occurrences out of `prior_total`. Positive when the phrase leans towards `a`.
+pub fn log_odds_z(a: f64, a_total: f64, b: f64, b_total: f64, prior: f64, prior_total: f64) -> f64 {
+    let odds_a = (a + prior) / (a_total + prior_total - a - prior)
+    let odds_b = (b + prior) / (b_total + prior_total - b - prior)
+    let variance = 1.0 / (a + prior) + 1.0 / (b + prior)
+    (std.f64.ln(odds_a) - std.f64.ln(odds_b)) / std.f64.sqrt(variance)
+}
+
+/// Who the AI baseline is compared with: the author alone, or everything people wrote.
+@derive(Copy)
+pub enum Versus { Author, Human }
+
+/// How strongly a phrase leans towards the author, or people (positive), or towards the AI baseline
+/// (negative). The prior comes from all three collections together, neutral English included.
+pub fn Trie.lean(t: Trie, node: u32, side: Versus) -> f64 {
+    let x = t.nodes[node.to_u64()]
+    let n = x.words.to_u64() - 1
+    let (his, his_total) = (x.count[AUTHOR].to_u64(), t.total[AUTHOR][n])
+    if side is .Human { his += x.count[NEUTRAL].to_u64(); his_total += t.total[NEUTRAL][n] }
+    let (seen, total) = (0u64, 0u64)
+    for c in 0..3 { seen += x.count[c].to_u64(); total += t.total[c][n] }
+    let weight = std.num.min(his_total, MAX_PRIOR).to_f64()
+    let prior = weight * seen.to_f64() / total.to_f64()
+    log_odds_z(his.to_f64(), his_total.to_f64(), x.count[BASELINE].to_f64(), t.total[BASELINE][n].to_f64(), prior, weight)
+}
+
+/// How strongly a phrase leans towards the author (positive) or towards collection `c` (negative),
+/// with these two and nothing else in view.
+pub fn Trie.against(t: Trie, node: u32, c: u64) -> f64 {
+    let x = t.nodes[node.to_u64()]
+    let n = x.words.to_u64() - 1
+    let (his, his_total) = (x.count[AUTHOR].to_f64(), t.total[AUTHOR][n])
+    let (other, other_total) = (x.count[c].to_f64(), t.total[c][n])
+    let weight = std.num.min(his_total, MAX_PRIOR).to_f64()
+    let prior = weight * (his + other) / (his_total + other_total).to_f64()
+    log_odds_z(his, his_total.to_f64(), other, other_total.to_f64(), prior, weight)
+}

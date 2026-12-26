@@ -1,0 +1,123 @@
+/// The command line: reads the texts, mines them, writes `voice_profile.json`.
+namespace brain
+
+priv const HELP: str = r#"brain: mines an author's voice.
+
+  brain build --author-dir DIR --baseline FILE --out-dir DIR
+              [--neutral FILE] [--peers DIR] [--imitation FILE] [--name NAME] [--max-red 2500] [--max-green 500]
+
+  --author-dir   the author's texts, *.txt and *.md
+  --baseline     AI prose to tell the author apart from
+  --neutral      everyday English, so that common words are not taken for AI prose
+  --peers        texts by other people of the author's kind: green is then what sets the author
+                 apart from them, and not only from AI
+  --imitation    what models write when told to write like the author: red is then also what gives
+                 them away
+
+In every file a line that begins with %% separates two documents, and may carry a label: %% 2023-05-01.
+"#
+
+pub enum Fault { Usage(str), Io(str) }
+
+pub struct Args { author_dir: str = "", baseline: str = "", neutral: str = "", peers: str = "", imitation: str = "", out_dir: str = "", name: str = "Voice", max_red: u64 = 2500, max_green: u64 = 500 }
+
+priv fn number(flag: str, v: str) -> u64 fails { Fault } {
+    try { std.num.parse_u64(v)? } catch { _ => fail Fault.Usage("$flag needs a number, not '$v'") }
+}
+
+pub fn parse_args(argv: [str]) -> Args fails { Fault } {
+    let a = Args { }
+    if argv.len() == 0 || argv[0] != "build" { fail Fault.Usage("the only command is 'build'") }
+    let i: u64 = 1
+    while i < argv.len() {
+        let flag = argv[i].clone()
+        if i + 1 == argv.len() { fail Fault.Usage("$flag needs a value") }
+        let value = argv[i + 1].clone()
+        i += 2
+        match flag {
+            "--author-dir" => a.author_dir = value
+            "--baseline" => a.baseline = value
+            "--neutral" => a.neutral = value
+            "--peers" => a.peers = value
+            "--imitation" => a.imitation = value
+            "--out-dir" => a.out_dir = value
+            "--name" => a.name = value
+            "--max-red" => a.max_red = number(flag, value)?
+            "--max-green" => a.max_green = number(flag, value)?
+            _ => fail Fault.Usage("unknown option $flag")
+        }
+    }
+    if a.author_dir == "" || a.baseline == "" || a.out_dir == "" { fail Fault.Usage("--author-dir, --baseline and --out-dir are needed") }
+    a
+}
+
+priv fn read(path: str) -> str needs { std.sys.Fs } fails { Fault } {
+    let bytes = try { std.sys.Fs.read(path)? } catch { std.sys.IoError { .. } => fail Fault.Io("cannot read $path") }
+    std.text.from_utf8_lossy(bytes)
+}
+
+priv fn write(path: str, text: str) needs { std.sys.Fs } fails { Fault } {
+    try { std.sys.write_text(path, text)? } catch { std.sys.IoError { .. } => fail Fault.Io("cannot write $path") }
+}
+
+/// The author's texts in the order of their names, so that two builds agree.
+priv fn read_dir(dir: str, mut k: Corpus, mut v: Vocab) needs { std.sys.Fs } fails { Fault } {
+    let entries = try { std.sys.Fs.list(dir)? } catch { std.sys.IoError { .. } => fail Fault.Io("cannot list $dir") }
+    let names = [e.name.clone() for e in entries if e.name.ends_with(".txt") || e.name.ends_with(".md")]
+    names.sort()
+    if names.len() == 0 { fail Fault.Io("no .txt or .md files in $dir") }
+    for name in names { k.add(mut v, read("$dir/$name")?) }
+}
+
+/// Mines the texts named by `a` and writes the profile. Returns what to tell the user.
+pub fn build(a: Args) -> str needs { std.sys.Fs } fails { Fault } {
+    let v = Vocab.new()
+    let (author, baseline, neutral, peers, imitation) = (Corpus.new(), Corpus.new(), Corpus.new(), Corpus.new(), Corpus.new())
+    read_dir(a.author_dir, mut author, mut v)?
+    baseline.add(mut v, read(a.baseline)?)
+    if a.neutral != "" { neutral.add(mut v, read(a.neutral)?) }
+    if a.peers != "" { read_dir(a.peers, mut peers, mut v)? }
+    if a.imitation != "" { imitation.add(mut v, read(a.imitation)?) }
+    let t = Trie.new()
+    t.count_corpus(author, AUTHOR)
+    t.count_corpus(baseline, BASELINE)
+    t.count_corpus(neutral, NEUTRAL)
+    t.count_corpus(peers, PEERS)
+    t.count_corpus(imitation, IMITATION)
+    let picks = choose(t, v, a.max_red, a.max_green)
+    let (his, ai, mock) = (density(t, picks, author), density(t, picks, baseline), density(t, picks, imitation))
+    let p = Profile {
+        name: a.name.clone(), author_words: author.words, baseline_words: baseline.words, neutral_words: neutral.words, peer_words: peers.words, imitation_words: imitation.words
+        style: style_of(author, v)
+        author_marks: Marks { red: hundredths(his.red), green: hundredths(his.green) }
+        baseline_marks: Marks { red: hundredths(ai.red), green: hundredths(ai.green) }
+        imitation_marks: Marks { red: hundredths(mock.red), green: hundredths(mock.green) }
+        openers: openers(author, v, 25), vocabulary: vocabulary(t, v, 60), habits: habits(t, v, 60)
+        red: phrases(t, v, picks.red), green: phrases(t, v, picks.green)
+    }
+    if p.red.len() + p.green.len() == 0 { fail Fault.Io("the author and the baseline do not differ in any phrase; add more text") }
+    try { std.sys.Fs.make_dir_all(a.out_dir)? } catch { std.sys.IoError { .. } => fail Fault.Io("cannot create ${a.out_dir}") }
+    let json = try { std.json.format_pretty(std.json.encode(p))? } catch { std.json.Bad { .. } => fail Fault.Io("the profile is not JSON") }
+    write("${a.out_dir}/voice_profile.json", json)?
+    "brain: ${author.words} words by ${a.name}, ${baseline.words} by AI, ${neutral.words} neutral, ${peers.words} by peers, ${imitation.words} by imitators: ${p.red.len()} red and ${p.green.len()} green phrases\n"
+}
+
+/// Prints `text`; the exit status is 1 when it cannot be written.
+priv fn say(text: str) -> u8 needs { std.sys.Stdio } {
+    try { std.sys.Stdio.write_out(text)?; 0 } catch { std.sys.IoError { .. } => 1 }
+}
+
+priv fn run(argv: [str]) -> u8 needs { std.sys.Fs, std.sys.Stdio } {
+    if argv.len() > 0 && (argv[0] == "--help" || argv[0] == "-h") { return say(HELP) }
+    try {
+        let a = parse_args(argv)?
+        say(build(a)?)
+    } catch {
+        Fault.Usage(m) => { std.sys.Stdio.eprintln("brain: $m; see brain --help"); 2 }
+        Fault.Io(m) => { std.sys.Stdio.eprintln("brain: $m"); 1 }
+    }
+}
+
+fn main() -> u8 {
+    provide { std.sys.Host } { run(std.os.args()) }
+}

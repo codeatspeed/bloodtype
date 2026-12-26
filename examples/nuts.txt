@@ -1,0 +1,18 @@
+# Nuts on a menu. A reading aid, and no allergy check. For --style label --label NUTS
+almond
+almonds
+cashew
+cashews
+hazelnut
+hazelnuts
+marzipan
+peanut
+peanuts
+pecan
+pecans
+pistachio
+pistachios
+praline
+satay
+walnut
+walnuts

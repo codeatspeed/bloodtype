@@ -1,0 +1,15 @@
+{
+  "font": "JetBrainsMonoTrojan.ttf",
+  "rules": 47,
+  "dropped_rules": 0,
+  "match_rate": 1.0,
+  "cases": 54,
+  "passed": true,
+  "checks": {
+    "examples": {
+      "cases": 54,
+      "passed": 54,
+      "failed": []
+    }
+  }
+}

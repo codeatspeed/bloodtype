@@ -1,0 +1,24 @@
+# Bloodtype
+
+> A command-line tool that compiles rules into a copy of a TrueType font. The font then marks words, patterns or characters as text is typed: with an underline, a label, a solid block or a colour. The text itself does not change.
+
+Example presets, none of them complete: secrets, logs, trojan, slop, author. `custom` takes a list of words.
+
+    git clone https://github.com/codeatspeed/bloodtype
+    cd bloodtype && ./bloodtype setup
+    ./bloodtype patch fonts/Inter-Regular.ttf --preset custom --words words.txt --style label --label NO --name Mine
+
+- `--style` is `underline`, `label` or `block`. `--label` takes 1 to 6 letters or digits. The word list has one word or phrase on each line.
+- `./bloodtype lint NAME draft.md` checks a draft against a font of the `author` preset, and exits with 1 if it fails.
+- Patch only fonts whose licence allows changes. Many commercial fonts do not.
+- `secrets` covers keys on the screen only. It is no protection for them. In VS Code's terminal it needs `"terminal.integrated.gpuAcceleration": "off"`, or keys stay readable.
+- No marks in Alacritty or xterm, so keys stay readable there. The `logs` colours do not appear in kitty or WezTerm either. Websites use their own font.
+- The `author` preset is built in pre-alpha Blood. The others do not need it.
+- `author` is no humanizer: AI detectors can still flag a text that matches.
+
+## Pages
+
+- [Guide](https://codeatspeed.github.io/bloodtype/guide.html): install, patch, lists, the author preset, writing a preset, licences, limits
+- [How it works](https://codeatspeed.github.io/bloodtype/how-it-works.html): how rules become OpenType substitutions, and how they are checked
+- [Playground](https://codeatspeed.github.io/bloodtype/playground.html): the example presets, to type in
+- [README](https://github.com/codeatspeed/bloodtype/blob/main/README.md)

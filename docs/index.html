@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloodtype: program your font</title>
+<meta name="description" content="Bloodtype is a command-line tool that compiles rules into a font you already use. Tell it what to look for and how to show it, and the font marks it as you type.">
+<meta name="theme-color" content="#040202">
+<meta property="og:title" content="Bloodtype: program your font">
+<meta property="og:image" content="https://codeatspeed.github.io/bloodtype/brand/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="brand/favicon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="home">
+<header class="hero">
+<img class="drip" src="brand/hero.webp" width="2400" height="1200" alt="The Bloodtype logo, a letter b with a hole in the shape of a drop, made of wet blood and dripping into a dark pool"><div class="wrap">
+  <nav><a href="./" aria-current="page"><img src="brand/logo.svg" alt="Bloodtype"></a><a href="playground.html">Playground</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a><a href="https://github.com/codeatspeed/bloodtype">GitHub</a></nav>
+  <div class="pitch">
+    <h1>Program your&nbsp;font</h1>
+    <p>Bloodtype is a command-line tool that compiles rules into a font you already use. Tell it what to look for and how to show it. The font then marks it as you type, with no plugin.</p>
+    <div class="go"><a class="main" href="guide.html">Patch your first font</a><a href="playground.html">Try the examples</a></div>
+  </div>
+</div></header>
+<main>
+  <div class="wrap">
+    <section class="band">
+      <p class="cmd" data-lang="sh">./bloodtype patch Inter.ttf --preset slop</p>
+      <p class="live" id="live">Let’s delve into it</p>
+      <p class="note">Nobody underlined that. The font did.</p>
+    </section>
+
+    <section class="chapter" id="rules">
+      <h2>Say what to find, and how it should look</h2>
+      <p class="lead">Every rule has those two halves, and you can combine them. Your file stays the same: <a href="how-it-works.html">the font swaps shapes, as it does for a ligature</a>.</p>
+      <div class="halves">
+        <dl><dt class="top">Look for</dt>
+          <div><dt>Words and phrases</dt><dd class="marked" style="font-family: Slop">a testament to</dd></div>
+          <div><dt>Patterns</dt><dd class="marked" style="font-family: Logs">2026-12-26</dd></div>
+          <div><dt>Single characters</dt><dd class="marked" style="font-family: Trojan">p&#x430;ypal</dd></div>
+          <div><dt>One person’s phrases</dt><dd class="marked" style="font-family: Twain">I reckon</dd></div>
+        </dl>
+        <dl><dt class="top">Show it as</dt>
+          <div><dt>An underline</dt><dd class="marked" style="font-family: Trojan">chmod 777</dd></div>
+          <div><dt>A label</dt><dd class="marked" style="font-family: Contract">non-refundable</dd></div>
+          <div><dt>A solid block</dt><dd class="marked" style="font-family: Codenames">Nightjar</dd></div>
+          <div><dt>A colour</dt><dd class="marked" style="font-family: Logs">200 OK</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="chapter" id="presets">
+      <h2>Five example presets</h2>
+      <p class="lead">They show what a font can do, and none of them is complete. <code>secrets</code>, for one, knows the keys of five providers and no others. Take them as a start, and add what you need.</p>
+      <ul class="fonts">
+        <li><div><h3><a href="playground.html#secrets">secrets</a></h3><p>Covers API keys while you share your screen</p></div><p class="line marked" id="line-secrets" style="font-family: Secrets"></p></li>
+        <li><div><h3><a href="playground.html#logs">logs</a></h3><p>Colours errors, warnings and successes</p></div><p class="line marked" style="font-family: Logs">ERROR POST /v1/orders 500, WARN retry</p></li>
+        <li><div><h3><a href="playground.html#trojan">trojan</a></h3><p>Shows characters that hide in a pull request</p></div><p class="line marked" style="font-family: Trojan">if (role === "&#x430;dmin") eval(input&#x200b;)</p></li>
+        <li><div><h3><a href="playground.html#slop">slop</a></h3><p>Labels the phrases chatbots lean on</p></div><p class="line marked" style="font-family: Slop">A seamless, cutting-edge platform</p></li>
+        <li><div><h3><a href="#voice">author</a></h3><p>Learns one writer’s phrases from their texts</p></div><p class="line marked" style="font-family: Twain">I reckon it’s a testament to him</p></li>
+      </ul>
+    </section>
+
+    <section class="chapter" id="yours">
+      <h2>The next one is&nbsp;yours</h2>
+      <p class="lead">Put your words in a text file, one on each line, and choose a font. Each of these four was made with the command below it.</p>
+      <ul class="lists">
+        <li><div><h3>Contracts</h3><p>Terms to read twice before you sign</p></div><p class="line marked" style="font-family: Contract">The plan will auto-renew</p><pre data-lang="sh">./bloodtype patch HankenGrotesk.ttf \
+  --preset custom --name Contract \
+  --words examples/contract.txt \
+  --style label --label LAW</pre></li>
+        <li><div><h3>Codenames</h3><p>Projects that nobody may see on your screen</p></div><p class="line marked" style="font-family: Codenames">Nightjar ships in May</p><pre data-lang="sh">./bloodtype patch Onest.ttf \
+  --preset custom --name Codenames \
+  --words examples/codenames.txt \
+  --style block</pre></li>
+        <li><div><h3>Old calls</h3><p>What your team has agreed to replace</p></div><p class="line marked" style="font-family: Deprecated">id = new Buffer(8)</p><pre data-lang="sh">./bloodtype patch GeistMono.ttf \
+  --preset custom --name Deprecated \
+  --words examples/deprecated.txt \
+  --style underline</pre></li>
+        <li><div><h3>Ingredients</h3><p>What to look for on a menu</p></div><p class="line marked" style="font-family: Nuts">Pad thai with peanuts</p><pre data-lang="sh">./bloodtype patch Gabarito.ttf \
+  --preset custom --name Nuts \
+  --words examples/nuts.txt \
+  --style label --label NUTS</pre></li>
+      </ul>
+      <p class="more">For patterns, single characters or other colours, <a href="guide.html#own-preset">write a preset of your own</a>. It is a few lines of Python.</p>
+    </section>
+  </div>
+
+  <section class="voice" id="voice"><div class="wrap">
+    <h2>A preset can even learn your&nbsp;voice</h2>
+    <p class="say">The author preset is the example that goes furthest. It is also where the name comes from: give it 30,000 words you wrote, and it <a href="how-it-works.html#name">finds your type</a>. It also teaches your habits to your AI agent. Here is one chatbot message, rewritten with the skills of five authors. The facts stay, and the chatbot goes.</p>
+    <div id="names" role="group" aria-label="Author"></div>
+    <div class="pair" id="compare"></div>
+    <div class="facts"><h3 id="facts-title"></h3><ul id="facts"></ul></div>
+    <p class="baseline">The draft was written for this page to sound like a chatbot. Claude rewrote it with each skill until the skill’s own check passed. This is no humanizer: a match means that a text uses an author’s phrases, and Pangram or other AI detectors can still call it AI-generated. <a href="playground.html#voice" id="edit">Edit both in the playground</a></p>
+    <div class="gets">
+      <div><h3>A font</h3><p>It labels AI phrases in red and tints the ones that are typically yours, while you write.</p></div>
+      <div><h3>A score</h3><p>It compares a draft with how you really write: too generic, in the pocket, or overdoing it.</p></div>
+      <div><h3>A skill</h3><p>It tells an agent how you write, and makes it check its own draft before you see it.</p></div>
+    </div>
+  </div></section>
+
+  <div class="wrap">
+    <section class="chapter thanks" id="slop-sans">
+      <h2>Thank you, Slop&nbsp;Sans</h2>
+      <div>
+        <p>Bloodtype started with <a href="https://slopsans.context.dev/">Slop Sans</a> by Context.dev, a font that underlines overused AI phrases as you type. It is a wonderful idea, and seeing it work made us ask what else a font could do.</p>
+        <p>Our slop preset is a nod to it, and the author preset takes the idea on to what sounds like you. If you only want to catch AI phrases, start with theirs.</p>
+        <p class="small">Bloodtype is a separate project, and not affiliated with Context.dev.</p>
+      </div>
+    </section>
+
+    <section class="chapter get" id="get">
+      <div class="side">
+        <h2>Get Bloodtype</h2>
+        <p>It writes a patched copy and leaves the original as it is. Install the copy, restart your editor and choose it by its new name. The <a href="guide.html">guide</a> goes through each step.</p>
+        <p>Patched fonts work in the VS Code editor with default settings, and in Chrome and Edge. Most terminals and websites do not show the marks. See <a href="guide.html#apps">other apps</a> and <a href="guide.html#limits">what they cannot do</a>.</p>
+        <p><strong>Only patch fonts whose licence allows changes.</strong> Open fonts do. Many commercial ones do not, even if you paid for them. Bloodtype is only a tool, and you are responsible for the fonts you patch. <a href="guide.html#licences">How to check yours</a></p>
+      </div>
+      <div class="panel"><div class="cap"><span>terminal</span></div>
+        <pre data-lang="sh">git clone https://github.com/codeatspeed/bloodtype
+cd bloodtype
+./bloodtype setup    # also fetches two open fonts
+
+# A preset
+./bloodtype patch fonts/JetBrainsMono-Regular.ttf \
+    --preset secrets
+
+# Your own list
+./bloodtype patch fonts/Inter-Regular.ttf \
+    --preset custom --words words.txt</pre></div>
+    </section>
+    <footer>
+      <div class="ends">
+        <a href="./"><img src="brand/logo.svg" alt="Bloodtype"></a>
+        <p><a href="playground.html">Playground</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a><a href="llms.txt">llms.txt</a><a href="https://github.com/codeatspeed/bloodtype">Source</a><a href="https://github.com/codeatspeed/bloodtype/issues">Report a bug</a></p>
+      </div>
+      <div class="notes">
+        <p>Marks show how a text sounds, and not who or what wrote it. All keys and project names on this site are invented. What you type stays in the page.</p>
+        <p>The five voices come from 12 public-domain books on Project Gutenberg: <a href="https://github.com/codeatspeed/bloodtype/blob/main/PROVENANCE.md">the list, and what we checked</a>. The rewrites are by Claude, and not by the authors.</p>
+        <p>The fonts shown are modified versions of <a href="fonts/OFL-JetBrainsMono.txt">JetBrains Mono</a>, <a href="fonts/OFL-Inter.txt">Inter</a>, <a href="fonts/OFL-HankenGrotesk.txt">Hanken Grotesk</a>, <a href="fonts/OFL-Onest.txt">Onest</a>, <a href="fonts/OFL-GeistMono.txt">Geist Mono</a> and <a href="fonts/OFL-Gabarito.txt">Gabarito</a>. The site is set in <a href="brand/OFL-BricolageGrotesque.txt">Bricolage Grotesque</a>. All are under the SIL Open Font License. JetBrains Mono and Inter are trademarks of their owners. Neither they nor the other makers have a part in Bloodtype. Code: MIT.</p>
+        <p>The author preset is built in pre-alpha <a href="https://blood-lang.org">Blood</a>, so expect rough edges. The other presets do not need it.</p>
+      </div>
+    </footer>
+  </div>
+</main>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+// Put together here, so that no scanner takes this file for a leak.
+$('line-secrets').textContent = `API_KEY=${'sk-' + 'ant-'}api03-Mw6Xk1_zQp8Rv3Ty`
+$('facts').append(...DATA.facts.map(fact => Object.assign(document.createElement('li'), {textContent: fact})))
+voices({message: 'compare', skilled: 'compare'}, ({slug, name}) => {
+  $('facts-title').textContent = `What the draft and the ${name} version both say`
+  $('edit').href = 'playground.html#' + slug
+})
+for (const editor of document.querySelectorAll('textarea')) editor.readOnly = true
+
+// The first line types itself once.
+async function type() {
+  const line = $('live'), text = line.textContent
+  await document.fonts.load('100px Slop')
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let n = 0; n <= text.length; n++) {
+      line.textContent = text.slice(0, n)
+      await new Promise(r => setTimeout(r, n ? 85 : 400))
+    }
+  }
+  line.dataset.typed = true
+}
+type()
+</script>
+<script src="highlight.js"></script>
+</body>
+</html>

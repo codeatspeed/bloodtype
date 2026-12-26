@@ -1,0 +1,90 @@
+{
+  "font": "InterShakespeare.ttf",
+  "rules": 728,
+  "dropped_rules": 0,
+  "match_rate": 1.0,
+  "cases": 13096,
+  "passed": true,
+  "checks": {
+    "every phrase alone": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    },
+    "Capitalised": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    },
+    "UPPER CASE": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    },
+    "in quotes": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    },
+    "in curly quotes": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    },
+    "in single quotes": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    },
+    "before a period": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    },
+    "before a comma": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    },
+    "in brackets": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    },
+    "between words": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    },
+    "between double spaces": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    },
+    "not inside a longer word": {
+      "cases": 1456,
+      "passed": 1456,
+      "failed": []
+    },
+    "not beside an apostrophe or hyphen": {
+      "cases": 2184,
+      "passed": 2184,
+      "failed": []
+    },
+    "not across a comma": {
+      "cases": 360,
+      "passed": 360,
+      "failed": []
+    },
+    "not across a double space": {
+      "cases": 360,
+      "passed": 360,
+      "failed": []
+    },
+    "control: no marks with the features off": {
+      "cases": 728,
+      "passed": 728,
+      "failed": []
+    }
+  }
+}

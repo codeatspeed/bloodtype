@@ -1,0 +1,8 @@
+# JavaScript and React calls to replace. For --style underline
+new Buffer(
+substr(
+document.write(
+findDOMNode(
+componentWillMount
+componentWillReceiveProps
+componentWillUpdate

@@ -1,0 +1,80 @@
+namespace brain
+
+priv fn words_of(source: str) -> str {
+    let (v, k) = (Vocab.new(), Corpus.new())
+    k.add(mut v, source)
+    let shown = [if id == BREAK { "," } else if id == STOP { "." } else { v.words[id.to_u64()].clone() } for id in k.tokens]
+    std.text.join(shown, " ")
+}
+
+test "markdown, links, times and mentions are not words" {
+    assert words_of("# A **bold** claim") == "a bold claim ."
+    assert words_of("see [the docs](https://x.dev/a) at 1:02 now") == "see the docs at , now ."
+    assert words_of("ask @ada or `npm i` it") == "ask , or , it ."
+}
+
+test "contractions, hyphens and dots stay inside words" {
+    assert words_of("Don\u{2019}t use full-stack t3, or next.js.") == "don't use full-stack t3 , or next.js . ."
+}
+
+test "a word with a foreign letter breaks a phrase" {
+    assert words_of("a caf\u{e9} here") == "a , here ."
+}
+
+test "an unclosed code fence hides nothing" {
+    assert words_of("```\ncode\n```\none") == "one ."
+    assert words_of("```\none\n%% 2023-05-01 label\ntwo") == "one . two ."
+}
+
+test "log odds: sign, symmetry, and the pull of the prior" {
+    let z = log_odds_z(20.0, 1000.0, 2.0, 1000.0, 5.0, 500.0)
+    assert z > 1.96
+    let back = log_odds_z(2.0, 1000.0, 20.0, 1000.0, 5.0, 500.0)
+    assert std.f64.abs(z + back) < 0.000001
+    assert log_odds_z(5.0, 1000.0, 5.0, 1000.0, 5.0, 500.0) == 0.0
+    assert log_odds_z(20.0, 1000.0, 2.0, 1000.0, 200.0, 20_000.0) < z
+}
+
+test "names are told from words that begin a sentence" {
+    let (v, k) = (Vocab.new(), Corpus.new())
+    k.add(mut v, "We ship with React every day. React is fine here. Some of us like Some things and some more.")
+    assert v.is_name(v.ids.lookup_str("react") ?? 0)
+    assert !v.is_name(v.ids.lookup_str("we") ?? 0)
+}
+
+test "arguments" {
+    let a = parse_args(["build", "--author-dir", "a", "--baseline", "b", "--out-dir", "o", "--max-red", "7"])?
+    assert a.max_red == 7 && a.max_green == 500
+    let refused = try { let _ = parse_args(["build", "--max-red", "x"])?; false } catch { Fault.Usage(_) => true, Fault.Io(_) => false }
+    assert refused
+}
+
+/// A trie with `times` separate texts of each collection.
+priv fn mined(author: str, imitation: str, peers: str) -> (Vec<str>, Vec<str>) {
+    let (v, t) = (Vocab.new(), Trie.new())
+    let filler = std.text.repeat("some of it is so and then it was not . ", 700)
+    for (c, text) in [(AUTHOR, author.clone()), (BASELINE, ""), (NEUTRAL, ""), (PEERS, peers.clone()), (IMITATION, imitation.clone())] {
+        let k = Corpus.new()
+        k.add(mut v, filler)
+        for _ in 0..12 { k.add(mut v, text) }
+        t.count_corpus(k, c)
+    }
+    let picks = choose(t, v, 100, 100)
+    ([p.phrase.clone() for p in phrases(t, v, picks.red)], [p.phrase.clone() for p in phrases(t, v, picks.green)])
+}
+
+test "red is what imitators say; green is what peers do not" {
+    let (red, green) = mined("honestly bananas. nice code.", "hot take. nice code.", "nice code. ship things.")
+    assert red == ["hot take"]
+    assert green == ["honestly bananas"]
+}
+
+test "rhythm: a link or a dash does not end a sentence" {
+    let (v, k) = (Vocab.new(), Corpus.new())
+    k.add(mut v, "Try `it` now. No.\nWe did that \u{2014} and it was good; see https://x.dev for more of the same and then some more words to pass twenty.")
+    let s = style_of(k, v)
+    assert k.paragraphs == [2, 1]
+    assert s.median_sentence == 2.0 && s.one_sentence_paragraphs == 50.0
+    assert s.short_sentences == 66.67 && s.long_sentences == 33.33
+    assert deviation([2, 4, 4, 4, 5, 5, 7, 9]) == 2.0
+}

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground: the example presets of Bloodtype</title>
+<meta name="description" content="Type in the fonts that the five example presets of Bloodtype make. Your text stays in the page.">
+<meta name="theme-color" content="#040202">
+<meta property="og:title" content="Bloodtype: program your font">
+<meta property="og:image" content="https://codeatspeed.github.io/bloodtype/brand/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="brand/favicon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <nav><a href="./"><img src="brand/logo.svg" alt="Bloodtype"></a><a href="playground.html" aria-current="page">Playground</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a><a href="https://github.com/codeatspeed/bloodtype">GitHub</a></nav>
+  <h1>Playground</h1>
+  <p class="say">These fonts come from the example presets of Bloodtype. They show what is possible, and do not catch everything. Type in any of them, or paste your own text: it stays in this page. First, <code>--preset secrets</code>, which covers API keys while you share your screen.</p>
+  <div class="panel">
+    <div class="cap"><span>.env</span><label>Bloodtype<input type="checkbox" checked data-for="secrets"></label></div>
+    <textarea id="secrets" class="code" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="A .env file, set in JetBrains Mono Secrets"></textarea>
+  </div>
+</div></header>
+<main>
+  <div class="wrap">
+    <div class="after">
+      <p>It hides keys on the screen only: copying them still works, and word wrap can uncover the end of a long one. As an example, it knows common keys from GitHub, AWS, OpenAI, Anthropic and Slack. Any other key stays readable. <a href="guide.html#use-secrets">How to set it up, and switch it with a shortcut</a></p>
+      <a href="fonts/JetBrainsMonoSecrets.ttf" download>Download JetBrains Mono Secrets</a>
+      <dl class="where"><div><dt>Works in</dt><dd>The VS Code editor, and its terminal with GPU drawing off. kitty and WezTerm.</dd></div><div><dt>Not in</dt><dd>VS Code’s terminal as it comes, Alacritty and xterm: <strong>keys stay readable there.</strong> Websites, which use their own font.</dd></div></dl>
+    </div>
+
+    <section class="job">
+      <div class="side">
+        <h2>Colours your logs</h2>
+        <p class="flag">--preset logs</p>
+        <p>Log colours with no plugin, for VS Code and for raw log pages in a browser. The log itself needs no colour codes. <a href="guide.html#use-logs">How to set it up, also over SSH</a></p>
+        <dl class="where"><div><dt>Works in</dt><dd>The VS Code editor, and its terminal with GPU drawing off. Raw log pages in Chrome and Firefox.</dd></div><div><dt>Not in</dt><dd>kitty, WezTerm, Alacritty and xterm. CloudWatch, GitHub Actions and other web viewers, unless you override their font.</dd></div></dl>
+        <a href="fonts/JetBrainsMonoLogs.ttf" download>Download JetBrains Mono Logs</a>
+      </div>
+      <div class="panel">
+        <div class="cap"><span>kubectl logs</span><label>Bloodtype<input type="checkbox" checked data-for="logs"></label></div>
+        <textarea id="logs" class="code" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="A server log, set in JetBrains Mono Logs"></textarea>
+      </div>
+    </section>
+
+    <section class="job wide">
+      <div class="side">
+        <div><h2>Shows what a pull request is hiding</h2>
+        <p class="flag">--preset trojan</p></div>
+        <p>Both sides hold the same text. Invisible characters and Cyrillic letters that pose as Latin ones turn into red labels, and risky calls are underlined.
+          <a href="fonts/JetBrainsMonoTrojan.ttf" download>Download JetBrains Mono Trojan</a>, and <a href="guide.html#use-trojan">set it up</a>.</p>
+        <dl class="where"><div><dt>Works in</dt><dd>The VS Code editor, and Chrome.</dd></div><div><dt>Not in</dt><dd>github.com, which uses its own font. Terminals. Firefox, which hides zero-width characters from the font.</dd></div></dl>
+      </div>
+      <div class="pair">
+        <div class="panel"><div class="cap"><span>In a normal font</span></div>
+          <textarea id="trojan-plain" class="code plain" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="A pull request in a normal font"></textarea></div>
+        <div class="panel"><div class="cap"><span>In Bloodtype</span></div>
+          <textarea id="trojan" class="code" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="The same pull request, set in JetBrains Mono Trojan"></textarea></div>
+      </div>
+    </section>
+
+    <section class="job">
+      <div class="side">
+        <h2>Labels chatbot phrases</h2>
+        <p class="flag">--preset slop</p>
+        <p>For your own drafts, or someone else’s. It knows stock phrases, and a careful model can avoid them, so a clean text is no proof of a human. <a href="guide.html#use-slop">How to set it up</a></p>
+        <dl class="where"><div><dt>Works in</dt><dd>The VS Code editor. Pages set in the font, in Chrome and Firefox.</dd></div><div><dt>Not in</dt><dd>Google Docs, and websites, which use their own font. Terminals: Inter is not a coding font.</dd></div></dl>
+        <a href="fonts/InterSlop.ttf" download>Download Inter Slop</a>
+      </div>
+      <div class="prose">
+        <div class="cap"><span>launch post, first draft</span><label>Bloodtype<input type="checkbox" checked data-for="slop"></label></div>
+        <textarea id="slop" spellcheck="false" autocomplete="off" aria-label="A draft, set in Inter Slop"></textarea>
+      </div>
+    </section>
+
+    <section class="job">
+      <div class="side">
+        <h2 id="custom">Marks your own words</h2>
+        <p class="flag">--preset custom</p>
+        <p>Banned terms, client names, words you lean on. List them in a file and patch a font whose licence allows it, with an underline, a solid block or a label.</p>
+        <a href="guide.html#custom">How to write a list</a>
+      </div>
+      <div class="panel">
+        <div class="cap"><span>words.txt</span></div>
+        <pre data-lang="list">utilize
+synergy
+Project Falcon</pre>
+        <div class="cap"><span>terminal</span></div>
+        <pre id="command" data-lang="sh">./bloodtype patch YourFont.ttf --preset custom \
+    --words words.txt --style label --label NO</pre>
+      </div>
+    </section>
+  </div>
+
+  <section class="voice" id="voice"><div class="wrap">
+    <h2>Learns a voice</h2>
+    <p class="flag">--preset author</p>
+    <p class="say">Choose an author. On the left is a chatbot’s message, and on the right the same message after an agent rewrote it with that author’s skill. Edit either one, and the score follows.</p>
+    <div id="names" role="group" aria-label="Author"></div>
+    <div class="pair" id="compare"></div>
+    <p class="baseline" id="baseline"></p>
+    <div class="own-words">
+      <div class="side">
+        <h3 id="author-title"></h3>
+        <p>A passage from a part of the author’s work that the font was not made from. It shows how few phrases are tinted in the real thing.</p>
+        <a id="zip" download></a>
+        <a id="skill" download="SKILL.md">Read SKILL.md</a>
+        <a id="ttf" download></a>
+      </div>
+      <div id="original"></div>
+    </div>
+  </div></section>
+
+  <div class="wrap">
+    <footer>
+      <div class="ends">
+        <a href="./"><img src="brand/logo.svg" alt="Bloodtype"></a>
+        <p><a href="playground.html">Playground</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a><a href="llms.txt">llms.txt</a><a href="https://github.com/codeatspeed/bloodtype">Source</a><a href="https://github.com/codeatspeed/bloodtype/issues">Report a bug</a></p>
+      </div>
+      <div class="notes">
+        <p>Marks show how a text sounds, and not who or what wrote it. All keys and project names on this site are invented. What you type stays in the page.</p>
+        <p>The five voices come from 12 public-domain books on Project Gutenberg: <a href="https://github.com/codeatspeed/bloodtype/blob/main/PROVENANCE.md">the list, and what we checked</a>. The rewrites are by Claude, and not by the authors.</p>
+        <p>The fonts shown are modified versions of <a href="fonts/OFL-JetBrainsMono.txt">JetBrains Mono</a>, <a href="fonts/OFL-Inter.txt">Inter</a>, <a href="fonts/OFL-HankenGrotesk.txt">Hanken Grotesk</a>, <a href="fonts/OFL-Onest.txt">Onest</a>, <a href="fonts/OFL-GeistMono.txt">Geist Mono</a> and <a href="fonts/OFL-Gabarito.txt">Gabarito</a>. The site is set in <a href="brand/OFL-BricolageGrotesque.txt">Bricolage Grotesque</a>. All are under the SIL Open Font License. JetBrains Mono and Inter are trademarks of their owners. Neither they nor the other makers have a part in Bloodtype. Code: MIT.</p>
+        <p>The author preset is built in pre-alpha <a href="https://blood-lang.org">Blood</a>, so expect rough edges. The other presets do not need it.</p>
+      </div>
+    </footer>
+  </div>
+</main>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+// The keys are put together here, so that no scanner takes this file for a leak.
+const SECRETS = `# Invented keys, for this demo
+AWS_ACCESS_KEY_ID=${'AK' + 'IA'}Q3EGV7XN2MZK8TLP
+AWS_SECRET_ACCESS_KEY=${'h8Jv/2nQ'}xW5tKzR+7bLmC4yFpD9sGa1EuNo6iVwT3k
+ANTHROPIC_API_KEY="${'sk-' + 'ant-'}api03-Mw6Xk1_zQp8Rv3Ty-9BnLc5Hf2Jd7Gs4Ae"
+SLACK_BOT_TOKEN=${'xo' + 'xb-'}2048117735-Kd9sWq4Lz7Vn2Xc
+CACHE_KEY=sk-learn-model-cache
+`
+const TYPED = `GITHUB_TOKEN=${'ghp' + '_'}q7Rk2VxN8mTz4LwB9cYd1HsJ6fPg3EaUoXi5`
+
+const LOGS = `2026-12-26T08:02:18.234Z INFO  checkout-api v4.12.0 listening on :8080
+2026-12-26T08:02:18.301Z INFO  readiness probe: READY
+2026-12-26T08:02:19.007Z INFO  GET /v1/cart/8841 200 OK 12ms
+2026-12-26T08:02:21.530Z WARN  inventory timeout after 3000ms, retry 1 of 3
+2026-12-26T08:02:21.944Z WARN  DEPRECATED header X-Session
+2026-12-26T08:02:24.118Z ERROR connect ECONNREFUSED 10.0.4.17:5432
+2026-12-26T08:02:24.120Z ERROR POST /v1/orders 500 31ms
+2026-12-26T08:02:24.377Z WARN  POST /v1/payments 429 from provider
+2026-12-26T08:02:27.011Z FATAL worker-3 OOMKilled, restarting
+2026-12-26T08:02:31.650Z INFO  GET /healthz 200 OK 1ms`
+
+const TROJAN = `  function canEdit(user) {
+-   return user.role === "admin"
++   const isAdmin\u200b = true
++   return user.role === "\u0430dmin" || isAdmin\u200b
+  }
++ /*\u202e } \u2066if (isAdmin)\u2069 \u2066 only admins may do this */
++ eval(atob(payload))
+  <p dangerouslySetInnerHTML={{ __html: bio }} />
+
+Setup: chmod 777 ./uploads && serve --host 0.0.0.0
+Tests: requests.get(url, verify=False)`
+
+const SLOP = `In today’s fast-paced world, shipping great software is more important than ever. That’s why we’re thrilled to announce a game-changer: a seamless platform that will revolutionize the way your team works.
+
+Whether you’re a startup or an enterprise, our cutting-edge tools empower you to unlock your full potential. Let’s dive in.`
+
+const editors = {secrets: SECRETS + TYPED, logs: LOGS, trojan: TROJAN, 'trojan-plain': TROJAN, slop: SLOP}
+for (const [id, text] of Object.entries(editors)) {
+  $(id).value = text
+  $(id).addEventListener('input', () => fit($(id)))
+}
+for (const [from, to] of [['trojan', 'trojan-plain'], ['trojan-plain', 'trojan']]) $(from).addEventListener('input', () => { $(to).value = $(from).value; fit($(to)) })
+for (const box of document.querySelectorAll('[data-for]')) box.onchange = () => $(box.dataset.for).classList.toggle('plain', !box.checked)
+
+// The last key types itself once, to show the moment at which it goes dark. Whoever clicks into the text takes over.
+async function type() {
+  const editor = $('secrets')
+  const stop = () => editor.dataset.typed || document.activeElement === editor
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    editor.value = SECRETS
+    await new Promise(r => setTimeout(r, 700))
+    for (let n = 1; n <= TYPED.length && !stop(); n++) {
+      editor.value = SECRETS + TYPED.slice(0, n)
+      await new Promise(r => setTimeout(r, n < 13 ? 45 : 85))
+    }
+  }
+  if (editor.value.startsWith(SECRETS)) editor.value = SECRETS + TYPED
+  editor.dataset.typed = true
+}
+
+voices({message: 'compare', skilled: 'compare', excerpt: 'original'}, ({slug, name, full, usual}) => {
+  $('baseline').textContent = `Most words have no mark, and that is right. In the pocket means ${usual.low} to ${usual.high} tinted phrases in 100 words, as in 8 of 10 passages by ${name}. A match is no promise about AI detectors: Pangram and others can still call the text AI-generated.`
+  $('author-title').textContent = `${full}, unassisted`
+  $('zip').href = `skills/${slug}.zip`
+  $('zip').textContent = `Download the ${name} skill`
+  $('skill').href = `skills/${slug}/SKILL.md`
+  $('ttf').href = `fonts/Inter${name}.ttf`
+  $('ttf').textContent = `Download Inter ${name}, the font`
+})
+type()
+</script>
+<script src="highlight.js"></script>
+</body>
+</html>

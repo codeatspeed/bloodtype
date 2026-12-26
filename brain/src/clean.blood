@@ -1,0 +1,127 @@
+/// Reduces Markdown and captions to plain ASCII text. What is taken out leaves a `,` behind, so
+/// the words on either side of it are never read as one phrase, and the sentence goes on.
+namespace brain
+
+/// Stands for a letter outside ASCII. A word that holds one is not a word this font can match.
+pub const FOREIGN: u8 = 1
+
+pub fn is_word_byte(c: u8) -> bool {
+    (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+}
+
+priv fn is_digit(c: u8) -> bool { c >= '0' && c <= '9' }
+
+/// Maps typographic punctuation to ASCII and everything else outside ASCII to `FOREIGN` or `;`.
+priv fn to_ascii(s: str) -> std.bytes.Bytes {
+    let out = std.bytes.Bytes.with_capacity(s.len())
+    for c in s.chars() {
+        if c < 128 { if c == 9 || c == 10 || c >= 32 { out.push_byte(if c == ';' { ',' } else { c.to_u8() }) }; continue }
+        match c {
+            0x2018 | 0x2019 | 0x02BC => out.push_byte('\'')
+            0x201C | 0x201D => out.push_byte('"')
+            0x2010 | 0x2011 => out.push_byte('-')
+            0x2012 | 0x2013 | 0x2014 | 0x2015 => out.push_byte(',')
+            0x2026 => out.push_byte('.')
+            0x00A0 | 0x202F => out.push_byte(' ')
+            0x200B | 0x200C | 0x200D | 0xFEFF | 0x00AD => ()
+            _ => out.push_byte(if c >= 0xC0 && c <= 0x24F && c != 0xD7 && c != 0xF7 { FOREIGN } else { ';' })
+        }
+    }
+    out
+}
+
+priv fn starts(b: [u8], at: u64, word: str) -> bool {
+    if at + word.len() > b.len() { return false }
+    for i in 0..word.len() {
+        let c = b[at + i]
+        let lower = if c >= 'A' && c <= 'Z' { c + 32 } else { c }
+        if lower != word.byte(i) { return false }
+    }
+    true
+}
+
+priv fn skip_to(b: [u8], from: u64, stop: u8) -> u64 {
+    let i = from
+    while i < b.len() && b[i] != stop && b[i] != '\n' { i += 1 }
+    i
+}
+
+/// The end of a clock time such as `1:02` or `00:01:02.345` at `at`, or `at` itself.
+priv fn time_end(b: [u8], at: u64) -> u64 {
+    let i = at
+    let colons: u64 = 0
+    while i < b.len() && (is_digit(b[i]) || ((b[i] == ':' || b[i] == '.') && i + 1 < b.len() && is_digit(b[i + 1]))) {
+        if b[i] == ':' { colons += 1 }
+        i += 1
+    }
+    if colons > 0 { i } else { at }
+}
+
+/// One line without its Markdown, links and times, appended to `out`.
+priv fn clean_line(b: [u8], mut out: std.bytes.Bytes) {
+    let i: u64 = 0
+    while i < b.len() && (b[i] == ' ' || b[i] == '\t' || b[i] == '#' || b[i] == '>' || b[i] == '|' || (b[i] == '-' && (i + 1 == b.len() || b[i + 1] == ' ' || b[i + 1] == '-'))) { i += 1 }
+    while i < b.len() {
+        let c = b[i]
+        let fresh = i == 0 || !is_word_byte(b[i - 1])
+        if fresh && (starts(b, i, "http://") || starts(b, i, "https://") || starts(b, i, "www.")) {
+            while i < b.len() && b[i] != ' ' && b[i] != ')' && b[i] != '>' { i += 1 }
+            out.push_byte(',')
+            continue
+        }
+        if fresh && is_digit(c) {
+            let end = time_end(b, i)
+            if end > i { out.push_byte(','); i = end; continue }
+        }
+        if fresh && c == '@' && i + 1 < b.len() && is_word_byte(b[i + 1]) {
+            i += 1
+            while i < b.len() && (is_word_byte(b[i]) || b[i] == '_' || b[i] == '-') { i += 1 }
+            out.push_byte(',')
+            continue
+        }
+        match c {
+            // Inline code. A lone backtick is dropped.
+            '`' => { let end = skip_to(b, i + 1, '`'); if end < b.len() { out.push_byte(','); i = end } }
+            '<' => { let end = skip_to(b, i + 1, '>'); out.push_byte(','); if end < b.len() { i = end } }
+            '*' | '~' | '\\' => ()
+            // The address of `[text](address)`; the text itself stays.
+            ']' => if i + 1 < b.len() && b[i + 1] == '(' { i = skip_to(b, i + 1, ')') }
+            '[' => ()
+            '_' => if i > 0 && i + 1 < b.len() && is_word_byte(b[i - 1]) && is_word_byte(b[i + 1]) { out.push_byte(c) }
+            '\t' => out.push_byte(' ')
+            _ => out.push_byte(c)
+        }
+        i += 1
+    }
+    out.push_byte('\n')
+}
+
+/// The offset just past the fenced code block whose opening line ends at `at`, or `at` when it is not
+/// closed in this document. An unclosed fence hides nothing, or one stray mark would cost all the
+/// text after it.
+priv fn fence_end(b: [u8], at: u64) -> u64 {
+    let i = at
+    while i < b.len() {
+        let end = skip_to(b, i, '\n')
+        let line = b[i..end]
+        if starts(line, 0, "%%") { return at }
+        if starts(line, 0, "```") { return end + 1 }
+        i = end + 1
+    }
+    at
+}
+
+/// Plain text of `source`: no fenced code, and one line for each line that had words.
+pub fn clean(source: str) -> std.bytes.Bytes {
+    let ascii = to_ascii(source)
+    let b = ascii.view_of()
+    let out = std.bytes.Bytes.with_capacity(b.len())
+    let at: u64 = 0
+    while at < b.len() {
+        let end = skip_to(b, at, '\n')
+        let line = b[at..end]
+        at = end + 1
+        if starts(line, 0, "```") { at = fence_end(b, std.num.min(at, b.len())) } else { clean_line(line, mut out) }
+    }
+    out
+}
