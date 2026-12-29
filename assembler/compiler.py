@@ -15,6 +15,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.tables import otTables
 from fontTools.varLib import instancer
 
+import keys
 from shapes import WORD
 
 ALNUM = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
@@ -553,6 +554,9 @@ class Compiler:
         leave, more = ([r for r in own if isinstance(r, Match) and r.style.leave == when] for when in (True, False))
         if leave:
             self.matches(leave, "L")
+        for rule in rules:
+            if isinstance(rule, keys.Keys):
+                keys.compile(self, rule)
         if patterns:
             self.patterns(patterns)
         templates = [r for r in rules if isinstance(r, Match)]

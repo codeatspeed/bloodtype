@@ -11,11 +11,11 @@ from dataclasses import dataclass, field, replace
 from typing import Callable
 
 from compiler import ALNUM, DIGITS, INKS, Pattern, Match, Style, Symbol, Word, literal
+from keys import Keys
 from shapes import Shape
 
 HERE = pathlib.Path(__file__).resolve().parent
 STANDALONE, VOICE = "standalone", "voice-system"
-UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 AI = Style("ai", wave="red", tag="AI")
 ANCHOR = Style("anchor", ink="teal")
@@ -38,28 +38,10 @@ class Preset:
 # -- secrets
 
 BLOCK = Style("block", block=True)
-TOKEN = ALNUM + "_-"
-
-
-def secret(prefix, least, chars=TOKEN, exact=None):
-    """The characters after `prefix`, once there are `least` of them. The prefix stays, to say what is hidden."""
-    if exact:
-        return Pattern((chars,) * exact, BLOCK, lead=tuple(prefix), not_before=ALNUM, not_after=ALNUM)
-    return Pattern((chars,), BLOCK, lead=tuple(prefix), ahead=(chars,) * (least - 1), then=TOKEN, not_before=TOKEN)
 
 
 def secrets(_):
-    rules = [secret(p, 12) for p in ("ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_")]
-    rules += [secret(p, 8) for p in ("sk-ant-", "sk-proj-", "sk-svcacct-", "sk-admin-", "xoxb-", "xoxp-")]
-    # A bare `sk-` begins ordinary names too. Keys have no hyphen for at least 20 characters.
-    rules.append(secret("sk-", 20, ALNUM))
-    rules += [secret(p, 0, UPPER + DIGITS, exact=16) for p in ("AKIA", "ASIA")]
-    # The secret half of an AWS key has no prefix. The name it is usually given stands in for one.
-    chars = ALNUM + "/+="
-    for name in ("secret_access_key", "SECRET_ACCESS_KEY"):
-        for between in ("=", '="', "='", " = ", ' = "', " = '", ": ", ': "', '": "'):
-            rules.append(Pattern((chars,), BLOCK, lead=tuple(name + between), ahead=(chars,) * 19, then=chars))
-    return rules
+    return [Keys(BLOCK)]
 
 
 # -- logs
@@ -209,11 +191,17 @@ def author(options):
 
 KEY = "a1B2c3D4e5F6g7H8i9J0k1L2"  # invented
 PRESETS = {p.name: p for p in (
-    Preset("secrets", STANDALONE, "Secrets", "Blocks out API keys on screen, for screen sharing and recordings.", secrets, options=OWN, examples=(
+    Preset("secrets", STANDALONE, "Secrets", "Blocks out keys and passwords on screen, for screen sharing and recordings.", secrets, options=OWN, examples=(
         *((f"{p}{KEY}", [("block", KEY)]) for p in ("ghp_", "gho_", "github_pat_", "sk-ant-", "sk-proj-", "sk-", "xoxb-")),
         (f'KEY="ghp_{KEY}"', [("block", KEY)]), (f"sk-ant-api03-{KEY}-{KEY}_x", [("block", f"api03-{KEY}-{KEY}_x")]), ("github_pat_" + KEY * 4, [("block", KEY * 4)]),
         ("AKIAABCDEFGHIJKLMNOP", [("block", "ABCDEFGHIJKLMNOP")]), ("AKIAABCDEFGHIJKLMNOPQ", []), ("AKIAABCDEFGHIJKLMNO", []),
         ("AWS_SECRET_ACCESS_KEY=wJalr/K7MDENG+bPxRfiCYEXAMPLEKEY=", [("block", "wJalr/K7MDENG+bPxRfiCYEXAMPLEKEY=")]),
+        # By the name, and with no known beginning.
+        ('db_password: "correct horse"', [("block", "correct horse")]), ("DATADOG_KEY=9f8e7d6c5b4a39281706f5e4d3c2b1a0", [("block", "9f8e7d6c5b4a39281706f5e4d3c2b1a0")]),
+        (f'"client_secret": "{KEY}",', [("block", KEY)]), (f"deploy --token {KEY} now", [("block", KEY)]),
+        ("postgres://ada:hunter22@db:5432/x", [("block", "hunter22")]), ("curl -u ada:hunter22 https://x.dev", [("block", "hunter22")]),
+        ("password = get_password()", []), ('api_key = os.environ["API_KEY"]', []), ("TOKEN=${GITHUB_TOKEN}", []), ("max_tokens = 4096", []), ("the token expired, so the key was changed", []),
+        ("https://example.com:8080/a/b", []), ("commit 9f8e7d6c5b4a39281706f5e4d3c2b1a098765432", []), ("id = 123e4567-e89b-12d3-a456-426614174000", []),
         ("ghp_short", []), ("sk-learn", []), ("risk-assessment-for-the-whole-company", []), (f"task-{KEY}", []), ("sk-toggleable__content-arrow", []), ("not a secret", []))),
     Preset("logs", STANDALONE, "Logs", "Colours levels, status codes and timestamps in plain logs.", logs, options=OWN, examples=(
         ("2026-12-26T08:02:18.234Z ERROR x", [("dim", "2026-12-26T08:02:18.234Z"), ("error", "ERROR")]), ("I1226 08:02:18.234159 x", [("dim", "08:02:18.234159")]),

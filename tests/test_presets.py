@@ -111,6 +111,33 @@ class Command(unittest.TestCase):
             found = hb_lint.matches(self.dir / "out/PlainMonoTickets.ttf", text)
             self.assertEqual([(m["style"], m["text"]) for m in found], expected)
 
+    def test_every_beginning_in_the_list_of_secrets(self):
+        """An invented key for each line of secrets.txt. Its own characters are covered up to the last, and the text after it is not."""
+        import random
+        import keys
+        dice, lines, cases = random.Random(7), (ROOT / "assembler/secrets.txt").read_text(encoding="utf-8").splitlines(), []
+        for line in lines:
+            if line[0] not in "#=":
+                prefix, least, kind, _, _ = line.split("\t")
+                most = 16 if prefix in ("AKIA", "ASIA", "ABIA", "ACCA") else max(int(least), keys.FAR)
+                signs = "0123456789abcdef" if kind == "hex" else keys.DIGITS + keys.string.ascii_uppercase
+                cases.append(prefix + "7" + "".join(dice.choice(signs) for _ in range(most - 1)))
+        self.assertGreater(len(cases), 300)
+        shaped = hb_lint.shape(FONTS / "JetBrainsMonoSecrets.ttf", [[(c, i) for i, c in enumerate(f"{case} and more")] for case in cases])
+        for case, glyphs in zip(cases, shaped):
+            blocks = [g == "bt.block" for g, _ in glyphs]
+            self.assertTrue(all(blocks[len(case) - 16:len(case)]), case[:12])
+            self.assertFalse(any(blocks[len(case):]), case[:12])
+
+    def test_the_lists_of_secrets_name_their_sources(self):
+        head = (ROOT / "assembler/secrets.txt").read_text(encoding="utf-8")[:900]
+        licences = (ROOT / "assembler/LICENSES-secrets.txt").read_text(encoding="utf-8")
+        for holder in ("Zachary Rice", "MongoDB"):
+            self.assertIn(holder, head)
+            self.assertIn(holder, licences)
+        self.assertIn("Permission is hereby granted, free of charge", licences)
+        self.assertIn("Apache License", licences)
+
     def test_own_rules_on_top_of_a_preset(self):
         """The preset marks first: a colour cannot uncover part of a key. Only `leave` goes before it."""
         key = "a1B2c3D4e5F6g7H8i9J0k1L2"

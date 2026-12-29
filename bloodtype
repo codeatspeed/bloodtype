@@ -13,7 +13,7 @@ bloodtype: compiles rules into a font you already use.
   bloodtype patch FONT.ttf --preset PRESET [...]  a copy of the font with rules in it
 
     Example presets, to show what is possible; none is complete
-      secrets   blocks out API keys on screen
+      secrets   blocks out keys and passwords on screen
       logs      colours levels, status codes and timestamps
       trojan    shows invisible characters, letters that pose as others, and risky calls
       slop      labels the phrases chatbots lean on

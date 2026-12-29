@@ -16,7 +16,7 @@
 <header class="hero"><div class="wrap">
   <nav><a href="./"><img src="brand/logo.svg" alt="Bloodtype"></a><a href="playground.html" aria-current="page">Playground</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a><a href="https://github.com/codeatspeed/bloodtype">GitHub</a></nav>
   <h1>Playground</h1>
-  <p class="say">These fonts come from the example presets of Bloodtype. They show what is possible, and do not catch everything. Type in any of them, or paste your own text: it stays in this page. First, <code>--preset secrets</code>, which covers API keys while you share your screen.</p>
+  <p class="say">These fonts come from the example presets of Bloodtype. They show what is possible, and do not catch everything. Type in any of them, or paste your own text: it stays in this page. First, <code>--preset secrets</code>, which covers keys and passwords while you share your screen.</p>
   <div class="panel">
     <div class="cap"><span>.env</span><label>Bloodtype<input type="checkbox" checked data-for="secrets"></label></div>
     <textarea id="secrets" class="code" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="A .env file, set in JetBrains Mono Secrets"></textarea>
@@ -25,7 +25,7 @@
 <main>
   <div class="wrap">
     <div class="after">
-      <p>It hides keys on the screen only: copying them still works, and word wrap can uncover the end of a long one. As an example, it knows common keys from GitHub, AWS, OpenAI, Anthropic and Slack. Any other key stays readable. <a href="guide.html#use-secrets">How to set it up, and switch it with a shortcut</a></p>
+      <p>It hides keys on the screen only: copying them still works, and word wrap can uncover the end of a long one. It knows how over 350 kinds of key begin, and names such as <code>api_key =</code>. A key with neither stays readable. <a href="guide.html#use-secrets">How to set it up, and switch it with a shortcut</a></p>
       <a href="fonts/JetBrainsMonoSecrets.ttf" download>Download JetBrains Mono Secrets</a>
       <dl class="where"><div><dt>Works in</dt><dd>The VS Code editor, and its terminal with GPU drawing off. kitty and WezTerm.</dd></div><div><dt>Not in</dt><dd>VS Code’s terminal as it comes, Alacritty and xterm: <strong>keys stay readable there.</strong> Websites, which use their own font.</dd></div></dl>
     </div>

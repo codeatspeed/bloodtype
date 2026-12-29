@@ -100,12 +100,12 @@ For patterns, single characters and other colours, [write a preset](https://code
 
 ## Example presets
 
-Five sets of rules come with Bloodtype to show what it can do. None is complete: `secrets` knows the keys of five providers and no others, and `trojan` is no scanner.
+Five sets of rules come with Bloodtype to show what it can do. None is complete: `secrets` misses some keys, and `trojan` is no scanner.
 Take them as a start, and add what you need in [`assembler/presets.py`](assembler/presets.py).
 
 | Preset | What it does |
 |---|---|
-| `secrets` | Turns common keys into solid blocks: GitHub, AWS, OpenAI, Anthropic, Slack. The prefix stays, to say what is hidden. |
+| `secrets` | Turns keys, tokens and passwords into solid blocks. It knows how over 350 kinds of key begin, such as `ghp_` or `AKIA`, and names such as `api_key =` or `DB_PASSWORD:`. It also covers passwords in addresses, and private keys. A known beginning stays, to say what is hidden. |
 | `logs` | Log colours with no plugin, for VS Code and raw log pages in a browser. Red for `ERROR`, `FATAL`, `OOMKilled`, `500` and their like, amber for `WARN`, `429`, `timeout`, green for `200 OK`, `READY`, `INFO`; timestamps are dimmed. |
 | `trojan` | Shows zero-width and direction-changing characters as red labels, and marks Cyrillic letters that pose as Latin ones. Underlines `eval(`, `chmod 777`, `dangerouslySetInnerHTML`, `verify=False` and `0.0.0.0`. |
 | `slop` | Underlines 434 phrases chatbots lean on, each with a small `AI` label. |
@@ -175,8 +175,8 @@ kitty keeps `COLR` colours for emoji. VS Code's GPU terminal also draws characte
 
 ## Limits
 
-- **`secrets` is for screens, not for security.** Copying, searching, another font and the file itself all show the key. It knows only common keys of the five providers above. A key
-  is readable until enough of it is typed. If word wrap splits a key, the end on the next line is readable: keep wrap off.
+- **`secrets` is for screens, not for security.** Copying, searching, another font and the file itself all show the key. It misses what has neither a known beginning
+  nor a telling name, and very short passwords. A key is readable until enough of it is typed. If word wrap splits a key, the end on the next line is readable: keep wrap off.
 - `trojan` finds what is on its list. It is no scanner, and it knows Cyrillic look-alikes only. A Russian word of one letter can get a label.
 - `slop` misses AI text that avoids clichés, and current models often do: 84% of passages by models of 2026 had no red in the Twain font, against 2% for
   Mixtral. No label does not mean that a person wrote it, and a label does not mean that a machine did.
@@ -188,6 +188,10 @@ kitty keeps `COLR` colours for emoji. VS Code's GPU terminal also draws characte
 
 **Do the rules fire, and nothing else?** Yes. `eval/test_parity.py` reads the glyphs back from HarfBuzz for all six presets, in capitals, in quotes, next to
 punctuation and inside longer words. Every rule matches, and CI checks it on each push. Other tests type the text key by key in Chromium.
+
+**Does `secrets` cover keys?** Most of them. We took 1,080 sample keys from the tests of two scanners, Betterleaks and Kingfisher, and the font covers 96% up to the last character.
+We had seen most of the samples by then. The first time, it covered 87% of the Betterleaks samples that we had set aside, and 71% of Kingfisher's, whose rules it did not have yet:
+expect about that for kinds of key that are new to it. In 120,000 lines of ordinary code and text, it covered something by mistake in 3.
 
 **Does the `author` font know its author?** On the five public-domain voices, yes. Passages of 150 words that the fonts were not made from:
 
@@ -216,6 +220,7 @@ author's texts ──> brain (Blood) ──> voice_profile.json ──> SKILL.md
 - **[`assembler/presets.py`](assembler/presets.py)** is the registry. A preset is data: its category, its rules, and how a match is drawn.
 - **[`assembler/compiler.py`](assembler/compiler.py)** knows no preset. It draws the marks to fit your font, and puts its rules before the font's own, so ligatures still work.
   The rules run from `calt` and `ccmp`, since editors that turn ligatures off leave `ccmp` on.
+- **[`assembler/keys.py`](assembler/keys.py)** holds the rules of `secrets`: the beginnings of keys, their names, and where they stand.
 - **Whole words** without guards: the rules first swap the last letter of every word for an identical twin. `d e l v e.end` cannot match in "delved".
 - **Typing**: browsers reuse the glyphs of a line while one types at its end, and a half-typed key looks finished. A rule that changes nothing tells HarfBuzz
   that these places are not safe to reuse.
@@ -241,6 +246,9 @@ The author preset and the steps marked below need [Blood](https://blood-lang.org
 .venv/bin/python scripts/fetch_public_domain.py
 .venv/bin/python scripts/build_site.py            # needs Blood
 .venv/bin/python scripts/build_pictures.py        # and the pictures
+
+# the beginnings of keys, from checkouts of Betterleaks and Kingfisher
+.venv/bin/python scripts/secret_prefixes.py betterleaks/config/betterleaks.toml kingfisher/crates/kingfisher-rules/generated/rules/kingfisher.yml
 ```
 
 ## Legal & Scope
@@ -258,6 +266,7 @@ The code is under the [MIT License](LICENSE). These files in the repository keep
 | Files | Licence |
 |---|---|
 | Fonts in `docs/`, also inside the skill downloads | [SIL Open Font License 1.1](docs/fonts/OFL-Inter.txt), with the notice of each font beside it |
+| `assembler/secrets.txt`, from the rules of [Betterleaks](https://github.com/betterleaks/betterleaks) and [Kingfisher](https://github.com/mongodb/kingfisher) | [MIT and Apache 2.0](assembler/LICENSES-secrets.txt) |
 | `baseline/neutral.txt`, from Dolly 15k | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `baseline/ai_baseline.txt`, from Cosmopedia | [Apache 2.0](baseline/LICENSE-Apache-2.0.txt) |
 
