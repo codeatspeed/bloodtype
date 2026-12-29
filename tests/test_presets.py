@@ -111,6 +111,29 @@ class Command(unittest.TestCase):
             found = hb_lint.matches(self.dir / "out/PlainMonoTickets.ttf", text)
             self.assertEqual([(m["style"], m["text"]) for m in found], expected)
 
+    def test_own_rules_on_top_of_a_preset(self):
+        """The preset marks first: a colour cannot uncover part of a key. Only `leave` goes before it."""
+        key = "a1B2c3D4e5F6g7H8i9J0k1L2"
+        rules = self.dir / "mine.toml"
+        # `ai` and `block` are names the presets use as well.
+        rules.write_text("""look = {ai = {ink = "teal"}, block = {line = "under"}, ours = {leave = true}}
+rule = [{match = "{capitals 2-5}-<{digits}>", look = "ai"}, {match = "*{digits}*", look = "block"}, {words = ["Falcon"], look = "ai"}, {match = "ghp_{word}DEMO", look = "ours"}, {match = "delve into sand", look = "ours"}]""")
+
+        def marks(name, text):
+            glyphs = [g for g, _ in hb_lint.shape(self.dir / f"out/{name}.ttf", [list(zip(text, range(len(text))))])[0]]
+            return "".join("#" if g == "bt.block" else "" if g.startswith("bt.") else g.rsplit(".bt.", 1)[1][0] if ".bt." in g else "." for g in glyphs)
+        for preset in ("secrets", "slop", "logs", "trojan"):
+            status, out, err = self.run_patch("--preset", preset, "--rules", rules)
+            self.assertEqual(status, 0, err)
+            self.assertIn(f"Plain Mono {preset.title()} Mine", out)
+        self.assertEqual(marks("PlainMonoSecretsMine", f"AB-12 ghp_{key} Falcon 7"), "...aa....." + "#" * len(key) + ".aaaaaa.b")
+        self.assertEqual(marks("PlainMonoSecretsMine", f"ghp_{key}DEMO"), "." * (len(key) + 8))
+        self.assertEqual(marks("PlainMonoSlopMine", "delve into AB-12"), "a" * 10 + "....aa")
+        self.assertEqual(marks("PlainMonoSlopMine", "delve into sand"), "." * 15)
+        (self.dir / "words.txt").write_text("timer")
+        self.assertEqual(self.run_patch("--preset", "custom", "--words", self.dir / "words.txt", "--rules", rules, "--name", "Both")[0], 0)
+        self.assertEqual(marks("PlainMonoBoth", "timer AB-12"), "mmmmm....aa")
+
     def test_refusals(self):
         (self.dir / "empty.txt").write_text("\n")
         for args, message in ((("--preset", "nope"), "invalid choice"), (("--preset", "custom"), "needs --words"), (("--preset", "author"), "needs --name"),

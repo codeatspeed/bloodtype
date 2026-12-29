@@ -15,6 +15,8 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.tables import otTables
 from fontTools.varLib import instancer
 
+from shapes import WORD
+
 ALNUM = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 DIGITS = "0123456789"
 ACCENTED = "".join(chr(c) for c in range(0xC0, 0x100) if c not in (0xD7, 0xF7))
@@ -40,6 +42,9 @@ class Style:
     tag: str = ""
     box: str = ""
     replace: bool = False
+    line: str = ""      # `under`, `over` or `strike`, in the colour of `ink`
+    swap: tuple = ()    # pairs of characters: what to draw in place of which
+    leave: bool = False  # draws nothing, and keeps later rules away
 
 
 @dataclass(frozen=True)
@@ -69,6 +74,13 @@ class Symbol:
     char: str
     style: Style
     unless_near: str = ""
+
+
+@dataclass(frozen=True)
+class Match:
+    """A template; see shapes.py. Rules run in order, and what one has marked is not marked again."""
+    shape: object
+    style: Style
 
 
 def literal(text, style, not_before="", not_after="", exact=True):
@@ -112,6 +124,20 @@ class Compiler:
         if name not in self.inks:
             self.inks.append(name)
         return self.inks.index(name)
+
+    def colours(self, name):
+        """A colour by name, or as `#0a7d5c`, or as `#0a7d5c #5fd3b0`: on a light page, and on a dark one."""
+        if name in INKS:
+            return INKS[name]
+        parts = [tuple(int(part[i:i + 2], 16) / 255 for i in (1, 3, 5)) for part in name.split()]
+        return parts[0], parts[-1]
+
+    def rule(self, width, where):
+        name = f"bt.{where}.{width}"
+        if name not in self.hmtx.metrics:
+            y = {"under": -.14, "over": .92, "strike": .25}[where] * self.em
+            self.add(name, self.rectangle(0, round(y), width, round(y + .06 * self.em)), width)
+        return name
 
     def composite(self, *parts):
         pen = TTGlyphPen(self.hmtx.metrics)
@@ -199,7 +225,15 @@ class Compiler:
         name = f"{glyph}.bt.{style.key}"
         if name not in self.hmtx.metrics:
             width = self.hmtx[glyph][0]
-            if style.wave:
+            swaps = {self.cmap.get(ord(a)): self.cmap.get(ord(b)) for a, b in style.swap}
+            if style.leave:
+                return self.add(name, self.composite(glyph), width)
+            if style.line or swaps:
+                shown = swaps.get(glyph) or glyph
+                line = [self.rule(self.hmtx[shown][0], style.line)] if style.line else []
+                self.add(name, self.composite(shown, *line), self.hmtx[shown][0])
+                self.layers[name] = [*((part, self.ink(style.ink or "red")) for part in line), (shown, self.ink(style.ink) if style.ink and not line else TEXT)]
+            elif style.wave:
                 wave = self.wave(width)
                 self.add(name, self.composite(glyph, wave), width)
                 self.layers[name] = [(wave, self.ink(style.wave)), (glyph, TEXT)]
@@ -333,6 +367,120 @@ class Compiler:
             if style.tag or style.box:
                 self.label(f"LOOK{i}", style, painted)
 
+    def matches(self, rules, step="M"):
+        """Templates, in the steps of shapes.py. Each is a rule that sees a whole match."""
+        text = {c: g for c, g in ((c, self.cmap.get(ord(c))) for c in map(chr, [*range(0x20, 0x7F), *range(0xA0, 0x100), 0x2019, 0x2013, 0x2014])) if g}
+        every, named, styles = list(self.order), {}, dict.fromkeys(r.style for r in rules)
+        shown = {}  # what an earlier rule may have turned a glyph into
+        for g in self.order:
+            if ".bt." in g:
+                shown.setdefault(g.partition(".bt.")[0], {})[g] = None
+        if "bt.block" in self.hmtx.metrics:
+            for c in WORD & text.keys():
+                shown.setdefault(text[c], {})["bt.block"] = None
+
+        def names(chars, drawn=False, beside=False):
+            """A class of the glyphs of `chars`. With `drawn`, also when they are marked already; with `beside`, all others, and the end."""
+            key = frozenset(chars), drawn, beside
+            if key not in named:
+                named[key] = f"@{step}{len(named)}", list(dict.fromkeys(text[c] for c in sorted(chars) if c in text))
+                if not named[key][1]:
+                    raise ValueError(f"the font has none of {''.join(sorted(chars))!r}")
+            return named[key][0]
+        end = self.add("bt.end", TTGlyphPen(None).glyph(), 0)
+        gone = self.add("bt.gone", TTGlyphPen(None).glyph(), 0)
+        at = len(self.fea)
+        # An empty glyph for the end of a line. It goes after words only: what looks at a space and beyond makes all of a line one piece.
+        variants = [places for r in rules for places, _, _ in r.shape.variants]
+        lasts = {c for places in variants for cs, _ in places for c in cs} - {" "}
+        self.lookup(f"{step}_END_ADD", [f"sub {g} by {g} {end};" for g in self.glyphs(sorted(lasts), True)], top=False)
+        self.lookup(f"{step}_END", [f"ignore sub {names(lasts)}' @{step}ANY;", f"sub {names(lasts)}' lookup {step}_END_ADD;"])
+        # See `glue`. Here only the last characters of a line are kept together, as many as a template has, and the start of one up to a space.
+        longest = max(map(len, variants))
+        self.lookup(f"{step}_END_GLUE", [f"ignore sub {f'@{step}ANY ' * n}{end}';" for n in range(longest, 0, -1)])
+        starts = dict.fromkeys(tuple(cs for cs, _ in places[:i + 1]) for places in variants for i, (cs, _) in enumerate(places) if i and " " in cs)
+        if starts:
+            lines = [f"ignore sub {' '.join(names(cs, drawn=True) for cs in start[:-1])} {names(start[-1])}';" for start in starts]
+            self.lookup(f"{step}_SPACE_GLUE", [part for i, line in enumerate(lines) for part in (["subtable;"] if i and i % RULES_IN_SUBTABLE == 0 else []) + [line]])
+        for n, rule in enumerate(rules):
+            shape, style, tag = rule.shape, rule.style, f"{step}{n}"
+            chars = {c for places, _, _ in shape.variants for cs, m in places if m for c in cs}
+            chars |= (shape.left or set() if shape.parts[0][1] else set()) | (shape.right or set() if shape.parts[-1][1] else set())
+            glyphs = self.glyphs(sorted(chars), True)
+            paint = f"{tag}_PAINT"
+            if style.box and style.replace:
+                box = self.box(style)
+                self.lookup(f"{tag}_BOX", [f"sub {self.group(glyphs)} by {box};"], top=False)
+                self.lookup(paint, [f"sub {self.group(glyphs)} by {gone};"], top=False)
+                painted = [box, gone]
+            else:
+                painted = self.paint(paint, style, glyphs)
+                for g in glyphs:
+                    shown.setdefault(g, {})[self.drawn(g, style)] = None
+                if style.leave:
+                    self.left = getattr(self, "left", {}) | {self.drawn(g, style): g for g in glyphs}
+                if style.tag or style.box:
+                    self.labels.setdefault(style, []).extend(painted)
+            # A mark that spreads has glyphs of its own until it is done, so that it cannot go on from another match.
+            spread = {}
+            for side, more, m in (("L", shape.left, shape.parts[0][1]), ("R", shape.right, shape.parts[-1][1])):
+                if more and m:
+                    twins = {g: self.add(f"bt.{tag}.{side}.{g}", TTGlyphPen(None).glyph(), 0) for g in self.glyphs(sorted(more), True)}
+                    self.lookup(f"{tag}_{side}", [f"sub {self.group(twins)} by {self.group(twins.values())};"], top=False)
+                    spread[side] = names(more), twins
+                    for g, twin in twins.items():
+                        shown.setdefault(g, {})[twin] = None
+            groups = {}
+            for places, before, after in shape.variants:
+                marked = [i for i, (_, m) in enumerate(places) if m]
+                line = []
+                for i, (cs, m) in enumerate(places):
+                    inside = marked[0] <= i <= marked[-1]
+                    how = paint
+                    if i == 0 and "L" in spread:
+                        how = f"{tag}_L"
+                    elif i == len(places) - 1 and "R" in spread:
+                        how = f"{tag}_R"
+                    elif style.box and style.replace and i == marked[0]:
+                        how = f"{tag}_BOX"
+                    line.append(names(cs, drawn=not m) + ("'" if inside else "") + (f" lookup {how}" if m else ""))
+                firsts = groups.setdefault(before, [set(), []])
+                firsts[0] |= places[0][0]
+                firsts[1].append((marked[0], places, f"sub {' '.join(line)}{' ' + names(after, beside=True) if after else ''};"))
+            for k, (before, (_, found)) in enumerate(groups.items()):
+                # `ignore` looks at the glyph that is marked first, so what may not come before is checked with all that stands between.
+                # A longer part before the mark goes first, so that a shorter one does not stop it.
+                lines = {}
+                for first, places, line in found:
+                    if before:
+                        lines[f"ignore sub {names(before, drawn=True)} {' '.join(names(cs, drawn=not m) + (chr(39) if i == first else '') for i, (cs, m) in enumerate(places[:first + 1]))};"] = None
+                    lines[line] = None
+                self.lookup(f"{tag}_FIND{k}", [part for i, line in enumerate(lines) for part in (["subtable;"] if i and i % RULES_IN_SUBTABLE == 0 else []) + [line]])
+            if "R" in spread:
+                more, twins = spread["R"]
+                self.lookup(f"{tag}_RIGHT", [f"sub {self.group(twins.values())} {more}' lookup {tag}_R;"])
+            if "L" in spread:
+                more, twins = spread["L"]
+                self.lookup(f"{tag}_LEFT", [f"rsub {more}' {self.group(twins.values())} by {self.group(twins.values())};"])
+            if spread:
+                to = {twin: g for _, twins in spread.values() for g, twin in twins.items()}
+                if style.box and style.replace:
+                    self.lookup(f"{tag}_SHUT", [f"sub {self.group(to)} by {gone};"], top=False)
+                    self.lookup(f"{tag}_OPEN", [f"sub {self.group(to)} by {box};"], top=False)
+                    # Backwards, so that the first is still told from the rest when its turn comes.
+                    self.lookup(f"{tag}_DONE", [f"sub [{' '.join([*to, box, gone])}] {self.group(to)}' lookup {tag}_SHUT;", f"sub {self.group(to)}' lookup {tag}_OPEN;"])
+                else:
+                    self.lookup(f"{tag}_DONE", [f"sub {self.group(to)} by {self.group(self.drawn(g, style) for g in to.values())};"])
+        self.lookup(f"{step}_END_GONE", [f"sub {end} by NULL;"])
+        also = lambda glyphs: [x for g in glyphs for x in (g, *shown.get(g, ()))]
+        classes = [f"@{step}ANY = {self.group(g for g in self.order if g != end)};"]
+        for (_, drawn, beside), (name, glyphs) in named.items():
+            if beside:
+                bad = set(also(glyphs))
+                glyphs = [g for g in [*every, *(x for g in every for x in shown.get(g, ())), end] if g not in bad]
+            classes.append(f"{name} = {self.group(dict.fromkeys(also(glyphs) if drawn else glyphs))};")
+        self.fea.insert(at, "\n".join(classes) + "\n")
+
     # -- putting it together
 
     def merge(self, before):
@@ -395,15 +543,27 @@ class Compiler:
         if getattr(table, "FeatureVariations", None):
             table.FeatureVariations, table.Version = None, 0x00010000
 
-    def compile(self, rules):
-        words = [r for r in rules if isinstance(r, Word)]
+    def compile(self, rules, own=()):
+        """`own` are someone's rules on top of a preset. The preset marks first, so that no rule can uncover a part of what it hides.
+        Only what they want left alone goes before it."""
+        words = [r for r in (*rules, *own) if isinstance(r, Word)]
         patterns, symbols = ([r for r in rules if isinstance(r, kind)] for kind in (Pattern, Symbol))
         if symbols:
             self.symbols(symbols)
+        leave, more = ([r for r in own if isinstance(r, Match) and r.style.leave == when] for when in (True, False))
+        if leave:
+            self.matches(leave, "L")
         if patterns:
             self.patterns(patterns)
+        templates = [r for r in rules if isinstance(r, Match)]
+        if templates:
+            self.matches(templates)
         if words:
             self.words(words)
+        if more:
+            self.matches(more, "O")
+        if getattr(self, "left", None):
+            self.lookup("LEFT", [f"sub {self.group(self.left)} by {self.group(self.left.values())};"])
         # One step for each style, once all is painted: a word and a pattern may share letters, and `Buffer(` needs one label.
         for style, painted in self.labels.items():
             if style.tag or style.box:
@@ -420,7 +580,7 @@ class Compiler:
         self.merge(before)
         if self.layers:
             font["COLR"] = buildCOLR(self.layers, version=0, glyphMap=font.getReverseGlyphMap())
-            font["CPAL"] = buildCPAL([[(*INKS[ink][dark], 1.0) for ink in self.inks] for dark in (0, 1)], paletteTypes=[1, 2])
+            font["CPAL"] = buildCPAL([[(*self.colours(ink)[dark], 1.0) for ink in self.inks] for dark in (0, 1)], paletteTypes=[1, 2])
         return font
 
 
@@ -441,7 +601,7 @@ def rename(font, suffix):
     return new, re.sub(r"[^A-Za-z0-9]", "", new) + ("" if style == "Regular" else "-" + re.sub(r"[^A-Za-z0-9]", "", style))
 
 
-def patch(font, suffix, rules):
-    """`font` with `rules` in it. Returns (font, family, file name)."""
-    font = Compiler(font).compile(rules)
+def patch(font, suffix, rules, own=()):
+    """`font` with `rules` in it, and then `own`. Returns (font, family, file name)."""
+    font = Compiler(font).compile(rules, own)
     return (font, *rename(font, suffix))

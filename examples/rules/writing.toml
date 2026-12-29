@@ -1,0 +1,24 @@
+# Things to look at again in a draft.
+[look.passive]
+ink = "amber"
+line = "wave"
+
+[look.hedge]
+line = "strike"
+
+[look.shout]
+label = "CAPS"
+
+[[rule]]
+match = '{is|are|was|were|been|being} {word}ed'
+look = "passive"
+case = false
+
+[[rule]]
+match = '{very|really|quite|just|basically}'
+look = "hedge"
+case = false
+
+[[rule]]
+match = '{capitals 5+}'
+look = "shout"

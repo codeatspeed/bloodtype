@@ -21,6 +21,8 @@ bloodtype: compiles rules into a font you already use.
                 --name NAME --corpus DIR [--peers DIR] [--imitation FILE]
     Your own rules
       custom    marks your own list: --words FILE [--style underline|block|label] [--label TEXT] [--name NAME]
+                or templates like BUG-{digits}, experimental: --rules FILE.toml, see examples/rules
+      any preset takes --rules FILE.toml too, and puts your rules on top of its own
 
   bloodtype lint NAME [FILE]                      check FILE or standard input against an author; exit 1 if it fails
   bloodtype eval NAME --corpus DIR [--peers DIR]  measure the author preset on text it has not seen

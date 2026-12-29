@@ -1,0 +1,15 @@
+# Words from a list and a pattern, together.
+[look.name]
+label = "SECRET"
+
+[look.ticket]
+ink = "teal"
+
+[[rule]]
+words = ["Project Falcon", "Bluebird", "Nightjar"]
+look = "name"
+case = false
+
+[[rule]]
+match = '{capitals 2-5}-<{digits}>'
+look = "ticket"

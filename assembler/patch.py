@@ -2,6 +2,7 @@
 
     patch.py JetBrainsMono.ttf --preset secrets
     patch.py Inter.ttf --preset custom --words banned.txt --style label --label NO --name Contract
+    patch.py Inter.ttf --preset secrets --rules mine.toml
     patch.py Inter.ttf --preset author --name Ada --corpus path/to/adas/writing
 """
 import argparse
@@ -27,8 +28,9 @@ def arguments(argv):
     parser.add_argument("font", type=pathlib.Path, help="the .ttf to start from")
     parser.add_argument("--preset", required=True, choices=presets.PRESETS)
     parser.add_argument("--out", type=pathlib.Path, help="folder to write to (default: output/, or output/<name>/ for author)")
-    parser.add_argument("--name", help="author: whose voice it is; custom: what to add to the font's name")
+    parser.add_argument("--name", help="what to add to the font's name; author: whose voice it is")
     parser.add_argument("--words", type=pathlib.Path, help="custom: a file with one word or phrase a line")
+    parser.add_argument("--rules", type=pathlib.Path, help="a file of your own rules, with templates like BUG-{digits}, on top of any preset (experimental)")
     parser.add_argument("--style", choices=presets.CUSTOM, help="custom: how to mark them (default: underline)")
     parser.add_argument("--label", help="custom: the text of --style label, up to 6 letters or digits (default: FLAG)")
     parser.add_argument("--corpus", type=pathlib.Path, help="author: a folder of their writing, .txt or .md")
@@ -37,7 +39,7 @@ def arguments(argv):
     parser.add_argument("--have-permission", action="store_true", help="for a font marked as restricted: its owner lets you change it")
     options = parser.parse_args(argv)
     preset = presets.PRESETS[options.preset]
-    for name in ("name", "words", "style", "label", "corpus", "peers", "imitation"):
+    for name in ("name", "words", "rules", "style", "label", "corpus", "peers", "imitation"):
         if getattr(options, name) and name not in preset.options:
             parser.error(f"--{name} does not go with --preset {preset.name}")
     options.style, options.label = options.style or "underline", options.label or "FLAG"
@@ -45,7 +47,7 @@ def arguments(argv):
         parser.error("--label takes 1 to 6 letters or digits")
     if preset.name == "author" and not (options.corpus and options.corpus.is_dir() and compact(options.name or "")):
         parser.error("--preset author needs --name, and --corpus with a folder of .txt or .md files")
-    for name in ("words", "imitation"):
+    for name in ("words", "rules", "imitation"):
         if getattr(options, name) and not getattr(options, name).is_file():
             parser.error(f"no file at {getattr(options, name)}")
     return options, preset
@@ -77,7 +79,9 @@ def main(argv=None):
         if voice:
             import author
             author.mine(options)
-        font, family, file = patch(font, options.name or preset.suffix, preset.rules(options))
+        rules = preset.rules(options)
+        own = presets.own(options, rules)
+        font, family, file = patch(font, options.name or preset.suffix + (" Mine" if own else ""), rules, own)
         path = options.out / f"{file}.ttf"
         if path.resolve() == options.font.resolve():
             raise ValueError("this would overwrite the original font; choose another --out")

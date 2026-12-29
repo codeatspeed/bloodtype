@@ -1,0 +1,27 @@
+# For a screen that others can see. It hides nothing for real: copying still gives the text.
+[kinds]
+mail = 'word .+-'
+host = 'word .-'
+
+[look.hidden]
+hide = true
+
+[look.person]
+replace = "EMAIL"
+ink = "teal"
+
+[look.ours]
+leave = true
+
+# The first rule that marks a character keeps it, so an exception goes first.
+[[rule]]
+match = 'support@example.com'
+look = "ours"
+
+[[rule]]
+match = '{mail}@{host}.{word}'
+look = "person"
+
+[[rule]]
+match = '<{digits 4}{ |-}{digits 4}{ |-}{digits 4}>{ |-}{digits 4}'
+look = "hidden"

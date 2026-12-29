@@ -1,0 +1,26 @@
+# Marks some English spelling: letters that make one sound, and silent ones. A small example, and no teaching tool.
+[look.team]
+line = "under"
+ink = "#0072b2 #56b4e9"
+
+[look.silent]
+ink = "gray"
+
+[look.plain]
+leave = true
+
+[[rule]]
+match = '*{mishap|pothole|uphill}*'
+look = "plain"
+
+[[rule]]
+match = '<{k|g}>n*'
+look = "silent"
+
+[[rule]]
+match = '<w>r*'
+look = "silent"
+
+[[rule]]
+match = '*{sh|th|ck|ph|ee|igh}*'
+look = "team"

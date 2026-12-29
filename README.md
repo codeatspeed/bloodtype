@@ -62,6 +62,40 @@ Put words or phrases in a file, one on each line:
 
 ![Four fonts made from lists: contract terms with a LAW label, a covered project name, underlined old calls, and nuts on a menu with a NUTS label](assets/lists.png)
 
+**Experimental: rules of your own.** Write what a match looks like, and how to draw it:
+
+```toml
+[look.ticket]
+ink = "teal"
+
+[[rule]]
+match = 'BUG-<{digits}>'
+look = "ticket"
+```
+
+```sh
+./bloodtype patch fonts/Inter-Regular.ttf --preset custom --rules examples/rules/writing.toml --name Mine
+```
+
+| In a template | It stands for |
+|---|---|
+| `BUG-` | itself |
+| `{digits}` | a run of a kind: `digits`, `letters`, `capitals`, `small`, `hex`, `word`, or your own from `[kinds]` |
+| `{digits 4}`, `{digits 2-5}`, `{digits 5+}` | a run of that length |
+| `{is\|was}` | one of these |
+| `<..>` | mark only this part |
+| `*sh*` | the word may go on there; without `*`, a match is a whole word |
+
+**On top of a preset:** any preset takes your rules too. This makes `Inter Secrets Mine`:
+
+```sh
+./bloodtype patch fonts/Inter-Regular.ttf --preset secrets --rules mine.toml
+```
+
+The preset marks first, so your colours cannot uncover part of a key. A look with `leave = true` goes before it, to keep the preset away from something: with `secrets`, whatever it matches stays readable.
+
+These are not regular expressions, which are slow in a font; [why we chose templates](adr/0001-templates-not-regular-expressions.md) has the numbers. A run inside a template has at most 24 characters. A font cannot find a word that is repeated, look across lines, or know what a text means. [`examples/rules`](examples/rules) has five files.
+
 For patterns, single characters and other colours, [write a preset](https://codeatspeed.github.io/bloodtype/guide.html#own-preset). It is a few lines of Python.
 
 ## Example presets

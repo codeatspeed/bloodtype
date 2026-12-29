@@ -122,7 +122,7 @@ class Published(unittest.TestCase):
 
     def test_provenance_names_the_books_that_are_used(self):
         import fetch_public_domain
-        listed = re.findall(r"gutenberg\.org/ebooks/(\d+)", (ROOT / "PROVENANCE.md").read_text(encoding="utf-8"))
+        listed = re.findall(r"gutenberg\.org/ebooks/(\d+)", (ROOT / "PROVENANCE.md").read_text(encoding="utf-8").split("## The books")[1].split("\n## ")[0])
         self.assertEqual(sorted(map(int, listed)), sorted(number for works in fetch_public_domain.WORKS.values() for number, _ in works))
         self.assertEqual(list(fetch_public_domain.WORKS), AUTHORS)
 

@@ -1,0 +1,14 @@
+# Groups of three digits, so that 1234567 can be read. Every second group gets a line. Years and other numbers of four digits stay plain.
+[look.group]
+line = "under"
+ink = "#0a7d5c #5fd3b0"
+
+# One line for each length, up to 15 digits.
+[[rule]]
+match = [
+    '{digits 2-3}<{digits 3}>',
+    '{digits 1-3}{digits 3}<{digits 3}>',
+    '{digits 1-3}<{digits 3}>{digits 3}<{digits 3}>',
+    '{digits 1-3}{digits 3}<{digits 3}>{digits 3}<{digits 3}>',
+]
+look = "group"
