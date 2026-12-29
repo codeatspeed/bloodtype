@@ -9,7 +9,7 @@ Example presets, none of them complete: secrets, logs, trojan, slop, author. `cu
     ./bloodtype patch fonts/Inter-Regular.ttf --preset custom --words words.txt --style label --label NO --name Mine
 
 - `--style` is `underline`, `label` or `block`. `--label` takes 1 to 6 letters or digits. The word list has one word or phrase on each line.
-- `./bloodtype lint NAME draft.md` checks a draft against a font of the `author` preset, and exits with 1 if it fails.
+- `./bloodtype lint NAME draft.md` checks a draft against a font of the `author` preset, and exits with 1 if it has an AI phrase or its sentences are more even than the author's.
 - Patch only fonts whose licence allows changes. Many commercial fonts do not.
 - `secrets` covers keys on the screen only. It is no protection for them. In VS Code's terminal it needs `"terminal.integrated.gpuAcceleration": "off"`, or keys stay readable.
 - No marks in Alacritty or xterm, so keys stay readable there. The `logs` colours do not appear in kitty or WezTerm either. Websites use their own font.

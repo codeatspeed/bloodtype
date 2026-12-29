@@ -19,7 +19,7 @@
 </div></header>
 <main><div class="wrap">
     <section id="install"><h2>Install it</h2><div class="text">
-<p>You need Python 3 and git, on Linux or macOS. Setup installs everything into the folder itself, without root, and fetches two open fonts to start with.</p>
+<p>You need Python 3 and git, on Linux or macOS. Debian and Ubuntu may also need the package <code>python3-venv</code>. Setup installs everything into the folder itself, without root, and fetches two open fonts to start with.</p>
 <pre data-lang="sh">git clone https://github.com/codeatspeed/bloodtype
 cd bloodtype
 ./bloodtype setup</pre>
@@ -126,7 +126,7 @@ new Buffer(</pre>
 <p>Two options make it sharper:</p>
 <table><tbody>
 <tr><th>--peers</th><td>A folder of texts by others in the same field. Without it, the font only learns what sets Ada apart from AI, and not from other people.</td></tr>
-<tr><th>--imitation</th><td>What models write when asked to imitate Ada, made with <code>scripts/imitate.py</code>. It matters most for people who write today.</td></tr>
+<tr><th>--imitation</th><td>What models write when asked to imitate Ada, made with <code>scripts/imitate.py</code>, which uses the <code>claude</code> and <code>codex</code> command line tools. It matters most for people who write today.</td></tr>
 </tbody></table>
 <p><strong>It is no humanizer.</strong> A match compares a text with one author’s phrases, and nothing more. Pangram and other AI detectors can still call it AI-generated.</p>
 <p>Do not pass off what the font or the skill helps you write as the work of the person it was built from.</p>
@@ -136,7 +136,7 @@ new Buffer(</pre>
 <pre data-lang="sh">cp -r output/ada/skill ~/.claude/skills/write-like-ada</pre>
 <p>The skill describes Ada’s vocabulary and rhythm. It also tells the agent to check each draft and to rewrite what the font marks. You can run the same check yourself:</p>
 <pre data-lang="sh">./bloodtype lint Ada draft.md</pre>
-<p>It prints what is marked, and whether the draft is too generic, in the pocket or overdoing it. The exit status is 1 if the draft fails, so it works in a script too.</p>
+<p>It prints what is marked, and whether the draft is too generic, in the pocket or overdoing it. A draft fails if it has an AI phrase, or if its sentences are more even than Ada’s. The exit status is then 1, so it works in a script too.</p>
     </div></section>
     <section id="own-preset"><h2>Write your own preset</h2><div class="text">
 <p>A list covers words. For patterns, single characters and other colours, add a preset to <a href="https://github.com/codeatspeed/bloodtype/blob/main/assembler/presets.py">assembler/presets.py</a>. This one tints ticket numbers. Put it at the end of the file:</p>

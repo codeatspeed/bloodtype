@@ -11,7 +11,7 @@ it as you type: with an underline, a label, a solid block or a colour. No plugin
 
 No install: open the [playground](https://codeatspeed.github.io/bloodtype/playground.html).
 
-On your own machine you need Python 3 and git, on Linux or macOS:
+On your own machine you need Python 3 and git, on Linux or macOS. Debian and Ubuntu may also need the package `python3-venv`.
 
 ```sh
 git clone https://github.com/codeatspeed/bloodtype
@@ -104,7 +104,7 @@ Take them as a start, and add what you need in [`assembler/presets.py`](assemble
 Bring 30,000 words or more, and **only text the person wrote themselves**. Two options make it sharper:
 
 - `--peers DIR`: texts by other people in her field. Without it the anchors set her apart from AI, and not from other people.
-- `--imitation FILE`: what models write when told to imitate her, from `scripts/imitate.py`. For anyone who writes today this matters most.
+- `--imitation FILE`: what models write when told to imitate her, from `scripts/imitate.py`, which uses the `claude` and `codex` command line tools. For anyone who writes today this matters most.
 
 [![One message twice in the Mark Twain font: a chatbot's draft, with 17 AI phrases labelled in red, and the same message after the Twain skill, in the pocket](assets/voice.png)](https://codeatspeed.github.io/bloodtype/#twain)
 
@@ -141,7 +141,7 @@ kitty keeps `COLR` colours for emoji. VS Code's GPU terminal also draws characte
 
 ## Limits
 
-- **`secrets` is for screens, not for security.** Copying, searching, another font and the file itself all show the key. It knows only the prefixes above. A key
+- **`secrets` is for screens, not for security.** Copying, searching, another font and the file itself all show the key. It knows only common keys of the five providers above. A key
   is readable until enough of it is typed. If word wrap splits a key, the end on the next line is readable: keep wrap off.
 - `trojan` finds what is on its list. It is no scanner, and it knows Cyrillic look-alikes only. A Russian word of one letter can get a label.
 - `slop` misses AI text that avoids clichés, and current models often do: 84% of passages by models of 2026 had no red in the Twain font, against 2% for
@@ -168,7 +168,8 @@ punctuation and inside longer words. Every rule matches, and CI checks it on eac
 53% and 68% of their own unseen passages counted as a match, but so did 28% and 50% of passages by others in their field, and about 60% of plain AI text on the
 subjects of one. For a living writer, a match says little by itself. The skill's effect on an agent's drafts has not been measured for this version.
 
-Rerun the five voices with `eval/test_voice.py --public-domain`, or try your own with `./bloodtype eval Ada --corpus DIR`.
+To rerun the five voices, fetch the books with `.venv/bin/python scripts/fetch_public_domain.py`, then run `./bloodtype eval --public-domain`. Try your own with
+`./bloodtype eval Ada --corpus DIR`. Both need Blood.
 
 ## How it works
 
@@ -194,17 +195,17 @@ written in Blood. We could not leave that one lying there.
 
 ## Develop
 
-`setup` needs Python 3 and installs into this folder, without root. The linter also needs `hb-shape`: Debian and Ubuntu get it from `setup`; on macOS, `brew install harfbuzz`.
-Patching with any preset but `author` needs neither that nor Blood.
+Run `./bloodtype setup` first. The linter also needs `hb-shape`: Debian and Ubuntu get it from `setup`; on macOS, `brew install harfbuzz`.
+The author preset and the steps marked below need [Blood](https://blood-lang.org). Patching with any other preset needs neither.
 
 ```sh
 .venv/bin/python -m playwright install chromium
 .venv/bin/python -m unittest discover -s tests    # tests of the author preset are skipped without Blood
-(cd brain && blood test)
+(export PATH="$PWD/.tools/bin:$PATH"; cd brain && blood test)    # needs Blood; the path adds the clang that setup fetched
 
 .venv/bin/python scripts/fetch_fonts.py --site    # rebuild the site's fonts and data
 .venv/bin/python scripts/fetch_public_domain.py
-.venv/bin/python scripts/build_site.py
+.venv/bin/python scripts/build_site.py            # needs Blood
 .venv/bin/python scripts/build_pictures.py        # and the pictures
 ```
 
