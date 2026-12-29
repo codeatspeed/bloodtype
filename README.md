@@ -7,12 +7,40 @@ it as you type: with an underline, a label, a solid block or a colour. No plugin
 
 **[Site](https://codeatspeed.github.io/bloodtype/)** · **[Playground](https://codeatspeed.github.io/bloodtype/playground.html)** · **[Guide](https://codeatspeed.github.io/bloodtype/guide.html)** · **[How it works](https://codeatspeed.github.io/bloodtype/how-it-works.html)**
 
+## Try it
+
+No install: open the [playground](https://codeatspeed.github.io/bloodtype/playground.html).
+
+On your own machine you need Python 3 and git, on Linux or macOS:
+
 ```sh
-./bloodtype setup    # also fetches two open fonts
+git clone https://github.com/codeatspeed/bloodtype
+cd bloodtype
+./bloodtype setup    # installs into this folder, without root, and fetches two open fonts
+```
+
+Make a font from one of the example presets:
+
+```sh
 ./bloodtype patch fonts/JetBrainsMono-Regular.ttf --preset secrets
 # output/JetBrainsMonoSecrets.ttf
-# In your editor, set the font to: JetBrains Mono Secrets
 ```
+
+Or from your own rule:
+
+```sh
+echo asap > forbidden-words.txt
+./bloodtype patch fonts/Inter-Regular.ttf --preset custom --words forbidden-words.txt --style label --label NO --name Mine
+# output/InterMine.ttf
+```
+
+Then use it:
+
+1. Open the new `.ttf` file in `output/` and install it like any other font.
+2. Quit your editor completely and start it again.
+3. Set its font to the new name, such as `JetBrains Mono Secrets` or `Inter Mine`.
+
+It works in VS Code's editor and in Chrome. Most terminals do not show the marks: see [where the fonts work](#where-the-fonts-work).
 
 **Only patch fonts whose licence allows changes.** Open fonts do. Many commercial ones do not, even if you paid for them. Bloodtype is only a tool, and you are responsible for the fonts you patch. [More on licences](#licences)
 
